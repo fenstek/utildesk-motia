@@ -539,8 +539,8 @@ const categoryRows = categories.slice(0, 8);
           <a class="ds-index-api" href="/api/tools.json">{copy.fullIndex}</a>
         </div>
 
-        <div class="ds-index-table" role="table" aria-label={copy.navTools}>
-          <div class="ds-index-table-head" role="row">
+        <div class="ds-index-table">
+          <div class="ds-index-table-head">
             <span>{copy.tableNo}</span>
             <span>{"\u00b7"}</span>
             <span>{copy.tableTool}</span>
@@ -554,7 +554,7 @@ const categoryRows = categories.slice(0, 8);
             const verdict = indexVerdictFor(tool);
             const tagsForRow = (tool.tags || []).slice(0, 3);
             return (
-              <a class="ds-index-row" href={`${prefix}/tools/${tool.slug}/`} role="row">
+              <a class="ds-index-row" href={`${prefix}/tools/${tool.slug}/`}>
                 <span class="ds-index-no">{String(index + 1).padStart(2, "0")}</span>
                 <span class="ds-index-tool">
                   <span class="ds-index-logo" aria-hidden="true">

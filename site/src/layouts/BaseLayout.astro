@@ -513,7 +513,7 @@ const analyticsConsentLabels = locale === "en"
           <a href={methodologyHref} aria-current={isMethodologySection ? "page" : undefined}>{decisionNavMethod}</a>
         </div>
         <div class="ds-nav-right">
-          <a href={languageSwitchTarget} hreflang={locale === "en" ? "de" : "en"} aria-label={ui.languageLabel}>{locale === "en" ? "DE" : "EN"}</a>
+          <a href={languageSwitchTarget} hreflang={locale === "en" ? "de" : "en"} aria-label={`${locale === "en" ? "DE" : "EN"} ${ui.languageLabel}`}>{locale === "en" ? "DE" : "EN"}</a>
           <button
             type="button"
             class="ds-command-button"

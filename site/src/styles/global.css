@@ -4856,7 +4856,7 @@ html[data-design="decision"]:not(:has(.ds-template)) .interior-decision-nav .ds-
 }
 
 .ds-index-verdict-recommend { color: #00784c; }
-.ds-index-verdict-caution { color: #b66a00; }
+.ds-index-verdict-caution { color: #8a4b00; }
 .ds-index-verdict-overrated { color: #7b3cff; }
 .ds-index-verdict-reject { color: #c5251c; }
 .ds-index-verdict-unrated { color: #68675f; }
@@ -4908,7 +4908,7 @@ html[data-design="decision"]:not(:has(.ds-template)) .interior-decision-nav .ds-
 
 .ds-index-top-tags small {
   margin-left: 7px;
-  color: #9c6b4a;
+  color: #8e6144;
   font-size: 9px;
 }
 
