@@ -678,7 +678,7 @@ test("static route redirects and tombstones run before the Pages HTML cache", as
   assert.equal(upstreamCalls, 0);
 });
 
-test("query, conditional, HEAD, cookie and authorization variants bypass the Pages cache unchanged", async () => {
+test("unknown query, conditional, HEAD, cookie and authorization variants bypass the Pages cache unchanged", async () => {
   installMemoryCache();
   const seen = [];
   globalThis.fetch = async (request) => {
@@ -689,8 +689,8 @@ test("query, conditional, HEAD, cookie and authorization variants bypass the Pag
   };
 
   for (const request of [
-    cacheEnabledContext({ pathname: "/tools/chatgpt/?utm_source=mail" }).context,
-    cacheEnabledContext({ pathname: "/tools/chatgpt/?utm_medium=other" }).context,
+    cacheEnabledContext({ pathname: "/tools/chatgpt/?variant=mail" }).context,
+    cacheEnabledContext({ pathname: "/tools/chatgpt/?variant=other" }).context,
     cacheEnabledContext({ requestHeaders: { "Cache-Control": "no-cache" } }).context,
     cacheEnabledContext({ requestHeaders: { "If-None-Match": "W/\"old\"" } }).context,
     cacheEnabledContext({ method: "HEAD" }).context,
@@ -701,11 +701,43 @@ test("query, conditional, HEAD, cookie and authorization variants bypass the Pag
     await response.text();
   }
   assert.equal(seen.length, 7);
-  assert.equal(new URL(seen[0].url).search, "?utm_source=mail");
-  assert.equal(new URL(seen[1].url).search, "?utm_medium=other");
+  assert.equal(new URL(seen[0].url).search, "?variant=mail");
+  assert.equal(new URL(seen[1].url).search, "?variant=other");
   assert.equal(seen[4].method, "HEAD");
   assert.equal(seen[5].cookie, "session=private");
   assert.equal(seen[6].authorization, "Bearer private");
+});
+
+test("Pages cache collapses tracking-only query variants without changing freshness", async () => {
+  installMemoryCache();
+  const upstreamUrls = [];
+  globalThis.fetch = async (request) => {
+    upstreamUrls.push(request.url);
+    return new Response("<html><head><link rel=\"canonical\" href=\"https://tools.utildesk.de/tools/chatgpt/\"></head><body>runtime card</body></html>", {
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+        "X-Utildesk-Content-Runtime": "tools-v1",
+        "X-Utildesk-Source-Revision": "7",
+        "X-Utildesk-Source-Hash": "fixture-v7",
+      },
+    });
+  };
+
+  let hits = 0;
+  for (let index = 0; index < 697; index += 1) {
+    const tracking = index % 2 === 0
+      ? `utm_source=fixture-${index}`
+      : `gclid=fixture-${index}&utm_campaign=fixture`;
+    const response = await onRequest(cacheEnabledContext({ pathname: `/tools/chatgpt/?${tracking}` }).context);
+    if (response.headers.get("X-Utildesk-Pages-Tool-Cache") === "HIT") hits += 1;
+    assert.match(await response.text(), /runtime card/);
+  }
+
+  assert.equal(upstreamUrls.length, 1, "tracking-only variants reuse one Pages cache entry");
+  assert.equal(hits, 696);
+  assert.match(new URL(upstreamUrls[0]).search, /utm_source=fixture-0/,
+    "the original query is forwarded on the cache miss");
 });
 
 test("a no-cache request sees content-only Worker updates immediately without changing query variants", async () => {

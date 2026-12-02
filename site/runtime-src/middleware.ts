@@ -2,6 +2,7 @@ import { defineMiddleware } from "astro:middleware";
 import { RENDERER_CACHE_VERSION } from "./generated/cacheVersion";
 import { getRuntimeCacheIdentity } from "./lib/runtimeContent";
 import { applyToolRoutePolicy } from "../shared/toolRoutePolicy.mjs";
+import { normalizeToolHtmlCacheKeyUrl } from "../shared/toolHtmlCacheQuery.mjs";
 
 // Route keys include both renderer and D1 source revisions, so a long edge TTL
 // cannot serve stale content after a publish. It keeps the full long-tail set
@@ -28,7 +29,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
   if (!identity && !context.url.pathname.startsWith("/runtime-preview/")) return next();
 
-  const cacheKeyUrl = new URL(context.url);
+  const isToolHtmlDetail = /^\/(?:runtime-preview\/(?:de|en)\/)?(?:en\/)?tools\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(context.url.pathname);
+  const cacheKeyUrl = isToolHtmlDetail
+    ? normalizeToolHtmlCacheKeyUrl(context.url)
+    : new URL(context.url);
   cacheKeyUrl.searchParams.set("__utildesk_renderer", RENDERER_CACHE_VERSION);
   if (identity) cacheKeyUrl.searchParams.set("__utildesk_content", identity.version);
   const cacheKey = new Request(cacheKeyUrl, context.request);
