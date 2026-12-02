@@ -267,14 +267,22 @@ const buildAlternatives = (markdown, slug, tools) => {
   }, []);
 };
 
+const dateFormatters = new Map();
 const formatDate = (value, locale, style = "long") => {
   if (!value) return "";
   try {
-    return new Intl.DateTimeFormat(locale === "en" ? "en" : "de-DE", {
-      day: "2-digit",
-      month: style === "short" ? (locale === "en" ? "short" : "2-digit") : "long",
-      year: "numeric",
-    }).format(new Date(String(value)));
+    const formatterLocale = locale === "en" ? "en" : "de-DE";
+    const formatterKey = `${formatterLocale}:${style}`;
+    let formatter = dateFormatters.get(formatterKey);
+    if (!formatter) {
+      formatter = new Intl.DateTimeFormat(formatterLocale, {
+        day: "2-digit",
+        month: style === "short" ? (locale === "en" ? "short" : "2-digit") : "long",
+        year: "numeric",
+      });
+      dateFormatters.set(formatterKey, formatter);
+    }
+    return formatter.format(new Date(String(value)));
   } catch { return ""; }
 };
 

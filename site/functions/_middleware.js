@@ -1,4 +1,5 @@
 import { applyToolRoutePolicy, getToolRoutePolicyHash, TOOL_REDIRECTS, TOOL_TOMBSTONES } from "../shared/toolRoutePolicy.mjs";
+import { hasOnlyToolHtmlTrackingParams } from "../shared/toolHtmlCacheQuery.mjs";
 
 const AGENT_METADATA_HEADERS = new Map([
   ["/.well-known/api-catalog", {
@@ -314,7 +315,7 @@ const toolRuntimeFallback = (context) => isPreviewRuntime(context) ? context.nex
 
 const toolHtmlCacheRequestBypasses = (request) => {
   if (request.method !== "GET") return true;
-  if (new URL(request.url).search) return true;
+  if (!hasOnlyToolHtmlTrackingParams(request.url)) return true;
   if (request.headers.has("authorization") || request.headers.has("cookie")) return true;
   if (request.headers.has("range")) return true;
   if (["if-match", "if-none-match", "if-modified-since", "if-unmodified-since"].some((name) => request.headers.has(name))) return true;
