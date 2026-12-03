@@ -497,6 +497,7 @@ test("valid frozen snapshot marker comes from the fallback response and preserve
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": String(new TextEncoder().encode("frozen-current").byteLength),
         "X-Utildesk-Frozen-Snapshot": "frozen-pages-2026-11-06",
         "X-Utildesk-Content-Runtime": "should-be-removed-as-before",
         "X-Fallback-Proof": "preserved",
@@ -514,8 +515,155 @@ test("valid frozen snapshot marker comes from the fallback response and preserve
   assert.equal(response.headers.get("X-Utildesk-Frozen-Snapshot"), "frozen-pages-2026-11-06");
   assert.equal(response.headers.get("X-Fallback-Proof"), "preserved");
   assert.equal(response.headers.get("Content-Type"), "text/html; charset=utf-8");
+  assert.equal(response.headers.get("Content-Length"), String(new TextEncoder().encode("frozen-current").byteLength));
   assert.equal(response.headers.get("X-Utildesk-Content-Runtime"), null);
   assert.equal(fixture.nextCalls(), 0);
+
+  const decodedHtml = "<!doctype html><html><body>decoded snapshot</body></html>";
+  globalThis.fetch = async () => new Response(decodedHtml, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "999",
+      "Content-Encoding": "gzip",
+    },
+  });
+  const decoded = await frozenToolFallback(contextFor({ pathname: "/tools/chatgpt/" }).context);
+  assert.equal(await decoded.text(), decodedHtml);
+  assert.equal(decoded.headers.get("Content-Length"), null);
+  assert.equal(decoded.headers.get("Content-Encoding"), null);
+});
+
+test("frozen tool HTML falls through on stream errors and early EOF, with a 502 when Pages is also incomplete", async () => {
+  const encoder = new TextEncoder();
+  const localHtml = "<!doctype html><html><body>current local page</body></html>";
+  const localHeaders = {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": String(encoder.encode(localHtml).byteLength),
+    "X-Static-Fallback": "1",
+  };
+  const truncatedHtml = () => new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode("<!doctype html><html><body>partial"));
+      controller.error(new Error("stream interrupted"));
+    },
+  }), {
+    status: 200,
+    headers: { "Content-Type": "text/html; charset=utf-8" },
+  });
+
+  globalThis.fetch = async () => truncatedHtml();
+  const recovered = contextFor({ pathname: "/tools/chatgpt/" });
+  let localCalls = 0;
+  recovered.context.next = async () => {
+    localCalls += 1;
+    return new Response(localHtml, { status: 200, headers: localHeaders });
+  };
+  const recoveredResponse = await frozenToolFallback(recovered.context);
+  assert.equal(recoveredResponse.status, 200);
+  assert.equal(await recoveredResponse.text(), localHtml);
+  assert.equal(recoveredResponse.headers.get("X-Static-Fallback"), "1");
+  assert.equal(localCalls, 1);
+
+  globalThis.fetch = async () => truncatedHtml();
+  const bothBroken = contextFor({ pathname: "/tools/chatgpt/" });
+  bothBroken.context.next = async () => truncatedHtml();
+  const failedResponse = await frozenToolFallback(bothBroken.context);
+  assert.equal(failedResponse.status, 502);
+  assert.equal(await failedResponse.text(), "Bad Gateway");
+  assert.equal(failedResponse.headers.get("Cache-Control"), "no-store");
+
+  const snapshotHtml = "<!doctype html><html><body>snapshot</body></html>";
+  globalThis.fetch = async () => new Response(snapshotHtml, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": String(encoder.encode(snapshotHtml).byteLength + 1),
+    },
+  });
+  const earlyEof = contextFor({ pathname: "/tools/chatgpt/" });
+  earlyEof.context.next = async () => new Response(localHtml, { status: 200, headers: localHeaders });
+  const earlyEofResponse = await frozenToolFallback(earlyEof.context);
+  assert.equal(earlyEofResponse.status, 200);
+  assert.equal(await earlyEofResponse.text(), localHtml);
+});
+
+test("frozen tool fallback leaves HEAD bodies and intentional local statuses alone", async () => {
+  globalThis.fetch = async (request) => {
+    assert.equal(request.method, "HEAD");
+    return new Response(null, {
+      status: 200,
+      headers: { "Content-Type": "text/html", "Content-Length": "99" },
+    });
+  };
+  const head = contextFor({ pathname: "/tools/chatgpt/", method: "HEAD" });
+  const headResponse = await frozenToolFallback(head.context);
+  assert.equal(headResponse.status, 200);
+  assert.equal(headResponse.body, null);
+  assert.equal(headResponse.headers.get("Content-Length"), "99");
+  assert.equal(head.nextCalls(), 0);
+
+  for (const status of [301, 404, 410]) {
+    globalThis.fetch = async () => new Response("snapshot unavailable", { status: 503 });
+    const local = contextFor({ pathname: "/tools/chatgpt/" });
+    local.context.next = async () => new Response(`intentional ${status}`, {
+      status,
+      headers: status === 301 ? { Location: "/tools/new-route/" } : {},
+    });
+    const response = await frozenToolFallback(local.context);
+    assert.equal(response.status, status);
+    assert.equal(await response.text(), `intentional ${status}`);
+  }
+});
+
+test("broken frozen tool success does not turn a local unmarked 404 into a page miss", async () => {
+  globalThis.fetch = async () => new Response("partial frozen page", {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "999",
+    },
+  });
+
+  const cases = [
+    { status: 404, headers: {}, body: "local miss", expectedStatus: 502, expectedText: "Bad Gateway" },
+    {
+      status: 404,
+      headers: { "X-Utildesk-Route-State": "disabled" },
+      body: "intentional disabled 404",
+      expectedStatus: 404,
+      expectedText: "intentional disabled 404",
+    },
+    { status: 410, headers: {}, body: "intentional 410", expectedStatus: 410, expectedText: "intentional 410" },
+    {
+      status: 302,
+      headers: { Location: "/tools/new-route/" },
+      body: "intentional redirect",
+      expectedStatus: 302,
+      expectedText: "intentional redirect",
+    },
+  ];
+
+  for (const { status, headers, body, expectedStatus, expectedText } of cases) {
+    const local = contextFor({ pathname: "/tools/chatgpt/" });
+    local.context.next = async () => new Response(body, { status, headers });
+
+    const response = await frozenToolFallback(local.context);
+    assert.equal(response.status, expectedStatus);
+    assert.equal(await response.text(), expectedText);
+    if (expectedStatus === 502) assert.equal(response.headers.get("Cache-Control"), "no-store");
+    if (status === 404 && headers["X-Utildesk-Route-State"]) {
+      assert.equal(response.headers.get("X-Utildesk-Route-State"), "disabled");
+    }
+    if (status === 302) assert.equal(response.headers.get("Location"), "/tools/new-route/");
+  }
+
+  globalThis.fetch = async () => new Response("frozen miss", { status: 404 });
+  const actualFrozen404 = contextFor({ pathname: "/tools/chatgpt/" });
+  actualFrozen404.context.next = async () => new Response("local miss", { status: 404 });
+  const unchanged404 = await frozenToolFallback(actualFrozen404.context);
+  assert.equal(unchanged404.status, 404);
+  assert.equal(await unchanged404.text(), "local miss");
 });
 
 test("missing or malformed frozen snapshot markers keep the legacy fallback marker", async () => {

@@ -59,6 +59,7 @@ const RUNTIME_PREVIEW_MODE = "preview";
 const TOOL_HTML_CACHE_TTL_SECONDS = 30;
 const TOOL_HTML_CACHE_FORMAT = "tool-html-v1";
 const FROZEN_TOOL_FALLBACK_ORIGIN = "https://utildesk-tool-fallback.pages.dev";
+const MAX_FROZEN_TOOL_HTML_BYTES = 8 * 1024 * 1024;
 const FROZEN_TOOL_FALLBACK_MARKER = "frozen-7a4190c4";
 const FROZEN_SNAPSHOT_HEADER = "X-Utildesk-Frozen-Snapshot";
 const FROZEN_SNAPSHOT_MARKER_PATTERN = /^frozen-[a-z0-9-]{1,57}$/;
@@ -391,25 +392,130 @@ export async function proxyToolDetailWithCache(context, slug) {
   return result;
 };
 
+const isToolDetailHtmlGet = (request) => {
+  if (request.method !== "GET" || request.headers.has("range")) return false;
+  return Boolean(toolDetailSlug(new URL(request.url).pathname));
+};
+
+const readCompleteToolHtmlResponse = async (request, response) => {
+  if (
+    !isToolDetailHtmlGet(request) ||
+    !response.ok ||
+    response.status === 206 ||
+    response.status === 204 ||
+    response.status === 205 ||
+    !response.headers.get("content-type")?.toLowerCase().includes("text/html")
+  ) return response;
+
+  let reader;
+  try {
+    reader = response.body?.getReader();
+  } catch {
+    return null;
+  }
+  const chunks = [];
+  let totalBytes = 0;
+  if (reader) {
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        totalBytes += value.byteLength;
+        if (totalBytes > MAX_FROZEN_TOOL_HTML_BYTES) {
+          await reader.cancel().catch(() => {});
+          return null;
+        }
+        chunks.push(value);
+      }
+    } catch {
+      await reader.cancel().catch(() => {});
+      return null;
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
+  const headers = new Headers(response.headers);
+  const contentEncoding = headers.get("content-encoding")?.trim().toLowerCase();
+  const encodedBody = Boolean(contentEncoding && contentEncoding !== "identity");
+  const declaredLength = headers.get("content-length");
+  if (!encodedBody && declaredLength !== null) {
+    if (!/^\d+$/.test(declaredLength)) return null;
+    const expectedBytes = Number(declaredLength);
+    if (!Number.isSafeInteger(expectedBytes) || expectedBytes !== totalBytes) return null;
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  // Fetch may have decoded a content-encoded body. Its old length and encoding
+  // then describe the wire representation, not the bytes returned here.
+  if (encodedBody) {
+    headers.delete("content-length");
+    headers.delete("content-encoding");
+  }
+  return new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+};
+
+const incompleteToolPageResponse = () => new Response("Bad Gateway", {
+  status: 502,
+  headers: {
+    "Cache-Control": "no-store",
+    "Content-Type": "text/plain; charset=utf-8",
+  },
+});
+
+const localPagesToolFallback = async (context, sawBrokenFrozenSuccess = false) => {
+  try {
+    const response = await context.next();
+    if (
+      sawBrokenFrozenSuccess &&
+      response.status === 404 &&
+      !response.headers.get("X-Utildesk-Route-State")
+    ) return incompleteToolPageResponse();
+    const completeResponse = await readCompleteToolHtmlResponse(context.request, response);
+    return completeResponse ?? incompleteToolPageResponse();
+  } catch (error) {
+    if (isToolDetailHtmlGet(context.request)) return incompleteToolPageResponse();
+    throw error;
+  }
+};
+
 export const frozenToolFallback = async (context) => {
   const url = new URL(context.request.url);
   const frozen = new URL(`${url.pathname}${url.search}`, FROZEN_TOOL_FALLBACK_ORIGIN);
+  let response;
   try {
-    const response = await fetch(new Request(frozen, context.request));
-    if (!response.ok) return context.next();
-    const headers = new Headers(response.headers);
-    headers.delete("X-Utildesk-Content-Runtime");
-    const snapshotMarker = response.headers.get(FROZEN_SNAPSHOT_HEADER);
-    headers.set(
-      "X-Utildesk-Tool-Fallback",
-      snapshotMarker && FROZEN_SNAPSHOT_MARKER_PATTERN.test(snapshotMarker)
-        ? snapshotMarker
-        : FROZEN_TOOL_FALLBACK_MARKER,
-    );
-    return new Response(response.body, { status: response.status, headers });
+    response = await fetch(new Request(frozen, context.request));
   } catch {
-    return context.next();
+    return localPagesToolFallback(context);
   }
+  if (!response.ok) return localPagesToolFallback(context);
+
+  const completeResponse = await readCompleteToolHtmlResponse(context.request, response);
+  if (!completeResponse) return localPagesToolFallback(context, true);
+  const headers = new Headers(completeResponse.headers);
+  headers.delete("X-Utildesk-Content-Runtime");
+  const snapshotMarker = completeResponse.headers.get(FROZEN_SNAPSHOT_HEADER);
+  headers.set(
+    "X-Utildesk-Tool-Fallback",
+    snapshotMarker && FROZEN_SNAPSHOT_MARKER_PATTERN.test(snapshotMarker)
+      ? snapshotMarker
+      : FROZEN_TOOL_FALLBACK_MARKER,
+  );
+  return new Response(completeResponse.body, {
+    status: completeResponse.status,
+    statusText: completeResponse.statusText,
+    headers,
+  });
 };
 
 export const proxyRuntime = async (context, cluster = "ratgeber") => {
