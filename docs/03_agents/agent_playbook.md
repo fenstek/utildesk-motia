@@ -1,79 +1,17 @@
 ---
-title: Utildesk Motia — Agent Playbook
+title: Utildesk agent playbook
 ---
 
-# Utildesk Motia — Agent Playbook
+# Agent playbook
 
-## Core Principle
+## Check the owner before acting
 
-Agents must operate according to these principles:
+- Trace a command to its implementation and caller. Confirm which files or services it reads and writes, and which options actually change behavior.
+- For Google Sheets work, distinguish a read-only audit from a script's apply mode. Perform external writes only when the task calls for them and the chosen script exposes the intended operation.
+- Treat publishing and deploy scripts as side-effecting workflows: they can update the Sheet, modify Git refs, or trigger publication. They are not validation commands.
 
-- deterministic changes
-- patch-based modifications
-- no direct writes to critical data
-- auditable actions
+## Use the right QC path
 
-## Primary Agents
+The standalone [Sheet QC wrapper](../02_data_pipeline/qc_pipeline_handoff.md) runs four checks. Its --focus and --proposer values are labels, and pass-through --apply can mutate the Sheet. Its [routing test](../../scripts/tests/sheet_qc_pipeline.test.mjs) stubs Node and does not validate live Sheet or URL behavior.
 
-### Codex
-Primary role: **Engineering and repository operations**.
-- modify code, create scripts, refactor pipeline
-- generate patches, run repository audits
-- fix build issues
-
-### Claude
-Primary role: **Infrastructure and reasoning tasks**.
-- debugging complex issues, analyzing system behavior
-- planning architecture changes
-- Claude should not directly modify the sheet or repository unless instructed.
-
-### Automation Agents (n8n / cron)
-Primary role: **Routine automation**.
-- scheduled tasks, publishing, monitoring
-
-## Operational Boundaries
-
-Allowed: running scripts, creating patches, modifying repository code
-
-Restricted: direct sheet writes, manual editing of generated content, bypassing QC pipeline
-
-## Standard Agent Workflow
-
-\\\
-Detect issue → Run audit → Generate patch → Validate patch → Dry run → Apply patch → Re-run audit
-\\\
-
-## Content Automation Workflow
-
-\\\
-New tools discovered → Added to Google Sheet → QC validation → Content generation → Commit → Deploy
-\\\
-
-## Agent Command Reference
-
-\\\ash
-# Audit sheet
-node scripts/audit_sheet_snapshot.mjs
-
-# Run QC pipeline
-bash scripts/run_sheet_qc_pipeline.sh
-
-# Generate content
-node scripts/sheet_ai_autogen_9_strict_v2.mjs
-
-# Publish updates
-bash scripts/cron_publish_push.sh
-\\\
-
-## Safety Policies
-
-- Never bypass QC
-- Never modify generated files manually
-- Never introduce non-deterministic logic
-
-## Failure Recovery
-
-1. stop automation
-2. run audit
-3. identify root cause
-4. apply deterministic patch
+The scheduled tool publisher uses a different QC path. The current content and site relationship is summarized in the [system map](../01_architecture/system_map.md). Do not assume that a script named "pipeline" is the owner of the production flow; verify its caller in code.

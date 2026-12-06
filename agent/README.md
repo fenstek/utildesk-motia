@@ -27,5 +27,5 @@ Backup rollback:
   `git reset --hard <tag>`
 
 Notes:
-- Checks run against existing artifacts only. Build is not executed.
+- The checks inspect existing artifacts. A build runs only when `BUILD_CMD` is set; by default no build command is configured.
 - Dist checks are skipped if `site/dist` or `dist` do not exist.
