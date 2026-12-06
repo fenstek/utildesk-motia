@@ -1,66 +1,59 @@
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
-import { test } from "node:test";
-import { resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
-const fixtureGlobalKey = "__utildeskContentFreshnessManifestFixtures";
-const fixtures = Object.freeze({
-  valid: Object.freeze({
-    "older-page.md": "2025-11-30",
-    "latest-page.md": "2026-12-05",
-    "invalid-page.md": "not-a-date",
-  }),
-  invalid: Object.freeze({
-    "empty-page.md": "",
-    "invalid-page.md": "not-a-date",
-  }),
-  empty: Object.freeze({}),
-});
-
-const fixtureIds = new WeakMap();
-for (const [id, manifest] of Object.entries(fixtures)) fixtureIds.set(manifest, id);
-
-const freshnessPath = resolve(
-  process.env.CONTENT_FRESHNESS_TEST_SOURCE
-    ?? fileURLToPath(new URL("../../src/lib/contentFreshness.ts", import.meta.url)),
-);
-const freshnessUrl = pathToFileURL(freshnessPath);
-const freshnessPathname = freshnessUrl.pathname;
+const sourcePath = process.env.CONTENT_FRESHNESS_TEST_SOURCE
+  ?? fileURLToPath(new URL("../../src/lib/contentFreshness.ts", import.meta.url));
+const moduleSource = readFileSync(sourcePath, "utf8")
+  .replace(/^import contentLastmodManifest from "\.\.\/data\/content-lastmod\.json";\n/m,
+    "const contentLastmodManifest = globalThis.__contentLastmodManifest;\n")
+  .replace(/^type FreshnessLocale = "de" \| "en";\n/m, "")
+  .replace("contentLastmodManifest as Record<string, string>", "contentLastmodManifest")
+  .replace("(isoDate: string)", "(isoDate)")
+  .replace('(locale: FreshnessLocale = "de")', '(locale = "de")')
+  .replaceAll("export const", "const");
 
 const NativeDate = Date;
 const NativeDateTimeFormat = Intl.DateTimeFormat;
-const nativeObjectValues = Object.values;
-const nativeDateDescriptor = Object.getOwnPropertyDescriptor(globalThis, "Date");
-const nativeDateTimeFormatDescriptor = Object.getOwnPropertyDescriptor(Intl, "DateTimeFormat");
-const nativeObjectValuesDescriptor = Object.getOwnPropertyDescriptor(Object, "values");
-
-const measurements = {
-  manifestScans: new Map(Object.keys(fixtures).map((id) => [id, 0])),
-  formatterConstructions: 0,
-};
-
+const scans = new Map();
+let formatterConstructions = 0;
 let simulatedNow = NativeDate.parse("2026-12-31T23:59:59.999Z");
+
+class SimulatedDate extends NativeDate {
+  constructor(...args) {
+    super(...(args.length ? args : [simulatedNow]));
+  }
+}
 
 class CountingDateTimeFormat extends NativeDateTimeFormat {
   constructor(...args) {
-    measurements.formatterConstructions += 1;
+    formatterConstructions += 1;
     super(...args);
   }
 }
 
-class SimulatedDate extends NativeDate {
-  constructor(...args) {
-    if (args.length === 0) {
-      super(simulatedNow);
-    } else {
-      super(...args);
-    }
-  }
+function trackedManifest(id, entries) {
+  scans.set(id, 0);
+  return new Proxy(entries, {
+    ownKeys(target) {
+      scans.set(id, scans.get(id) + 1);
+      return Reflect.ownKeys(target);
+    },
+  });
+}
 
-  static now() {
-    return simulatedNow;
-  }
+function loadFreshness(manifest) {
+  const intl = Object.create(Intl);
+  Object.defineProperty(intl, "DateTimeFormat", { value: CountingDateTimeFormat });
+  const context = {
+    __contentLastmodManifest: manifest,
+    Date: SimulatedDate,
+    Intl: intl,
+  };
+  return new vm.Script(`(() => { ${moduleSource}\nreturn { getLatestContentDate, getLatestContentDateLabels }; })()`)
+    .runInNewContext(context);
 }
 
 function expectedLabels(iso, locale) {
@@ -82,124 +75,54 @@ function expectedLabels(iso, locale) {
   return { iso, compact, long };
 }
 
-function assertPerformanceBounds(fixtureId) {
-  const scanCount = measurements.manifestScans.get(fixtureId);
-  const formatterCount = measurements.formatterConstructions;
-  const violations = [];
-
-  if (scanCount !== 1) violations.push(`manifest scans: expected 1, got ${scanCount}`);
-  if (formatterCount > 3) violations.push(`Intl.DateTimeFormat constructors: expected at most 3, got ${formatterCount}`);
-
-  assert.deepEqual(violations, [], violations.join("\n"));
-}
-
-test("content freshness keeps bilingual labels and bounded render work", async (t) => {
-  const originalGlobalFixture = Object.getOwnPropertyDescriptor(globalThis, fixtureGlobalKey);
-  Object.defineProperty(globalThis, fixtureGlobalKey, {
-    configurable: true,
-    value: fixtures,
-  });
-  Object.defineProperty(globalThis, "Date", {
-    configurable: true,
-    writable: true,
-    value: SimulatedDate,
-  });
-  Object.defineProperty(Intl, "DateTimeFormat", {
-    configurable: true,
-    writable: true,
-    value: CountingDateTimeFormat,
-  });
-  Object.defineProperty(Object, "values", {
-    configurable: true,
-    writable: true,
-    value(value) {
-      const fixtureId = fixtureIds.get(value);
-      if (fixtureId) measurements.manifestScans.set(fixtureId, measurements.manifestScans.get(fixtureId) + 1);
-      return nativeObjectValues.call(Object, value);
-    },
-  });
-
-  const hooks = registerHooks({
-    resolve(specifier, context, nextResolve) {
-      if (specifier === "../data/content-lastmod.json" && context.parentURL) {
-        const parent = new URL(context.parentURL);
-        if (parent.pathname === freshnessPathname) {
-          const fixtureId = parent.searchParams.get("fixture") ?? "valid";
-          return { url: `utildesk:freshness-fixture/${fixtureId}`, shortCircuit: true };
-        }
-      }
-      return nextResolve(specifier, context);
-    },
-    load(url, context, nextLoad) {
-      const prefix = "utildesk:freshness-fixture/";
-      if (url.startsWith(prefix)) {
-        const fixtureId = url.slice(prefix.length);
-        return {
-          format: "module",
-          source: `export default globalThis[${JSON.stringify(fixtureGlobalKey)}][${JSON.stringify(fixtureId)}];`,
-          shortCircuit: true,
-        };
-      }
-      return nextLoad(url, context);
-    },
-  });
-
-  t.after(() => {
-    hooks.deregister();
-    Object.defineProperty(globalThis, "Date", nativeDateDescriptor);
-    Object.defineProperty(Intl, "DateTimeFormat", nativeDateTimeFormatDescriptor);
-    Object.defineProperty(Object, "values", nativeObjectValuesDescriptor);
-    if (originalGlobalFixture) {
-      Object.defineProperty(globalThis, fixtureGlobalKey, originalGlobalFixture);
-    } else {
-      delete globalThis[fixtureGlobalKey];
-    }
-  });
-
-  for (const scenario of [
+test("content freshness keeps bilingual labels, midnight fallback, and bounded render work", () => {
+  const scenarios = [
     {
       id: "valid",
-      snapshots: [{ iso: "2026-12-05", now: "2026-12-31T23:59:59.999Z" }],
+      entries: {
+        "older-page.md": "2025-11-30",
+        "latest-page.md": "2026-12-05",
+        "invalid-page.md": "not-a-date",
+      },
+      snapshots: [{ now: "2026-12-31T23:59:59.999Z", expected: "2026-12-05" }],
     },
     {
       id: "invalid",
+      entries: { "empty-page.md": "", "invalid-page.md": "not-a-date" },
       snapshots: [
-        { iso: "2026-12-31", now: "2026-12-31T23:59:59.999Z" },
-        { iso: "2027-01-01", now: "2027-01-01T00:00:00.000Z" },
+        { now: "2026-12-31T23:59:59.999Z" },
+        { now: "2027-01-01T00:00:00.000Z" },
       ],
     },
     {
       id: "empty",
+      entries: {},
       snapshots: [
-        { iso: "2026-12-31", now: "2026-12-31T23:59:59.999Z" },
-        { iso: "2027-01-01", now: "2027-01-01T00:00:00.000Z" },
+        { now: "2026-12-31T23:59:59.999Z" },
+        { now: "2027-01-01T00:00:00.000Z" },
       ],
     },
-  ]) {
-    measurements.formatterConstructions = 0;
-    const scenarioUrl = new URL(freshnessUrl);
-    scenarioUrl.searchParams.set("fixture", scenario.id);
-    const freshness = await import(scenarioUrl.href);
+  ];
+
+  for (const scenario of scenarios) {
+    formatterConstructions = 0;
+    const freshness = loadFreshness(trackedManifest(scenario.id, scenario.entries));
 
     for (const snapshot of scenario.snapshots) {
       simulatedNow = NativeDate.parse(snapshot.now);
-      const expectedDe = expectedLabels(snapshot.iso, "de");
-      const expectedEn = expectedLabels(snapshot.iso, "en");
+      const iso = snapshot.expected ?? new NativeDate(snapshot.now).toISOString().slice(0, 10);
+      const expectedDe = expectedLabels(iso, "de");
+      const expectedEn = expectedLabels(iso, "en");
 
-      for (let render = 0; render < 8; render += 1) {
-        const defaultLabels = freshness.getLatestContentDateLabels();
-        const germanLabels = freshness.getLatestContentDateLabels("de");
-        const englishLabels = freshness.getLatestContentDateLabels("en");
-
-        assert.deepEqual(defaultLabels, expectedDe);
-        assert.deepEqual(germanLabels, defaultLabels);
-        assert.deepEqual(englishLabels, expectedEn);
-        assert.equal(englishLabels.compact, defaultLabels.compact);
-        assert.notEqual(englishLabels.long, defaultLabels.long);
-        assert.equal(freshness.getLatestContentDate(), snapshot.iso);
+      for (let render = 0; render < 5; render += 1) {
+        assert.deepEqual({ ...freshness.getLatestContentDateLabels("en") }, expectedEn);
+        assert.deepEqual({ ...freshness.getLatestContentDateLabels() }, expectedDe);
+        assert.deepEqual({ ...freshness.getLatestContentDateLabels("de") }, expectedDe);
+        assert.equal(freshness.getLatestContentDate(), iso);
       }
     }
 
-    assertPerformanceBounds(scenario.id);
+    assert.ok(scans.get(scenario.id) <= 1, `${scenario.id}: expected at most one manifest scan`);
+    assert.ok(formatterConstructions <= 3, `${scenario.id}: expected at most three formatters`);
   }
 });

@@ -15,53 +15,33 @@ const GENERIC_TAGS = new Set([
 ]);
 
 function comparisonTag(value) {
-  // Also collapse the legacy mojibake spelling of the generic productivity tag.
-  return String(value ?? "")
-    .trim()
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .replace(/¤/g, "");
+  // Collapse accents and the legacy mojibake spelling of Produktivität.
+  return value.normalize("NFKD").replace(/\p{M}/gu, "").replace(/¤/g, "");
 }
 
-export function isOfficialUrlPresent(value) {
+function isOfficialUrlPresent(value) {
   const normalized = String(value ?? "").trim().toLowerCase();
   return !MISSING_URL_VALUES.has(normalized);
 }
 
-export function normalizePublishTags(value) {
-  const source = Array.isArray(value) ? value : String(value ?? "").split(",");
+export function inspectPublishInputs({ officialUrl, tags } = {}) {
+  const sourceTags = Array.isArray(tags) ? tags : String(tags ?? "").split(",");
   const seen = new Set();
-  const tags = [];
+  const normalizedTags = [];
+  let hasSpecificTag = false;
 
-  for (const rawTag of source) {
+  for (const rawTag of sourceTags) {
     const tag = String(rawTag ?? "").trim().toLowerCase();
     if (!tag || seen.has(tag)) continue;
+
     seen.add(tag);
-    tags.push(tag);
+    normalizedTags.push(tag);
+    if (!GENERIC_TAGS.has(comparisonTag(tag))) hasSpecificTag = true;
   }
 
-  return tags;
-}
-
-export function hasSpecificPublishTag(value) {
-  return normalizePublishTags(value).some((tag) => !GENERIC_TAGS.has(comparisonTag(tag)));
-}
-
-export function inspectPublishInputs({ officialUrl, tags } = {}) {
-  const normalizedTags = normalizePublishTags(tags);
-  const officialUrlPresent = isOfficialUrlPresent(officialUrl);
-  const hasSpecificTag = normalizedTags.some((tag) => !GENERIC_TAGS.has(comparisonTag(tag)));
-  const reasons = [];
-
-  if (!officialUrlPresent) reasons.push("missing_official_url");
-  if (!hasSpecificTag) reasons.push("missing_specific_tag");
-
   return {
-    inputsOk: reasons.length === 0,
-    officialUrlPresent,
+    officialUrlPresent: isOfficialUrlPresent(officialUrl),
     normalizedTags,
     hasSpecificTag,
-    reasons,
   };
 }

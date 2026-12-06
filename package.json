@@ -8,6 +8,7 @@
     "check:editorial": "node scripts/check_editorial_templates.mjs",
     "check:tool-quality": "node scripts/check_tool_quality_guard.mjs",
     "test:publish-readiness": "node --test scripts/tests/publish_readiness.test.mjs scripts/tests/url_policy_url_suspicion.test.mjs",
+    "test:agent-guards": "node --test agent/tests/disabled_tools.test.mjs",
     "audit:templates": "node scripts/audit-templates.mjs",
     "apply:tool-quality": "node scripts/apply-tool-quality-frontmatter.mjs",
     "normalize:categories": "node --no-warnings scripts/normalize-categories.ts",
