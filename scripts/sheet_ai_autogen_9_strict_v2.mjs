@@ -14,6 +14,7 @@ import { google } from 'googleapis';
 import { resolveOfficialUrlByDDG } from './resolve_official_url_ddg_v1.mjs';
 import { validateOfficialUrl } from './lib/url_policy.mjs';
 import { normalizeTags } from './lib/tag_policy.mjs';
+import { inspectPublishInputs } from './lib/publish_readiness.mjs';
 
 let chooseOfficialUrlGpt = async () => ({ ok: false, reason: 'gpt_module_unavailable', confidence: 0 });
 let isGptUrlEnabled = () => false;
@@ -1028,9 +1029,9 @@ async function main(){
       // â”€â”€â”€ GATE 2: tags (hard gate, v2.4 = same as v2.3) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
       // Normalize: deduplicate, lowercase, strip empty.
       // Require at least 1 specific tag beyond the generic 'ai' bucket.
-      const tagsDeduped = [...new Set(tags.split(',').map(t => t.trim().toLowerCase()).filter(Boolean))];
-      const specificTags = tagsDeduped.filter(t => t !== 'ai' && t !== 'produktivitÃ¤t');
-      const tagsInvalid = specificTags.length === 0;
+      const readiness = inspectPublishInputs({ officialUrl: safeOfficial, tags });
+      const tagsDeduped = readiness.normalizedTags;
+      const tagsInvalid = !readiness.hasSpecificTag;
       const cleanTags = tagsDeduped.join(',');
 
       // â”€â”€â”€ Determine final status â€” NEW only if BOTH gates pass â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

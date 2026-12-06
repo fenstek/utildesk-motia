@@ -1,0 +1,27 @@
+name: Content freshness regression
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/content-freshness.yml"
+      - "site/src/lib/contentFreshness.ts"
+      - "site/scripts/tests/content_freshness.test.mjs"
+  push:
+    branches:
+      - master
+    paths:
+      - ".github/workflows/content-freshness.yml"
+      - "site/src/lib/contentFreshness.ts"
+      - "site/scripts/tests/content_freshness.test.mjs"
+
+jobs:
+  content-freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Run content freshness regression
+        run: node --experimental-strip-types --test site/scripts/tests/content_freshness.test.mjs

@@ -61,12 +61,13 @@ status = NEW  (with advisory flag logged) if:
 ## Gate 2 — tags (autogen, `sheet_ai_autogen_9_strict_v2.mjs`)
 
 **Location:** gate v2.4, alongside Gate 1.
+Shared URL-presence and tag classification helpers live in `scripts/lib/publish_readiness.mjs` and have fixture coverage in `scripts/tests/publish_readiness.test.mjs`.
 
 **Logic:**
 ```
 status = NEEDS_REVIEW  if:
   - tags list (comma-separated, column D) has no specific tag
-  - i.e. after removing "ai" and "produktivität", the list is empty
+  - i.e. after removing generic labels (`ai` and productivity variants, including legacy spellings), the list is empty
 ```
 
 **Note written:** `blocked:missing/invalid tags`
@@ -291,7 +292,7 @@ coding, developer-tools, api, translation, education, customer-support, meeting
 llm, image, video, audio, devtools, automation, writing, productivity, design
 ```
 
-If a row's tags are only `"ai"` or empty, it fails this gate.
+If a row's tags contain only generic labels such as `"ai"` or `"produktivität"`, or are empty, it fails this gate.
 
 ---
 

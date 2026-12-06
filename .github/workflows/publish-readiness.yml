@@ -1,0 +1,44 @@
+name: Publish readiness contract
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/publish-readiness.yml"
+      - "CLAUDE.md"
+      - "scripts/AUTOMATION.md"
+      - "scripts/PUBLISH_GATES.md"
+      - "scripts/lib/publish_readiness.mjs"
+      - "scripts/lib/url_policy.mjs"
+      - "scripts/sheet_ai_autogen_9_strict_v2.mjs"
+      - "scripts/test_run_9_full.mjs"
+      - "scripts/tests/publish_readiness.test.mjs"
+      - "scripts/tests/url_policy_url_suspicion.test.mjs"
+      - "package.json"
+  push:
+    branches:
+      - master
+    paths:
+      - ".github/workflows/publish-readiness.yml"
+      - "CLAUDE.md"
+      - "scripts/AUTOMATION.md"
+      - "scripts/PUBLISH_GATES.md"
+      - "scripts/lib/publish_readiness.mjs"
+      - "scripts/lib/url_policy.mjs"
+      - "scripts/sheet_ai_autogen_9_strict_v2.mjs"
+      - "scripts/test_run_9_full.mjs"
+      - "scripts/tests/publish_readiness.test.mjs"
+      - "scripts/tests/url_policy_url_suspicion.test.mjs"
+      - "package.json"
+
+jobs:
+  publish-readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check publish readiness fixtures
+        run: npm run test:publish-readiness

@@ -9,18 +9,19 @@
 - `content/tools/_*.md` считаются disabled/ignored и должны пропускаться всеми guard-скриптами (включая `check_duplicates.mjs`)
 - **Публикация без official_url запрещена** — см. PUBLISH_GATES.md
 
-## ОБЯЗАТЕЛЬНЫЕ ГЕЙТЫ (v2.3, добавлены 2026-02)
+## ОБЯЗАТЕЛЬНЫЕ ГЕЙТЫ
 
 Подробнее: `scripts/PUBLISH_GATES.md`
+Логика наличия official_url и специфичных тегов находится в `scripts/lib/publish_readiness.mjs`; проверки запускаются командой `npm run test:publish-readiness`.
 
 ### Гейт 1 — official_url в autogen
 `sheet_ai_autogen_9_strict_v2.mjs` перед записью строки проверяет:
-- official_url непустой, https, не в denylist, hostname содержит slug-токен
+- official_url непустой, https и проходит URL policy; несовпадение hostname со slug — только advisory flag, не блокировка
 - Если нет → status=NEEDS_REVIEW, notes содержит причину
 - Счётчик: `blocked_missing_url` в url_resolution_summary
 
 ### Гейт 2 — tags в autogen
-- Хотя бы 1 конкретный тег (не просто "ai")
+- Хотя бы один конкретный тег после удаления общих меток `ai` и `produktivität` (включая legacy-написания)
 - Если нет → status=NEEDS_REVIEW, notes="blocked:missing/invalid tags"
 - Счётчик: `blocked_missing_tags`
 
