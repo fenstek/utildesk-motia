@@ -394,7 +394,7 @@ paragraphs:                     # § 01 … § 04 (Body)
       features: [["Dialog-Assistenz", "…"], …] }
 ```
 
-Pipeline-Hinweis: `paragraphs` / `fit` / `cases` / `features` / `faqs` müssen im Generator `generate_tool_md.mjs` ergänzt werden, **aber das ist nicht Teil dieser Designbatch** (CLAUDE.md verbietet Pipeline-Eingriffe ohne Routenzwang). Für die erste Implementierung: Fallback-Schema akzeptieren, fehlende Felder → Section nicht rendern.
+Pipeline-Hinweis: `paragraphs` / `fit` / `cases` / `features` / `faqs` müssen im Generator `generate_tool_md.mjs` ergänzt werden, **aber das ist nicht Teil dieser Designbatch**. Für die erste Implementierung: Fallback-Schema akzeptieren, fehlende Felder → Section nicht rendern.
 
 ---
 
@@ -410,7 +410,7 @@ Pipeline-Hinweis: `paragraphs` / `fit` / `cases` / `features` / `faqs` müssen i
 | TL;DR | < 3 Items | Section auslassen. |
 | § 01 Drop-Cap | Body beginnt mit Zahl/Klammer | Drop-Cap überspringen, erstes Wort komplett normal. |
 | `fit` / `cases` / `features` | leer | jeweilige Section nicht rendern (kein leerer Rahmen). |
-| Schlussbild | kein Asset | Slot bleibt `--parchment` mit Placeholder. **Keine Bildgenerierung** (CLAUDE.md, Constraint 1). |
+| Schlussbild | kein Asset | Slot bleibt `--parchment` mit Placeholder. **Keine Bildgenerierung**. |
 | FAQ | `faqs.length === 0` | § 08 komplett auslassen. |
 | Alternativen | < 3 | Grid mit `repeat(N, 1fr)`; bei 0 Section auslassen, kein „leerer Block". |
 | Colophon | `decisions_used_in = 0` | Zeile bleibt, Wert `0`. |
@@ -487,7 +487,7 @@ Keine globale Scroll-Animation. Header bleibt wie heute (sticky-Verhalten unver�
 
 ## 10. Implementation Notes (Astro)
 
-Stack ist Astro + globale CSS unter `site/public/styles/global.css` (siehe CLAUDE.md, kritischer Pfad).
+Stack ist Astro + globale CSS unter `site/src/styles/global.css`.
 
 - **Komponenten anlegen** unter `site/src/components/tool-akte/`:
   - `AkteMasthead.astro`
@@ -504,8 +504,8 @@ Stack ist Astro + globale CSS unter `site/public/styles/global.css` (siehe CLAUD
   - `AkteColophon.astro`
   - `Monogram.astro`
 - Route-Datei: `site/src/pages/tools/[slug].astro` rendert in der Reihenfolge §1.
-- **Tokens als CSS-Variablen** in `global.css` ergänzen (Suffix `--akte-*` oder direkt `--paper`, falls noch nicht existent). Lokale Komponenten-Klassen statt Inline-Styles, damit kein `!important` nötig ist (siehe `TOKEN_SAVING.md`).
-- **Header/Footer** bleibt der Live-Header (`BaseLayout.astro`). Verlinkung auf Datenschutz/Impressum bleibt erhalten (CLAUDE.md, „Must preserve").
+- **Tokens als CSS-Variablen** in `site/src/styles/global.css` ergänzen (Suffix `--akte-*` oder direkt `--paper`, falls noch nicht existent). Lokale Komponenten-Klassen statt Inline-Styles, damit kein `!important` nötig ist.
+- **Header/Footer** bleiben die Live-Struktur aus `BaseLayout.astro`. Datenschutz und Impressum bleiben verlinkt.
 - **Pill-Tabbar** aus `01-akte-fig.png` ist **Demo-only** — nicht implementieren.
 - **Mode-/Old-Version-Switch** gehört per Visual-Targets „top-right area, not in the central issue badge" — falls nötig, neben das Such-Icon. Aus Scope dieser Akte aber draußen.
 - **Bilder**: nur vorhandene Assets aus `content/images/` / `site/public/` einsetzen. Bei fehlen: `--parchment`-Slot anzeigen, **nichts generieren**.
@@ -517,7 +517,7 @@ Stack ist Astro + globale CSS unter `site/public/styles/global.css` (siehe CLAUD
 
 Nach Implementierung (siehe `CHECKLIST.md`):
 
-1. `git diff --stat` — nur Dateien in `site/src/pages/tools/`, `site/src/components/tool-akte/`, `site/public/styles/global.css`.
+1. `git diff --stat` — nur Dateien in `site/src/pages/tools/`, `site/src/components/tool-akte/`, `site/src/styles/global.css`.
 2. `npm --prefix site run build` — grün.
 3. `/tools/chatgpt/` und `/tools/zapier/` lokal 200, manueller Screenshot @1440 und @375.
 4. `scripts/claude_design_build_check.ps1` — grün.
@@ -531,5 +531,5 @@ Nach Implementierung (siehe `CHECKLIST.md`):
 - Header-Pill-Nav, Mode-Switch, Theme-Toggle.
 - Homepage `DSHome`, Decision-Sheet `DSSheet`, Inventar `DSInventar`, Ratgeber-Archiv — eigene Batches.
 - Druck-Stylesheet.
-- Bildgenerierung jeglicher Art (CLAUDE.md, Constraint 1).
+- Bildgenerierung jeglicher Art.
 - Pipeline-Änderungen am Generator (`generate_tool_md.mjs`, `finalize_md.mjs`) — separate Konversation.

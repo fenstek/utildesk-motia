@@ -6,6 +6,8 @@ on:
       - ".github/workflows/content-freshness.yml"
       - "site/src/lib/contentFreshness.ts"
       - "site/scripts/tests/content_freshness.test.mjs"
+      - "site/scripts/tests/content_freshness_probe.mjs"
+      - "site/scripts/tests/content_freshness_loader.mjs"
   push:
     branches:
       - master
@@ -13,6 +15,8 @@ on:
       - ".github/workflows/content-freshness.yml"
       - "site/src/lib/contentFreshness.ts"
       - "site/scripts/tests/content_freshness.test.mjs"
+      - "site/scripts/tests/content_freshness_probe.mjs"
+      - "site/scripts/tests/content_freshness_loader.mjs"
 
 jobs:
   content-freshness:
@@ -24,4 +28,4 @@ jobs:
         with:
           node-version: "22.12.0"
       - name: Run content freshness regression
-        run: node --test site/scripts/tests/content_freshness.test.mjs
+        run: node --experimental-strip-types --test site/scripts/tests/content_freshness.test.mjs
