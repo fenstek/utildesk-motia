@@ -2,6 +2,7 @@
 import BaseLayout from "../../src/layouts/BaseLayout.astro";
 import ContentJump from "../../src/components/ContentJump.astro";
 import UnreviewedToolNotice from "../../src/components/UnreviewedToolNotice.astro";
+import ObsidianNoteGraph from "./ObsidianNoteGraph.astro";
 import { CATEGORIES } from "../../src/lib/categories";
 import { tagHref } from "../../src/lib/tagRoutes";
 import { getToolEditorialParallax } from "../../src/lib/toolEditorialParallax.mjs";
@@ -144,12 +145,14 @@ const priceModel = view.priceModel;
 
       {view.editorialFigureHtml && <div
         class="akte-feature-visual"
-        data-parallax-slug={editorialParallax?.slug}
-        data-parallax-poster-hash={editorialParallax?.posterHash}
-        data-parallax-depth-map={editorialParallax?.depthMap}
-        set:html={view.editorialFigureHtml}
-      ></div>}
+        data-parallax-slug={entry.slug === "obsidian" ? undefined : editorialParallax?.slug}
+        data-parallax-poster-hash={entry.slug === "obsidian" ? undefined : editorialParallax?.posterHash}
+        data-parallax-depth-map={entry.slug === "obsidian" ? undefined : editorialParallax?.depthMap}
+      >
+        {entry.slug === "obsidian" ? <ObsidianNoteGraph locale={locale} /> : <Fragment set:html={view.editorialFigureHtml} />}
+      </div>}
       {editorialParallax && <script is:inline type="module" src="/runtime-assets/tool-editorial-parallax.js"></script>}
+      {entry.slug === "obsidian" && view.editorialFigureHtml && <script is:inline type="module" src="/runtime-assets/obsidian-note-graph.js"></script>}
       <section class:list={["akte-verdict-card", `akte-verdict-card-${view.editorialVerdict.kind}`]} aria-label={en ? "Editorial verdict" : "Redaktionelles Verdikt"}>
         <span class="akte-verdict-tab">{en ? "Editorial verdict" : "Verdikt der Redaktion"}</span>
         <div class="akte-verdict-main"><span class="akte-verdict-glyph">{view.editorialVerdict.icon}</span><div class="akte-verdict-copy">

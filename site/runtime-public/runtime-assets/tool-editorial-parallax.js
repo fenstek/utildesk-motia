@@ -5,7 +5,7 @@
   const slug = visual.dataset.parallaxSlug;
   const posterHash = visual.dataset.parallaxPosterHash;
   const depthMapUrl = visual.dataset.parallaxDepthMap;
-  const allowedSlugs = new Set(["anthropic-api", "nextcloud", "obsidian", "tynker"]);
+  const allowedSlugs = new Set(["anthropic-api", "nextcloud", "tynker"]);
   if (!allowedSlugs.has(slug) || !/^[a-f0-9]{64}$/.test(posterHash || "")) return;
   if (depthMapUrl !== `/runtime-assets/depth-maps/tool-editorial/${slug}.png`) return;
 

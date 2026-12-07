@@ -8,11 +8,10 @@ import { getToolEditorialParallax, TOOL_EDITORIAL_PARALLAX_POSTERS } from "../..
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
-test("parallax is scoped to the four approved slugs and exact poster hashes", async () => {
+test("parallax is scoped to the three approved slugs and exact poster hashes", async () => {
   assert.deepEqual(Object.keys(TOOL_EDITORIAL_PARALLAX_POSTERS).sort(), [
     "anthropic-api",
     "nextcloud",
-    "obsidian",
     "tynker",
   ]);
 
@@ -26,5 +25,7 @@ test("parallax is scoped to the four approved slugs and exact poster hashes", as
     assert.equal(getToolEditorialParallax(slug, "0".repeat(64)), null);
   }
 
+  assert.equal(getToolEditorialParallax("obsidian", "bc50e33797f2eb43c905e6fe772ebe68762ce90d01da8dac546c04a575a48e95"), null);
+  assert.equal(existsSync(path.join(siteRoot, "runtime-public", "runtime-assets/depth-maps/tool-editorial/obsidian.png")), false);
   assert.equal(getToolEditorialParallax("claude", "b40efb0586746c5729e971ce95145dceac524a827a6afb66e802e508834d7e33"), null);
 });

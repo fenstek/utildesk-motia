@@ -1,0 +1,328 @@
+---
+interface Props {
+  locale: "de" | "en";
+}
+
+type GraphNode = { id: string; title: string; x: number; y: number; radius: number; color: string };
+
+const { locale } = Astro.props;
+const en = locale === "en";
+const clusters = [
+  {
+    id: "projects",
+    center: { x: 258, y: 231 },
+    color: "#a797ee",
+    de: ["Projektübersicht", "Aufgaben", "Roadmap", "Gesprächsnotizen", "Ziele", "Entscheidungen", "Ideensammlung", "Meilensteine", "Offene Fragen", "Materialien"],
+    en: ["Projects index", "Task board", "Roadmap", "Meeting notes", "Goals", "Decisions", "Idea log", "Milestones", "Open questions", "Resources"],
+  },
+  {
+    id: "research",
+    center: { x: 840, y: 208 },
+    color: "#a8b2d8",
+    de: ["Forschung", "Quellen", "Methoden", "Erkenntnisse", "Konzepte", "Referenzen", "Beobachtungen", "Lektürenotizen", "Fachbegriffe", "Exzerpte"],
+    en: ["Research", "Sources", "Methods", "Findings", "Concepts", "References", "Observations", "Reading notes", "Glossary", "Excerpts"],
+  },
+  {
+    id: "writing",
+    center: { x: 412, y: 529 },
+    color: "#b896e8",
+    de: ["Schreibtisch", "Gliederung", "Entwürfe", "Themen", "Storykarte", "Beispiele", "Zitate", "Lektorat", "Stilregeln", "Veröffentlichung"],
+    en: ["Writing desk", "Outline", "Drafts", "Topics", "Story map", "Examples", "Quotes", "Review notes", "Style guide", "Published"],
+  },
+  {
+    id: "archive",
+    center: { x: 946, y: 514 },
+    color: "#9989d4",
+    de: ["Archiv", "Dauerhafte Notizen", "Verknüpfungen", "Themenkarte", "Lesezeichen", "Sammlungen", "Vorlagen", "Textbausteine", "Markierungen", "Index"],
+    en: ["Archive", "Evergreen notes", "Connections", "Topic map", "Bookmarks", "Collections", "Templates", "Snippets", "Highlights", "Index"],
+  },
+];
+const offsets = [
+  [-124, -13], [-91, -76], [-47, -38], [-13, -117], [31, -63],
+  [76, -17], [109, -69], [114, 39], [46, 101], [-52, 80],
+];
+const nodes: GraphNode[] = [
+  { id: "graph-view", title: "Graph View", x: 602, y: 369, radius: 9.5, color: "#d1c1ff" },
+];
+const clusterNodeIds: string[][] = [];
+
+for (const [clusterIndex, cluster] of clusters.entries()) {
+  const titles = en ? cluster.en : cluster.de;
+  const angle = clusterIndex * 0.71 - 0.26;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const clusterIds: string[] = [];
+
+  for (const [index, title] of titles.entries()) {
+    const [dx, dy] = offsets[index];
+    const id = `${cluster.id}-${index + 1}`;
+    nodes.push({
+      id,
+      title,
+      x: Math.round(cluster.center.x + dx * cos - dy * sin),
+      y: Math.round(cluster.center.y + dx * sin + dy * cos),
+      radius: 3 + ((index * 7 + clusterIndex * 3) % 5) * 0.65,
+      color: cluster.color,
+    });
+    clusterIds.push(id);
+  }
+
+  clusterNodeIds.push(clusterIds);
+}
+
+const nodeById = new Map(nodes.map((node) => [node.id, node]));
+const edges: Array<[string, string]> = [];
+const edgeKeys = new Set<string>();
+const connect = (from: string, to: string) => {
+  const key = [from, to].sort().join(":");
+  if (from === to || edgeKeys.has(key)) return;
+  edgeKeys.add(key);
+  edges.push([from, to]);
+};
+
+for (const clusterIds of clusterNodeIds) {
+  for (let index = 0; index < clusterIds.length; index += 1) {
+    connect(clusterIds[index], clusterIds[(index + 1) % clusterIds.length]);
+    if (index % 2 === 0) connect(clusterIds[index], clusterIds[(index + 3) % clusterIds.length]);
+    if (index % 3 === 0) connect(clusterIds[index], clusterIds[(index + 5) % clusterIds.length]);
+  }
+}
+
+for (const clusterIds of clusterNodeIds) {
+  connect("graph-view", clusterIds[0]);
+  connect("graph-view", clusterIds[5]);
+}
+
+for (let index = 0; index < clusterNodeIds.length; index += 1) {
+  const current = clusterNodeIds[index];
+  const next = clusterNodeIds[(index + 1) % clusterNodeIds.length];
+  connect(current[2], next[7]);
+  connect(current[6], next[1]);
+}
+
+const hint = en
+  ? "Sample network · Hover, focus, or tap a note; arrow keys move between notes."
+  : "Beispielgraph · Knoten überfahren, fokussieren oder antippen; Pfeiltasten wechseln zwischen Notizen.";
+---
+
+<figure class="obsidian-note-graph" data-obsidian-note-graph>
+  <svg
+    class="obsidian-note-graph__svg"
+    viewBox="0 0 1200 750"
+    role="group"
+    aria-labelledby="obsidian-note-graph-title"
+    aria-describedby="obsidian-note-graph-hint"
+  >
+    <title id="obsidian-note-graph-title">{en ? "Obsidian-style note network preview" : "Vorschau eines Obsidian-Notiznetzwerks"}</title>
+    <desc>{en ? "Forty-one sample notes connected by links. Focus or hover a note to see its direct connections." : "Ein Beispielnetzwerk aus 41 verknüpften Notizen. Fokus oder Hover zeigt direkte Verbindungen."}</desc>
+    <defs>
+      <radialGradient id="obsidian-graph-violet-glow">
+        <stop offset="0" stop-color="#7759c7" stop-opacity=".19" />
+        <stop offset="1" stop-color="#7759c7" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="obsidian-graph-blue-glow">
+        <stop offset="0" stop-color="#48547e" stop-opacity=".16" />
+        <stop offset="1" stop-color="#48547e" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect class="obsidian-note-graph__surface" width="1200" height="750" rx="0" />
+    <circle cx="256" cy="231" r="250" fill="url(#obsidian-graph-violet-glow)" />
+    <circle cx="841" cy="208" r="260" fill="url(#obsidian-graph-blue-glow)" />
+    <circle cx="728" cy="534" r="260" fill="url(#obsidian-graph-violet-glow)" />
+    <g class="obsidian-note-graph__edges" aria-hidden="true">
+      {edges.map(([from, to]) => {
+        const source = nodeById.get(from)!;
+        const target = nodeById.get(to)!;
+        return <line
+          class="obsidian-note-graph__edge"
+          data-edge-from={from}
+          data-edge-to={to}
+          x1={source.x}
+          y1={source.y}
+          x2={target.x}
+          y2={target.y}
+          vector-effect="non-scaling-stroke"
+        />;
+      })}
+    </g>
+    <g class="obsidian-note-graph__nodes">
+      {nodes.map((node, index) => <g
+        class="obsidian-note-graph__node"
+        data-obsidian-graph-node
+        data-note-id={node.id}
+        data-note-title={node.title}
+        data-x={node.x}
+        data-y={node.y}
+        tabindex={index === 0 ? "0" : "-1"}
+        role="button"
+        aria-label={node.title}
+        aria-pressed="false"
+      >
+        <circle class="obsidian-note-graph__hit" cx={node.x} cy={node.y} r={node.radius + 9} />
+        <circle class="obsidian-note-graph__ring" cx={node.x} cy={node.y} r={node.radius + 5} />
+        <circle class="obsidian-note-graph__core" cx={node.x} cy={node.y} r={node.radius} style={`--node-color:${node.color}`} />
+      </g>)}
+    </g>
+  </svg>
+  <div class="obsidian-note-graph__selection" data-graph-selection aria-live="polite" hidden>
+    <span>{en ? "NOTE" : "NOTIZ"}</span>
+    <strong data-graph-note-title></strong>
+  </div>
+  <figcaption class="obsidian-note-graph__hint" id="obsidian-note-graph-hint">{hint}</figcaption>
+</figure>
+
+<style>
+  .obsidian-note-graph {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #292538;
+    border-radius: 16px;
+    background: #090810;
+    color: #e8e2f5;
+    isolation: isolate;
+  }
+
+  .obsidian-note-graph__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+  }
+
+  .obsidian-note-graph__surface {
+    fill: #090810;
+  }
+
+  .obsidian-note-graph__edge {
+    stroke: #8d84aa;
+    stroke-width: 0.8;
+    opacity: 0.28;
+    transition: opacity 170ms ease, stroke 170ms ease;
+  }
+
+  .obsidian-note-graph__node {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 170ms ease;
+  }
+
+  .obsidian-note-graph__hit {
+    fill: transparent;
+    stroke: transparent;
+    pointer-events: all;
+  }
+
+  .obsidian-note-graph__ring {
+    fill: none;
+    stroke: #c4b5fd;
+    stroke-width: 1;
+    opacity: 0;
+    transition: opacity 170ms ease;
+  }
+
+  .obsidian-note-graph__core {
+    fill: var(--node-color);
+    stroke: #e2d9fb;
+    stroke-width: 0.65;
+    transition: fill 170ms ease;
+  }
+
+  .obsidian-note-graph__node:hover .obsidian-note-graph__core,
+  .obsidian-note-graph__node:focus-visible .obsidian-note-graph__core,
+  .obsidian-note-graph__node.is-active .obsidian-note-graph__core {
+    fill: #f0e9ff;
+    stroke: #d3c3ff;
+    stroke-width: 1.8;
+    filter: drop-shadow(0 0 5px #a88aff);
+  }
+
+  .obsidian-note-graph__node:hover .obsidian-note-graph__ring,
+  .obsidian-note-graph__node:focus-visible .obsidian-note-graph__ring,
+  .obsidian-note-graph__node.is-active .obsidian-note-graph__ring {
+    opacity: 0.48;
+  }
+
+  .obsidian-note-graph__node:focus {
+    outline: none;
+  }
+
+  .obsidian-note-graph[data-active-node] .obsidian-note-graph__node {
+    opacity: 0.16;
+  }
+
+  .obsidian-note-graph[data-active-node] .obsidian-note-graph__node.is-active,
+  .obsidian-note-graph[data-active-node] .obsidian-note-graph__node.is-neighbor {
+    opacity: 1;
+  }
+
+  .obsidian-note-graph[data-active-node] .obsidian-note-graph__edge {
+    opacity: 0.045;
+  }
+
+  .obsidian-note-graph[data-active-node] .obsidian-note-graph__edge.is-active {
+    stroke: #bdadff;
+    stroke-width: 1.65;
+    opacity: 0.92;
+  }
+
+  .obsidian-note-graph__selection {
+    position: absolute;
+    z-index: 1;
+    inset: 18px auto auto 18px;
+    display: grid;
+    gap: 2px;
+    max-width: min(320px, calc(100% - 36px));
+    padding: 9px 12px 10px;
+    border: 1px solid #51456d;
+    border-radius: 8px;
+    background: rgb(12 10 20 / 94%);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 28%);
+    pointer-events: none;
+  }
+
+  .obsidian-note-graph__selection[hidden] {
+    display: none;
+  }
+
+  .obsidian-note-graph__selection span {
+    color: #baa8ed;
+    font: 600 0.62rem/1.3 var(--mono, ui-monospace, monospace);
+    letter-spacing: 0.08em;
+  }
+
+  .obsidian-note-graph__selection strong {
+    overflow-wrap: anywhere;
+    color: #f2edfc;
+    font: 550 0.9rem/1.35 var(--sans, system-ui, sans-serif);
+  }
+
+  .obsidian-note-graph__hint {
+    padding: 10px 14px 12px;
+    color: #c8c0d8;
+    font: 450 0.76rem/1.45 var(--sans, system-ui, sans-serif);
+    letter-spacing: 0.005em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .obsidian-note-graph__edge,
+    .obsidian-note-graph__node,
+    .obsidian-note-graph__ring,
+    .obsidian-note-graph__core {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .obsidian-note-graph__hint {
+      padding: 9px 11px 11px;
+      font-size: 0.7rem;
+    }
+
+    .obsidian-note-graph__selection {
+      inset: 10px auto auto 10px;
+      max-width: min(260px, calc(100% - 20px));
+    }
+  }
+</style>
