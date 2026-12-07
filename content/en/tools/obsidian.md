@@ -47,10 +47,7 @@ The global graph shows the vault; the local graph focuses on the active note and
 Adjustable forces hold the network together, create space, and pull linked notes towards each other. The map shifts and rebalances as you explore it. **Animate** also starts a time-lapse in which notes and attachments appear by creation time. This is a view of the network you built, not an AI process.
 
 <figure class="tool-editorial-figure">
-  <video autoplay muted loop playsinline loading="lazy" preload="none" poster="/images/tools/obsidian-editorial.webp" width="1280" height="720" aria-label="Illustration of Obsidian Graph View: linked note nodes and their lines move together around an active note">
-    <source src="/videos/tools/obsidian-graph-view-motion-720p-crf27-2cc0d4234c1a0583.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-    <img src="/images/tools/obsidian-editorial.webp" alt="Vector illustration of Obsidian Graph View with linked note circles and a highlighted active note" loading="lazy" decoding="async" width="1280" height="720" />
-  </video>
+  <img src="/images/tools/obsidian-editorial.webp" alt="A laptop shows Obsidian Graph View with violet note nodes, beside a black notebook." loading="lazy" decoding="async" width="1536" height="1024" />
 </figure>
 
 ## What the Graph Cannot Do

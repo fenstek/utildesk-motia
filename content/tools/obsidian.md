@@ -46,10 +46,7 @@ Die globale Graph View zeigt den Vault; der lokale Graph konzentriert sich auf d
 Einstellbare Kräfte halten das Netz zusammen, schaffen Abstand und ziehen verlinkte Notizen zueinander. So verschiebt und balanciert sich die Karte beim Erkunden. **Animate** startet außerdem einen Zeitraffer, in dem Notizen und Anhänge nach Erstellungszeit erscheinen. Das ist eine Ansicht des angelegten Netzes, kein KI-Prozess.
 
 <figure class="tool-editorial-figure">
-  <video autoplay muted loop playsinline loading="lazy" preload="none" poster="/images/tools/obsidian-editorial.webp" width="1280" height="720" aria-label="Illustration der Obsidian Graph View: verbundene Notiz-Knoten und ihre Linien bewegen sich gemeinsam um eine aktive Notiz">
-    <source src="/videos/tools/obsidian-graph-view-motion-720p-crf27-2cc0d4234c1a0583.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
-    <img src="/images/tools/obsidian-editorial.webp" alt="Vektorillustration der Obsidian Graph View mit vernetzten Notiz-Kreisen und hervorgehobener aktiver Notiz" loading="lazy" decoding="async" width="1280" height="720" />
-  </video>
+  <img src="/images/tools/obsidian-editorial.webp" alt="Ein Laptop zeigt die Obsidian Graph View mit violetten Notizknoten; daneben liegt ein schwarzes Notizbuch." loading="lazy" decoding="async" width="1536" height="1024" />
 </figure>
 
 ## Was der Graph nicht leistet

@@ -550,6 +550,40 @@ html[data-design="decision"] .rg-head .inv-head-h1 {
   object-position: center;
 }
 
+.akte-feature-visual .tool-editorial-figure[data-parallax-ready] {
+  position: relative;
+  isolation: isolate;
+}
+
+.akte-feature-visual .tool-editorial-figure [data-tool-parallax-canvas] {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.akte-feature-visual .tool-editorial-figure[data-parallax-active] > img {
+  opacity: 0;
+}
+
+.akte-feature-visual .tool-editorial-figure[data-parallax-active] > [data-tool-parallax-canvas] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), (max-width: 767px) {
+  .akte-feature-visual .tool-editorial-figure[data-parallax-active] > img {
+    opacity: 1 !important;
+  }
+
+  .akte-feature-visual .tool-editorial-figure [data-tool-parallax-canvas] {
+    display: none !important;
+  }
+}
+
 /* Preserve the approved square H2O.ai terrarium at its natural aspect ratio. */
 .akte-feature-visual .tool-editorial-figure:has(> video[poster$="/h2o-ai-editorial.webp"]) {
   width: min(760px, 100%);

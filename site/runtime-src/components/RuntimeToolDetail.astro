@@ -4,6 +4,7 @@ import ContentJump from "../../src/components/ContentJump.astro";
 import UnreviewedToolNotice from "../../src/components/UnreviewedToolNotice.astro";
 import { CATEGORIES } from "../../src/lib/categories";
 import { tagHref } from "../../src/lib/tagRoutes";
+import { getToolEditorialParallax } from "../../src/lib/toolEditorialParallax.mjs";
 import { buildToolDetailViewModel } from "../../shared/toolDetailViewModel.mjs";
 import type { RuntimeContentEntry, RuntimeGuideContextEntry, RuntimeLocale, RuntimeToolContextEntry } from "../lib/runtimeContent";
 import { runtimeDisplayTools, runtimeGuideBacklinks, runtimeToolDescription, runtimeToolEntryLike } from "../lib/toolRuntime";
@@ -56,6 +57,7 @@ const data = view.data;
 const alternatePaths = { de: `/tools/${entry.slug}/`, en: `/en/tools/${entry.slug}/` };
 const robots = preview ? "noindex,nofollow,noarchive" : view.searchIndexDecision.robots;
 const googlebotRobots = preview ? "noindex,nofollow,noarchive" : view.searchIndexDecision.googlebotRobots;
+const editorialParallax = getToolEditorialParallax(entry.slug, entry.assetHash);
 const categoryLabel = en ? (view.category || view.primaryCategory?.title) : view.primaryCategory?.title;
 const categoryHref = view.primaryCategory ? `${en ? "/en" : ""}/category/${view.primaryCategory.slug}/` : "";
 const toolIndexHref = `${en ? "/en" : ""}/tools/`;
@@ -140,7 +142,14 @@ const priceModel = view.priceModel;
         </aside>
       </header>
 
-      {view.editorialFigureHtml && <div class="akte-feature-visual" set:html={view.editorialFigureHtml}></div>}
+      {view.editorialFigureHtml && <div
+        class="akte-feature-visual"
+        data-parallax-slug={editorialParallax?.slug}
+        data-parallax-poster-hash={editorialParallax?.posterHash}
+        data-parallax-depth-map={editorialParallax?.depthMap}
+        set:html={view.editorialFigureHtml}
+      ></div>}
+      {editorialParallax && <script is:inline type="module" src="/runtime-assets/tool-editorial-parallax.js"></script>}
       <section class:list={["akte-verdict-card", `akte-verdict-card-${view.editorialVerdict.kind}`]} aria-label={en ? "Editorial verdict" : "Redaktionelles Verdikt"}>
         <span class="akte-verdict-tab">{en ? "Editorial verdict" : "Verdikt der Redaktion"}</span>
         <div class="akte-verdict-main"><span class="akte-verdict-glyph">{view.editorialVerdict.icon}</span><div class="akte-verdict-copy">
