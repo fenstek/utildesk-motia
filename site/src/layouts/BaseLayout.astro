@@ -63,6 +63,7 @@ const {
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+const isWebdesignStoryPage = /^\/(?:en\/)?ratgeber\/webdesign-herbst-2026\/?$/.test(pathname);
 const effectiveRobots = robots ?? getRecoveryPageRobots(pathname) ?? DEFAULT_ROBOTS_CONTENT;
 const locale = propLocale ?? getLocaleFromPath(pathname);
 const ui = UI[locale];
@@ -481,7 +482,7 @@ const analyticsConsentLabels = locale === "en"
 
   </head>
 
-  <body>
+  <body class={isWebdesignStoryPage ? "webdesign-story-page" : undefined}>
     <a href="#main-content" class="skip-link">{ui.skipLink}</a>
 
     <nav class="ki-blatt-topbar" aria-label={locale === "en" ? "Edition context" : "Ausgabe-Kontext"}>

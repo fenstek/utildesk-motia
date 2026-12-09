@@ -1,0 +1,9 @@
+---
+import WebdesignHerbst2026Story from "../../../components/WebdesignHerbst2026Story.astro";
+import { getRatgeberEntry } from "../../../lib/ratgeber";
+
+const entry = await getRatgeberEntry("webdesign-herbst-2026", "en");
+if (!entry) throw new Error("Missing English webdesign-herbst-2026 Ratgeber content.");
+---
+
+<WebdesignHerbst2026Story entry={entry} locale="en" />

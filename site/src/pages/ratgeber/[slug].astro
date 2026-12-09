@@ -24,7 +24,7 @@ import { buildArticleMotionMarkup, replaceInlineMotionImage } from "../../lib/ar
 
 export async function getStaticPaths() {
   const entries = await listRatgeberEntries();
-  return entries.map((entry) => ({
+  return entries.filter((entry) => entry.slug !== "webdesign-herbst-2026").map((entry) => ({
     params: { slug: entry.slug },
     props: { entry, relatedGuides: getRelatedGuides(entry, entries) },
   }));

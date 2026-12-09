@@ -208,10 +208,14 @@ const sortRuntimeRatgeberIndex = (html, isEnglish) => html.replace(
     return `${open}${sorted.join("")}${close}`;
   },
 );
+const isStaticBilingualRatgeberPath = (pathname) =>
+  /^\/(?:en\/)?ratgeber\/webdesign-herbst-2026\/?$/.test(pathname);
 const isRatgeberRuntimePath = (pathname) =>
-  /^\/ratgeber\/[^/]+\/?$/.test(pathname) ||
-  /^\/en\/ratgeber\/[^/]+\/?$/.test(pathname) ||
-  pathname.startsWith("/runtime-assets/");
+  !isStaticBilingualRatgeberPath(pathname) && (
+    /^\/ratgeber\/[^/]+\/?$/.test(pathname) ||
+    /^\/en\/ratgeber\/[^/]+\/?$/.test(pathname) ||
+    pathname.startsWith("/runtime-assets/")
+  );
 
 export const toolDetailSlug = (pathname) => {
   const match = pathname.match(/^\/(?:en\/)?tools\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);

@@ -2103,3 +2103,9 @@ _Last updated: 2026-07-19_
 ## 2026-11-06 - H2O.ai editorial refresh
 
 - Replaced irrelevant Microsoft Teams and Dropbox Business alternatives with Dataiku, scikit-learn, DataRobot, and KNIME, whose documented workflows cover machine learning and analytics.
+
+## 2026-12-09 - Webdesign im Umbruch DE/EN preparation
+
+- Prepared static canonical pages at `/ratgeber/webdesign-herbst-2026/` and `/en/ratgeber/webdesign-herbst-2026/`. Both built HTML pages use the default `BaseLayout` recovery policy and emit `noindex,follow` while the 13-URL search recovery pilot remains active.
+- Put the new slug first in the DE/EN homepage guide blocks and archives. The built pages contain five chapters and 15 rendered WebP image planes each. The build passed; all 170 runtime tests passed. The three generated sitemaps remain identical at 13 URLs, with no change to the pilot set.
+- Pages publication and push have not been performed. IndexNow was not submitted because both canonical pages remain `noindex,follow` while the pilot is active.

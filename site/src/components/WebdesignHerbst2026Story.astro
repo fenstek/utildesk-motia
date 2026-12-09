@@ -1,0 +1,213 @@
+---
+import { marked } from "marked";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AiImageDisclosure from "./AiImageDisclosure.astro";
+import EditorialPassport from "./EditorialPassport.astro";
+import { getWordCountFromMarkdown } from "../lib/machineReadable";
+import { resolveEditorialTransparency } from "../lib/editorialTransparency";
+import { buildBreadcrumbSchema, buildPublisherOrganization, SITE_LANGUAGE, SITE_LANGUAGE_EN, SITE_URL, toAbsoluteUrl } from "../lib/siteMeta";
+import type { RatgeberEntry } from "../lib/ratgeber";
+
+interface Props {
+  entry: RatgeberEntry;
+  locale: "de" | "en";
+}
+
+const { entry, locale } = Astro.props;
+const { data, content, slug } = entry;
+const isEnglish = locale === "en";
+const canonicalPath = `${isEnglish ? "/en" : ""}/ratgeber/${slug}/`;
+const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+const alternatePaths = {
+  de: "/ratgeber/webdesign-herbst-2026/",
+  en: "/en/ratgeber/webdesign-herbst-2026/",
+};
+const title = String(data.title ?? (isEnglish ? "Web Design in Motion" : "Webdesign im Umbruch"));
+const description = String(data.excerpt ?? title);
+const coverImage = String(data.coverImage ?? "/ratgeber/webdesign-herbst-2026/assets/art/s1-scene.webp");
+const transparency = resolveEditorialTransparency(data as unknown as Record<string, unknown>, {
+  reviewed: false,
+  aiAssisted: true,
+});
+
+const scenes = content.trim().split(/(?=^#{1,2}[ \t]+)/m).map((chunk) => {
+  const heading = chunk.match(/^(#{1,2})[ \t]+([^\r\n]+)\r?\n([\s\S]*)$/);
+  if (!heading) return null;
+  return {
+    level: heading[1].length,
+    title: heading[2].trim(),
+    html: String(marked.parse(heading[3].trim())),
+  };
+}).filter((scene): scene is NonNullable<typeof scene> => Boolean(scene));
+
+if (scenes.length !== 5 || scenes[0]?.level !== 1 || scenes.slice(1).some((scene) => scene.level !== 2)) {
+  throw new Error(`Expected one opening H1 and four H2 chapters for ${slug}; found ${scenes.length} scenes.`);
+}
+
+const storyAsset = (path: string) => `/ratgeber/webdesign-herbst-2026/${path}`;
+const planes = ["scene", "mid", "near"] as const;
+const sceneImage = (index: number, plane: (typeof planes)[number]) =>
+  storyAsset(`assets/art/s${index + 1}-${plane}.webp`);
+const archivePath = isEnglish ? "/en/ratgeber/" : "/ratgeber/";
+const privacyPath = isEnglish ? "/en/privacy/" : "/datenschutz/";
+const imprintPath = isEnglish ? "/en/imprint/" : "/impressum/";
+const publishedLabel = isEnglish ? "Browse the guides" : "Zum Ratgeber";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: data.date,
+  dateModified: data.updated ?? data.date,
+  image: [
+    transparency.coverDisclosure !== "none"
+      ? {
+          "@type": "ImageObject",
+          url: toAbsoluteUrl(coverImage),
+          creditText: transparency.coverDisclosure === "ai-modified"
+            ? (isEnglish ? "Modified with AI" : "Mit KI bearbeitet")
+            : (isEnglish ? "AI-generated depiction" : "KI-generierte Darstellung"),
+          digitalSourceType: transparency.coverDisclosure === "ai-modified"
+            ? "https://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"
+            : "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+        }
+      : toAbsoluteUrl(coverImage),
+  ],
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: isEnglish ? SITE_LANGUAGE_EN : SITE_LANGUAGE,
+  articleSection: data.category ? String(data.category) : undefined,
+  keywords: Array.isArray(data.tags) ? data.tags.map(String).join(", ") : undefined,
+  wordCount: getWordCountFromMarkdown(content) || undefined,
+  isAccessibleForFree: true,
+  author: buildPublisherOrganization(),
+  publisher: buildPublisherOrganization(),
+};
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: isEnglish ? "Directory" : "Startseite", url: `${SITE_URL}${isEnglish ? "/en/" : "/"}` },
+  { name: isEnglish ? "Guides" : "Ratgeber", url: `${SITE_URL}${archivePath}` },
+  { name: title, url: canonicalUrl },
+]);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} | Utildesk`}
+  description={description}
+  image={coverImage}
+  alternatePaths={alternatePaths}
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/json" href={`${isEnglish ? "/en" : ""}/api/ratgeber/${slug}.json`} title={`${title} (JSON)`} />
+    <link rel="alternate" type="text/markdown" href={`${isEnglish ? "/en" : ""}/markdown/ratgeber/${slug}.md`} title={`${title} (Markdown)`} />
+    <link rel="icon" type="image/svg+xml" href={storyAsset("assets/favicon.svg")} />
+    <link rel="preload" as="image" href={sceneImage(0, "scene")} fetchpriority="high" />
+    <link rel="stylesheet" href={storyAsset("styles.css?v=20261209-1")} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="webdesign-story">
+    <span id="top" aria-hidden="true"></span>
+    <nav class="corner-nav" id="corner-nav" data-visible="false" aria-label={isEnglish ? "Article controls" : "Artikelsteuerung"}>
+      <a class="brand" href="#top" aria-label={isEnglish ? "Utildesk, back to top" : "Utildesk, zum Seitenanfang"}>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
+          <rect x="15" y="3" width="6" height="6" rx="1.5"></rect>
+          <rect x="3" y="15" width="6" height="6" rx="1.5"></rect>
+          <rect x="15" y="15" width="6" height="6" rx="1.5"></rect>
+        </svg>
+        <span>Utildesk</span>
+      </a>
+      <div class="nav-actions">
+        <a
+          class="nav-control language-control"
+          href={isEnglish ? alternatePaths.de : alternatePaths.en}
+          hreflang={isEnglish ? "de" : "en"}
+          lang={isEnglish ? "de" : "en"}
+          aria-label={isEnglish ? "Diesen Artikel auf Deutsch lesen" : "Read this article in English"}
+        >{isEnglish ? "DE" : "EN"}</a>
+        <button
+          class="nav-control motion-control"
+          id="motion-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label={isEnglish ? "Motion: off" : "Bewegung: aus"}
+          data-label-off={isEnglish ? "Motion: off" : "Bewegung: aus"}
+          data-label-on={isEnglish ? "Motion: on" : "Bewegung: an"}
+          hidden
+        >{isEnglish ? "Motion: off" : "Bewegung: aus"}</button>
+      </div>
+    </nav>
+
+    <article class="story" aria-label={title}>
+      {scenes.map((scene, sceneIndex) => {
+        const number = sceneIndex + 1;
+        const headingId = `chapter-title-${number}`;
+        const headingTag = scene.level === 1 ? "h1" : "h2";
+        return (
+          <section class={`chapter chapter--${number}`} id={`chapter-${number}`} data-chapter={number} aria-labelledby={headingId}>
+            {planes.slice(0, 1).map((plane) => (
+              <img
+                class={`scene-plane scene-plane--${plane}`}
+                data-plane={plane}
+                src={sceneImage(sceneIndex, plane)}
+                width="1360"
+                height="765"
+                alt=""
+                aria-hidden="true"
+                loading={sceneIndex === 0 ? "eager" : "lazy"}
+                decoding="async"
+                fetchpriority={sceneIndex === 0 && plane === "scene" ? "high" : "auto"}
+              />
+            ))}
+            <header class={`chapter-heading chapter-heading--${scene.level === 1 ? "cover" : "section"}`}>
+              {scene.level === 1 ? (
+                <h1 id={headingId}>{scene.title}</h1>
+              ) : (
+                <h2 id={headingId}>{scene.title}</h2>
+              )}
+              {sceneIndex === 0 && (
+                <div class="story-cover-image-disclosure">
+                  <AiImageDisclosure locale={locale} mode={transparency.coverDisclosure} />
+                </div>
+              )}
+            </header>
+            {planes.slice(1).map((plane) => (
+              <img
+                class={`scene-plane scene-plane--${plane}`}
+                data-plane={plane}
+                src={sceneImage(sceneIndex, plane)}
+                width="1360"
+                height="765"
+                alt=""
+                aria-hidden="true"
+                loading={sceneIndex === 0 ? "eager" : "lazy"}
+                decoding="async"
+                fetchpriority="auto"
+              />
+            ))}
+            <div class="chapter-copy">
+              {sceneIndex === 0 && (
+                <div class="story-required-disclosure">
+                  <EditorialPassport locale={locale} transparency={transparency} />
+                </div>
+              )}
+              <Fragment set:html={scene.html} />
+            </div>
+          </section>
+        );
+      })}
+    </article>
+
+    <footer class="story-footer">
+      <p>{isEnglish ? "Utildesk guide" : "Utildesk Ratgeber"}</p>
+      <nav aria-label={isEnglish ? "Guide and legal links" : "Ratgeber- und Rechtslinks"}>
+        <a href={archivePath}>{publishedLabel}</a>
+        <a href={privacyPath}>{isEnglish ? "Privacy" : "Datenschutz"}</a>
+        <a href={imprintPath}>{isEnglish ? "Imprint" : "Impressum"}</a>
+      </nav>
+    </footer>
+  </div>
+  <script is:inline src="/ratgeber/webdesign-herbst-2026/app.js?v=20261209-1" defer></script>
+</BaseLayout>
