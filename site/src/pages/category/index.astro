@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { CATEGORIES } from "../../lib/categories";
 import { getDecisionIssueNumber } from "../../lib/contentIssue";
-import { listDisplayTools } from "../../lib/toolDisplay";
+import { listCatalogDisplayTools } from "../../lib/toolDisplay";
 import {
   buildBreadcrumbSchema,
   buildCollectionPageSchema,
@@ -10,7 +10,7 @@ import {
 } from "../../lib/siteMeta";
 
 const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listDisplayTools>> | undefined;
-const tools = runtimeTools ?? await listDisplayTools("de");
+const tools = runtimeTools ?? await listCatalogDisplayTools("de");
 const issueNo = getDecisionIssueNumber();
 const categoriesWithCount = CATEGORIES.map((category) => {
   const count = tools.filter((tool) =>

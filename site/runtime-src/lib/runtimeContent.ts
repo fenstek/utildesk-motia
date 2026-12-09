@@ -502,10 +502,13 @@ export async function getRuntimeCacheIdentity(pathname: string): Promise<Runtime
   const toolArchive = pathname.match(/^\/(en\/)?(?:category(?:\/[^/]+)?|tools\/tag\/[^/]+)\/?$/);
   if (toolArchive) {
     const locale: RuntimeLocale = toolArchive[1] ? "en" : "de";
-    const collection = await getRuntimeCollectionRevision("tool", locale);
+    const [collection, ratgeber] = await Promise.all([
+      getRuntimeCollectionRevision("tool", locale),
+      getRuntimeCollectionRevision("ratgeber", locale),
+    ]);
     return {
       cluster: "tool",
-      version: `archive-${collection.revision}`,
+      version: `archive-${collection.revision}-${ratgeber.revision}`,
       revision: collection.revision,
       sourceHash: null,
     };

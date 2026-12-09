@@ -5,6 +5,7 @@ import { getAvatarFallbackDataUrl, getFaviconCandidates } from "./favicon";
 import { normalizePriceModel } from "./priceModel";
 import { resolveLocalLogo } from "./resolveLogoPath";
 import { getToolAddedAtInfo } from "./toolAddedAt";
+import { filterStaticToolsByPublishedArticles } from "./toolArticleEligibility";
 import { listActiveToolEntries } from "./toolEntries.mjs";
 import { normalizeToolEditorialVerdict, type ToolEditorialVerdictValue } from "./toolVerdict";
 
@@ -160,3 +161,6 @@ export const listDisplayTools = async (locale: Locale = "de") => {
   globalCache.__utildeskDisplayToolsCache.set(locale, promise);
   return promise;
 };
+
+export const listCatalogDisplayTools = async (locale: Locale = "de") =>
+  filterStaticToolsByPublishedArticles(await listDisplayTools(locale), locale);

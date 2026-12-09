@@ -3,7 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { CATEGORIES } from "../../../lib/categories";
 import { getDecisionIssueNumber } from "../../../lib/contentIssue";
 import { categoryDescriptionEn, categoryTitleEn } from "../../../lib/englishContent";
-import { listDisplayTools } from "../../../lib/toolDisplay";
+import { listCatalogDisplayTools } from "../../../lib/toolDisplay";
 import {
   buildBreadcrumbSchema,
   buildCollectionPageSchema,
@@ -15,8 +15,8 @@ export function getStaticPaths() {
   return [{ params: { locale: "en" } }];
 }
 
-const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listDisplayTools>> | undefined;
-const tools = runtimeTools ?? await listDisplayTools("en");
+const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listCatalogDisplayTools>> | undefined;
+const tools = runtimeTools ?? await listCatalogDisplayTools("en");
 const issueNo = getDecisionIssueNumber();
 const categories = CATEGORIES.map((category) => {
   const count = tools.filter((tool) =>

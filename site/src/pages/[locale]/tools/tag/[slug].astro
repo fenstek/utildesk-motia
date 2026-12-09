@@ -3,7 +3,7 @@ import InventoryToolRow from "../../../../components/InventoryToolRow.astro";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { ROBOTS_NOINDEX_FOLLOW } from "../../../../lib/searchIndexPolicy.mjs";
 import { humanizeTagLabel } from "../../../../lib/seoText";
-import { listDisplayTools } from "../../../../lib/toolDisplay";
+import { listCatalogDisplayTools, listDisplayTools } from "../../../../lib/toolDisplay";
 import { slugifyTag, tagHref } from "../../../../lib/tagRoutes";
 import {
   buildBreadcrumbSchema,
@@ -33,8 +33,8 @@ if (!selectedTag) {
   return Astro.redirect("/404");
 }
 
-const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listDisplayTools>> | undefined;
-const enabledTools = runtimeTools ?? await listDisplayTools("en");
+const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listCatalogDisplayTools>> | undefined;
+const enabledTools = runtimeTools ?? await listCatalogDisplayTools("en");
 const selectedTagLower = selectedTag.toLowerCase();
 const selectedTagLabel = humanizeTagLabel(selectedTag);
 const filteredTools = enabledTools

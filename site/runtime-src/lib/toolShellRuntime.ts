@@ -2,6 +2,7 @@ import { slugifyTag } from "../../src/lib/tagRoutes";
 import type { RuntimeLocale } from "./runtimeContent";
 import { listRuntimeShellEntries } from "./runtimeContent";
 import { buildRuntimeDisplayTool, buildRuntimeHomeTool, buildRuntimeRatgeberPageEntry } from "./toolMachineRuntime";
+import { filterToolsByPublishedRatgeberArticles } from "../../shared/toolArticleEligibility.mjs";
 
 export async function getRuntimeToolShellData(locale: RuntimeLocale) {
   const [tools, ratgeber, primaryTools] = await Promise.all([
@@ -10,16 +11,18 @@ export async function getRuntimeToolShellData(locale: RuntimeLocale) {
     locale === "en" ? listRuntimeShellEntries("tool", "de") : Promise.resolve([]),
   ]);
   const primaryBySlug = new Map(primaryTools.map((entry) => [entry.slug, entry]));
+  const eligibleEntries = filterToolsByPublishedRatgeberArticles(tools, ratgeber, locale);
+  const tagLabels = [...new Set(tools.flatMap((entry) =>
+    Array.isArray(entry.metadata.tags) ? entry.metadata.tags.map(String) : [],
+  ))];
   return {
-    displayTools: tools.map((entry) => buildRuntimeDisplayTool(entry, locale, primaryBySlug.get(entry.slug) ?? entry)),
-    homeTools: tools.map((entry) => buildRuntimeHomeTool(entry, locale, primaryBySlug.get(entry.slug) ?? entry)),
+    displayTools: eligibleEntries.map((entry) => buildRuntimeDisplayTool(entry, locale, primaryBySlug.get(entry.slug) ?? entry)),
+    homeTools: eligibleEntries.map((entry) => buildRuntimeHomeTool(entry, locale, primaryBySlug.get(entry.slug) ?? entry)),
+    tagLabels,
     ratgeber: ratgeber.map(buildRuntimeRatgeberPageEntry),
   };
 }
 
-export function resolveRuntimeTag(tools: Awaited<ReturnType<typeof getRuntimeToolShellData>>["displayTools"], slug: string) {
-  for (const tool of tools) {
-    for (const tag of tool.tags) if (slugifyTag(tag) === slug) return tag;
-  }
-  return null;
+export function resolveRuntimeTag(tags: string[], slug: string) {
+  return tags.find((tag) => slugifyTag(tag) === slug) ?? null;
 }

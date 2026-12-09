@@ -6,6 +6,7 @@ import { getAvatarFallbackDataUrl, getFaviconCandidates } from "../../lib/favico
 import { CATEGORIES } from "../../lib/categories";
 import { categoryTitleEn, getEnglishToolMeta, hasEnglishToolTranslation } from "../../lib/englishContent";
 import { listRatgeberEntries } from "../../lib/ratgeber";
+import { filterStaticToolsByPublishedArticles } from "../../lib/toolArticleEligibility";
 import { listActiveToolEntries } from "../../lib/toolEntries.mjs";
 import {
   buildCollectionPageSchema,
@@ -66,7 +67,7 @@ const resolveCategoryIcon = (category: string | null, tags: string[]) => {
 };
 
 const entries = runtimeTools ? [] : (await listActiveToolEntries()).filter((entry) => hasEnglishToolTranslation(entry.slug));
-const tools = runtimeTools ?? entries.map((entry) => {
+const tools = runtimeTools ?? filterStaticToolsByPublishedArticles(entries.map((entry) => {
   const meta = getEnglishToolMeta(entry);
   const rawCategory = entry.data.category ? String(entry.data.category) : null;
   const rawTags = Array.isArray(entry.data.tags) ? entry.data.tags.map((tag) => String(tag)) : [];
@@ -98,7 +99,7 @@ const tools = runtimeTools ?? entries.map((entry) => {
     homeCardLogoFallbacks,
     fallbackIcon: resolveCategoryIcon(meta.category, meta.tags),
   };
-});
+}), "en");
 const enabledTools = tools.sort((a, b) => a.title.localeCompare(b.title, "en"));
 const pinnedSlugs = ["wispr-flow", "chatgpt", "claude", "midjourney", "perplexity", "zapier"];
 const bySlug = new Map(enabledTools.map((tool) => [tool.slug, tool]));

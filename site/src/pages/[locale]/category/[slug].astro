@@ -3,7 +3,7 @@ import InventoryToolRow from "../../../components/InventoryToolRow.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { CATEGORIES } from "../../../lib/categories";
 import { categoryDescriptionEn, categoryTitleEn } from "../../../lib/englishContent";
-import { listDisplayTools } from "../../../lib/toolDisplay";
+import { listCatalogDisplayTools } from "../../../lib/toolDisplay";
 import { selectSearchFocusTools } from "../../../lib/searchFocus.mjs";
 import {
   buildBreadcrumbSchema,
@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listDisplayTools>> | undefined;
+const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listCatalogDisplayTools>> | undefined;
 const category = Astro.props.runtimeCategory ?? Astro.props.category ?? CATEGORIES.find((cat) => cat.slug === slug);
 
 if (!category) {
@@ -29,7 +29,7 @@ if (!category) {
 
 const title = categoryTitleEn(category.slug, category.title);
 const description = categoryDescriptionEn(category.slug, category.description);
-const tools = [...(runtimeTools ?? await listDisplayTools("en"))]
+const tools = [...(runtimeTools ?? await listCatalogDisplayTools("en"))]
   .filter((tool) => tool.rawTags.map((tag) => tag.toLowerCase()).some((tag) => category.matchTags.includes(tag)))
   .sort((a, b) => a.title.localeCompare(b.title, "en"));
 const toolCount = tools.length;

@@ -52,7 +52,6 @@ export function compareToolsBySearchFocus(a, b) {
 
 export function selectSearchFocusTools(tools, limit = 36) {
   return [...tools]
-    .filter((tool) => !SEARCH_RECOVERY_MODE || RECOVERY_PROOF_TOOL_SLUGS.has(tool.slug))
     .sort((a, b) => {
       const focusDiff = compareToolsBySearchFocus(a, b);
       if (focusDiff !== 0) return focusDiff;

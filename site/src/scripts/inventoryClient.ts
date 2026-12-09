@@ -1,3 +1,5 @@
+import { filterItemsByEligibleSlugs } from "../../shared/toolArticleEligibility.mjs";
+
 type InventoryItem = {
   slug: string;
   title: string;
@@ -23,6 +25,13 @@ const grid = document.querySelector<HTMLElement>("#tools-grid[data-inventory-api
 if (grid) {
   const endpoint = grid.dataset.inventoryApi || "/api/tools.json";
   const locale = grid.dataset.inventoryLocale === "en" ? "en" : "de";
+  let allowedSlugs: Set<string>;
+  try {
+    const parsedSlugs = JSON.parse(grid.dataset.eligibleToolSlugs || "[]");
+    allowedSlugs = new Set(Array.isArray(parsedSlugs) ? parsedSlugs.map(String) : []);
+  } catch {
+    allowedSlugs = new Set();
+  }
   let loading: Promise<void> | null = null;
 
   const text = (value: unknown) => String(value ?? "");
@@ -98,7 +107,12 @@ if (grid) {
       .then((response) => { if (!response.ok) throw new Error(`Inventory ${response.status}`); return response.json(); })
       .then((payload) => {
         const existing = new Set(Array.from(grid.querySelectorAll<HTMLElement>(".tool-card")).map((card) => card.dataset.slug));
-        (payload.items || []).forEach((item: InventoryItem, index: number) => { if (!existing.has(item.slug)) grid.append(buildCard(item, index)); });
+        filterItemsByEligibleSlugs(payload.items || [], allowedSlugs).forEach((item: InventoryItem, index: number) => {
+          const slug = text(item?.slug);
+          if (existing.has(slug)) return;
+          grid.append(buildCard(item, index));
+          existing.add(slug);
+        });
         grid.dataset.inventoryState = "ready";
         window.dispatchEvent(new CustomEvent("utildesk:inventory-ready"));
       })

@@ -4,7 +4,7 @@ import { getDecisionIssueNumber } from "../../lib/contentIssue";
 import { tagHref } from "../../lib/tagRoutes";
 import { listRatgeberEntries } from "../../lib/ratgeber";
 import { compareToolsByNewest } from "../../lib/toolAddedAt";
-import { listDisplayTools, type DisplayTool } from "../../lib/toolDisplay";
+import { listCatalogDisplayTools, type DisplayTool } from "../../lib/toolDisplay";
 import { getToolEditorialVerdict, getUnratedToolVerdict } from "../../lib/toolVerdict";
 import { selectSearchFocusTools } from "../../lib/searchFocus.mjs";
 import {
@@ -15,7 +15,7 @@ import {
 
 const runtimeTools = Astro.props.runtimeTools as DisplayTool[] | undefined;
 const runtimeRatgeber = Astro.props.runtimeRatgeber as Awaited<ReturnType<typeof listRatgeberEntries>> | undefined;
-const enabledTools = [...(runtimeTools ?? await listDisplayTools("de"))].sort(compareToolsByNewest("de"));
+const enabledTools = [...(runtimeTools ?? await listCatalogDisplayTools("de"))].sort(compareToolsByNewest("de"));
 const initialTools = selectSearchFocusTools(enabledTools, 36);
 const issueNo = getDecisionIssueNumber();
 
@@ -278,7 +278,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
     </div>
   </aside>
   <!-- Tools Grid -->
-  <div class="tools-grid inv-register inv-view-register" id="tools-grid" data-inventory-api="/api/tools.json" data-inventory-locale="de">
+  <div class="tools-grid inv-register inv-view-register" id="tools-grid" data-inventory-api="/api/tools.json" data-inventory-locale="de" data-eligible-tool-slugs={JSON.stringify(enabledTools.map((tool) => tool.slug))}>
     {initialTools.map((tool, idx) => {
       const verdict = getDisplayToolVerdict(tool);
       const categoryValue = (tool.category || "Unsortiert").toLowerCase();
