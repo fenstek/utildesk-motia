@@ -219,7 +219,7 @@ html:not([data-js="on"]) .corner-nav,
   pointer-events: none;
 }
 
-.scene-plane {
+body.webdesign-story-page .webdesign-story .scene-plane {
   position: sticky;
   top: 0;
   z-index: 0;
