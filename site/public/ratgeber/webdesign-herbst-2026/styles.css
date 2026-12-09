@@ -219,7 +219,7 @@ html:not([data-js="on"]) .corner-nav,
   pointer-events: none;
 }
 
-body.webdesign-story-page .webdesign-story .scene-plane {
+.scene-plane {
   position: sticky;
   top: 0;
   z-index: 0;
@@ -236,6 +236,13 @@ body.webdesign-story-page .webdesign-story .scene-plane {
   user-select: none;
   -webkit-user-drag: none;
   transform: none;
+}
+
+@media (max-width:760px) {
+  body.webdesign-story-page .webdesign-story .scene-plane {
+    height: 100vh;
+    height: 100svh;
+  }
 }
 
 .scene-plane--mid {
