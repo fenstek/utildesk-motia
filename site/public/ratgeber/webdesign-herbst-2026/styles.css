@@ -703,3 +703,17 @@ body.webdesign-story-page > main#main-content.container {
     writing-mode: horizontal-tb;
   }
 }
+
+body.webdesign-story-page .webdesign-story .corner-nav .brand {
+  color: #f3eddd;
+  width: auto;
+}
+
+body.webdesign-story-page .webdesign-story .chapter-copy {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+body.webdesign-story-page .webdesign-story .story-required-disclosure .editorial-transparency-alert {
+  background: #0f171b;
+  color: #f3eddd;
+}
