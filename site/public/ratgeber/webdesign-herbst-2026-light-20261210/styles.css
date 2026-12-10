@@ -738,3 +738,14 @@ body.webdesign-story-page .webdesign-story .story-required-disclosure .editorial
   background: #0f171b;
   color: #f7f5ef;
 }
+
+body.webdesign-story-page .webdesign-story .story-required-disclosure .editorial-transparency-alert p {
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  body.webdesign-story-page .webdesign-story .scene-plane {
+    height: 100vh;
+    height: 100svh;
+  }
+}
