@@ -2,11 +2,12 @@
 slug: "webdesign-herbst-2026"
 title: "Web Design in Motion"
 date: "2026-12-09"
+updated: "2026-12-10"
 category: "Web design"
 eyebrow: "Web Design & Browsers"
 excerpt: "How scroll-driven images, Code Layers and AI image layers change web design—and what teams still need to check before publication."
 readTime: 4
-coverImage: /ratgeber/webdesign-herbst-2026/assets/art/s1-scene.webp
+coverImage: /ratgeber/webdesign-herbst-2026-light-20261210/assets/art/s1-scene.webp
 editorial_reviewed: false
 ai_assistance: true
 ai_disclosure_mode: required-text
@@ -16,6 +17,13 @@ tags:
   - "Scroll-driven animations"
   - "CSS"
   - "Prototyping"
+relatedTools:
+  - title: "Figma"
+    href: "/en/tools/figma/"
+  - title: "Google AI Studio"
+    href: "/en/tools/google-ai-studio/"
+  - title: "Playwright"
+    href: "/en/tools/playwright/"
 ---
 # Web Design in Motion
 
@@ -37,12 +45,12 @@ This is where a quick draft and a page ready for readers diverge. Baseline track
 
 ## Build a picture in layers
 
-On December 8, Google introduced [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) with transparent backgrounds and tools for editing individual elements. For a feature story, a team could place two cutouts in front of a photographic backdrop. Giving the nearer plane more travel than the backdrop creates the impression of depth from flat images.
+On December 8, Google introduced [Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) with transparent backgrounds and tools for editing individual elements. For a feature story, a team could place two cutouts in front of a photographic backdrop. Giving the nearer plane more travel than the backdrop creates the impression of depth from flat images. In [Google AI Studio](/en/tools/google-ai-studio/), you can try outputs with transparent backgrounds.
 
 Framing becomes part of the edit. On a short laptop screen, the designer checks the last line of a section where its scene travels farthest. If a bright edge cuts through the letters, move the image clear of the text. The opening artwork is enough for the first load. The other chapters’ images can load as they get closer to the viewport.
 
 ## Review it without the motion
 
-Before signing off, editorial and frontend should read the whole article with reduced motion enabled. On a narrow device, every paragraph, link and control should be available in the same order. Then scroll through the moving version in both directions. Check for any overlap between text and artwork or jumps at chapter boundaries. The network log shows which files arrive before the first paragraph.
+Before signing off, editorial and frontend should read the whole article with reduced motion enabled. On a narrow device, every paragraph, link and control should be available in the same order. Then scroll through the moving version in both directions. With [Playwright](/en/tools/playwright/), you can repeat this sequence at set viewport sizes. Check for any overlap between text and artwork or jumps at chapter boundaries. The network log shows which files arrive before the first paragraph.
 
 Ask what each effect makes easier to understand. Movement that shows which part sits in front of another can earn its place. If the team has to explain the effect before anyone understands why it is there, publish the still composition. That leaves more of the time saved this autumn for decisions readers will actually notice.

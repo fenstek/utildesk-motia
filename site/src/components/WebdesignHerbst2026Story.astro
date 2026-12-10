@@ -24,7 +24,7 @@ const alternatePaths = {
 };
 const title = String(data.title ?? (isEnglish ? "Web Design in Motion" : "Webdesign im Umbruch"));
 const description = String(data.excerpt ?? title);
-const coverImage = String(data.coverImage ?? "/ratgeber/webdesign-herbst-2026/assets/art/s1-scene.webp");
+const coverImage = String(data.coverImage ?? "/ratgeber/webdesign-herbst-2026-light-20261210/assets/art/s1-scene.webp");
 const transparency = resolveEditorialTransparency(data as unknown as Record<string, unknown>, {
   reviewed: false,
   aiAssisted: true,
@@ -44,7 +44,8 @@ if (scenes.length !== 5 || scenes[0]?.level !== 1 || scenes.slice(1).some((scene
   throw new Error(`Expected one opening H1 and four H2 chapters for ${slug}; found ${scenes.length} scenes.`);
 }
 
-const storyAsset = (path: string) => `/ratgeber/webdesign-herbst-2026/${path}`;
+const storyAssetBase = "/ratgeber/webdesign-herbst-2026-light-20261210";
+const storyAsset = (path: string) => `${storyAssetBase}/${path}`;
 const planes = ["scene", "mid", "near"] as const;
 const sceneImage = (index: number, plane: (typeof planes)[number]) =>
   storyAsset(`assets/art/s${index + 1}-${plane}.webp`);
@@ -100,9 +101,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="application/json" href={`${isEnglish ? "/en" : ""}/api/ratgeber/${slug}.json`} title={`${title} (JSON)`} />
     <link rel="alternate" type="text/markdown" href={`${isEnglish ? "/en" : ""}/markdown/ratgeber/${slug}.md`} title={`${title} (Markdown)`} />
-    <link rel="icon" type="image/svg+xml" href={storyAsset("assets/favicon.svg")} />
+    <link rel="icon" type="image/svg+xml" href="/ratgeber/webdesign-herbst-2026/assets/favicon.svg" />
     <link rel="preload" as="image" href={sceneImage(0, "scene")} fetchpriority="high" />
-    <link rel="stylesheet" href={storyAsset("styles.css?v=20261209-3")} />
+    <link rel="stylesheet" href={storyAsset("styles.css?v=20261210-1")} />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </Fragment>
@@ -209,5 +210,5 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       </nav>
     </footer>
   </div>
-  <script is:inline src="/ratgeber/webdesign-herbst-2026/app.js?v=20261209-1" defer></script>
+  <script is:inline src={storyAsset("app.js?v=20261210-1")} defer></script>
 </BaseLayout>

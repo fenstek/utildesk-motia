@@ -783,6 +783,11 @@
         "slug": "multimodale-agenten-warum-bild-video-und-code-jetzt-in-einem-workflow-landen-ein",
         "title": "Multimodale Agenten: Wenn ein Screenshot mehr sagt als ein Prompt",
         "excerpt": "Multimodale Agenten können Text, Screenshots, Dokumente und Code zusammen lesen. Nützlich werden sie nicht durch das Sehen allein, sondern durch einen überprüfbaren Arbeitsablauf."
+      },
+      {
+        "slug": "webdesign-herbst-2026",
+        "title": "Webdesign im Umbruch",
+        "excerpt": "Wie scrollgesteuerte Bilder, Code Layers und KI-Bildebenen den Webdesign-Entwurf verändern – und welche Prüfungen vor der Veröffentlichung bleiben."
       }
     ],
     "cypress": [
@@ -1235,6 +1240,11 @@
         "slug": "lokale-ki-agenten-2026-foundry-local-edge-aion-apple-und-gemini-nano",
         "title": "Lokale KI-Agenten 2026: Foundry Local, Edge Aion, Apple und Gemini Nano",
         "excerpt": "Lokale KI-Agenten versprechen Datenschutz, weniger Latenz und niedrigere Tokenkosten. Der Ratgeber ordnet Foundry Local, Edge Aion, Apple Foundation Models, Gemini Nano, Ollama und LM Studio praktisch ein."
+      },
+      {
+        "slug": "webdesign-herbst-2026",
+        "title": "Webdesign im Umbruch",
+        "excerpt": "Wie scrollgesteuerte Bilder, Code Layers und KI-Bildebenen den Webdesign-Entwurf verändern – und welche Prüfungen vor der Veröffentlichung bleiben."
       }
     ],
     "uipath": [
@@ -1413,6 +1423,13 @@
         "slug": "warum-google-neue-tool-kataloge-ignoriert-was-ein-technischer-seo-check-nicht-lo",
         "title": "Warum Google neue Tool-Kataloge nicht sofort zeigt",
         "excerpt": "Eine Sitemap und fehlerfreie Technik machen URLs auffindbar, aber nicht automatisch sichtbar. Für neue Kataloge zählt, ob jede Seite eine eigene Entscheidung erleichtert."
+      }
+    ],
+    "figma": [
+      {
+        "slug": "webdesign-herbst-2026",
+        "title": "Webdesign im Umbruch",
+        "excerpt": "Wie scrollgesteuerte Bilder, Code Layers und KI-Bildebenen den Webdesign-Entwurf verändern – und welche Prüfungen vor der Veröffentlichung bleiben."
       }
     ],
     "wispr-flow": [
@@ -2415,6 +2432,11 @@
         "slug": "slack-agent-driven-end-to-end-testing-ui-test-automation-resilience",
         "title": "Slack’s Agent-Driven End-to-End Testing: Making UI Automation More Resilient",
         "excerpt": "Slack did not present agentic testing as a replacement for CI. Its 200-plus-run experiment treats browser agents as an exploratory layer for brittle UI flows, with clear costs, boundaries and evidence requirements."
+      },
+      {
+        "slug": "webdesign-herbst-2026",
+        "title": "Web Design in Motion",
+        "excerpt": "How scroll-driven images, Code Layers and AI image layers change web design—and what teams still need to check before publication."
       }
     ],
     "aider": [
@@ -2660,6 +2682,11 @@
         "slug": "lokale-ki-agenten-2026-foundry-local-edge-aion-apple-und-gemini-nano",
         "title": "Local AI agents 2026: Foundry Local, Edge Aion, Apple and Gemini Nano",
         "excerpt": "Local AI agents promise privacy, lower latency and lower token costs. This guide explains Foundry Local, Edge Aion, Apple Foundation Models, Gemini Nano, Ollama and LM Studio in practical terms."
+      },
+      {
+        "slug": "webdesign-herbst-2026",
+        "title": "Web Design in Motion",
+        "excerpt": "How scroll-driven images, Code Layers and AI image layers change web design—and what teams still need to check before publication."
       }
     ],
     "uipath": [
@@ -2845,6 +2872,13 @@
         "slug": "warum-google-neue-tool-kataloge-ignoriert-was-ein-technischer-seo-check-nicht-lo",
         "title": "Why Google does not immediately show new tool directories",
         "excerpt": "A sitemap and clean technical setup make URLs discoverable, not automatically visible. New directories need each page to make a distinct decision easier."
+      }
+    ],
+    "figma": [
+      {
+        "slug": "webdesign-herbst-2026",
+        "title": "Web Design in Motion",
+        "excerpt": "How scroll-driven images, Code Layers and AI image layers change web design—and what teams still need to check before publication."
       }
     ],
     "wispr-flow": [
