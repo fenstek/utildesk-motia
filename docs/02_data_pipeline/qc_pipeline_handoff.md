@@ -1,73 +1,28 @@
 ---
-title: Utildesk Motia — QC / Sheet Pipeline Bootstrap Handoff
+title: Sheet QC wrapper handoff
 ---
 
-# Utildesk Motia — QC / Sheet Pipeline Bootstrap Handoff
+# Sheet QC wrapper
 
-## Project State (Green Baseline)
+This document covers [run_sheet_qc_pipeline.sh](../../scripts/run_sheet_qc_pipeline.sh), a fail-fast audit wrapper. It is separate from the scheduled publishing path; it does not propose or apply patches as a pipeline stage.
 
-- rows: **513**
-- **errors = 0**
-- **warnings = 0**
-- skipped: **69** (skipped_blacklist_or_disabled: 64, skipped_duplicate_or_alias: 5)
+## What the wrapper runs
 
-\\\ash
-node scripts/audit_sheet_snapshot.mjs
-# AUDIT_PASS rows=513 errors=0 warnings=0 skipped=69
-\\\
+In order, it invokes:
 
-## QC Pipeline Behavior
+1. [audit_sheet_snapshot.mjs](../../scripts/audit_sheet_snapshot.mjs), a compatibility launcher for [audit_publish_preflight.mjs](../../scripts/audit_publish_preflight.mjs). The preflight reads the Sheet and is dry-run by default.
+2. [audit_new_inprogress_qc.mjs](../../scripts/audit_new_inprogress_qc.mjs) with --json. This reads the Sheet and checks URL reachability; it is dry-run because the wrapper does not pass --apply.
+3. [check_duplicates.mjs](../../scripts/check_duplicates.mjs), which reads content/tools/*.md and checks filename/frontmatter slug agreement and duplicate slugs.
+4. [qc_before_publish.mjs](../../scripts/qc_before_publish.mjs) with --self-test, a local self-test of the helper's output contract, not the publishing QC apply path.
 
-\\\ash
-bash scripts/run_sheet_qc_pipeline.sh --focus mixed --proposer stub
-# Expected: SHEET_SNAPSHOT_STATUS=OK / AUDIT_PASS / PIPELINE_PASS
-\\\
+The shell uses set -euo pipefail: a failed check stops the sequence and its exit code is returned. With real Node, the first two checks can contact Google Sheets and URL hosts; the wrapper is not an offline command.
 
-If audit passes, the pipeline **does not run proposer/validate/apply stages**.
+## Argument behavior
 
-## Core Invariants
+--focus VALUE and --proposer VALUE are consumed only to print a status line. They do not select checks or a proposer. Other arguments go only to audit_sheet_snapshot.mjs and then to its preflight. In particular, --apply reaches the preflight and can write blocked row statuses and notes to Google Sheets. Do not pass it unless that Sheet mutation is explicitly intended.
 
-1. **Google Sheet writes are only allowed via patch pipeline.** Never write directly.
-   Flow: snapshot → audit → propose patch → validate patch → dry-run apply → strict apply
+The [offline behavior test](../../scripts/tests/sheet_qc_pipeline.test.mjs) replaces node through a temporary, local PATH stub, so no child script or external service is contacted:
 
-2. **QC eligibility policy**: rows with statuses blacklist/disabled/duplicate/alias are skipped.
+    node --test scripts/tests/sheet_qc_pipeline.test.mjs
 
-## Policy Adjustments
-
-### HuggingFace Exception
-\https://huggingface.co/\ is allowed as official URL (hosts tool landing pages directly).
-Generic roots like \https://github.com/\ are still rejected.
-
-## Tags System
-
-All tags normalized: lowercase, trim, no duplicates, stable ordering, ASCII normalization.
-
-Missing tags resolved via two-phase approach: category-based mapping + MISSING_TAGS_OVERRIDES_BY_SLUG.
-
-## Duplicate official_url Resolution
-
-Canonical selection rules: prefer DONE slug → shorter slug → lower row index.
-
-| canonical | duplicate |
-|----------|-----------|
-| intellicode | visual-studio-intellicode |
-| ai21-labs | ai21-studio |
-| anthropic | claude-von-anthropic |
-| canva-video | canva-video-editor |
-| make-ehemals-integromat | integromat |
-
-## Key Artifacts
-
-\\\
-backups/snapshots/sheet_snapshot.latest.json
-backups/snapshots/sheet_audit.latest.json
-backups/snapshots/sheet_patch.*.json
-memory/recent_changes.md
-\\\
-
-## Next Logical Improvements
-
-1. Add stable warning codes to audit output.
-2. Increase automation for new tool ingestion.
-3. Resume automated publishing.
-4. Infrastructure hardening (firewall, monitoring, backups).
+The production publisher is different: [cron_publish_push.sh](../../scripts/cron_publish_push.sh) calls qc_before_publish.mjs without --self-test; that path runs audit_new_inprogress_qc.mjs with --apply=1 before generation and publishing. Do not use the audit wrapper as a substitute for that workflow.

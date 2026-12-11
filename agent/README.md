@@ -2,6 +2,8 @@
 
 Purpose: create a backup point, run a self-healing loop, and verify disabled tools are not present in published artifacts.
 
+Running `node agent/cli.mjs` creates a local Git tag before checking. If a check fails, it can invoke Codex and configured precheck/build commands. Do not treat the CLI as a read-only check.
+
 Run:
 ```bash
 node agent/cli.mjs
@@ -25,7 +27,8 @@ Fix the project so disabled:true tools are not shown in catalog/index/pages and 
 Backup rollback:
 - On start, the agent creates a git tag and prints a rollback command:
   `git reset --hard <tag>`
+- The agent does not run that rollback command. Running it discards working-tree changes; use it only for an explicitly requested recovery in the intended checkout.
 
 Notes:
-- Checks run against existing artifacts only. Build is not executed.
+- The checks inspect existing artifacts. A build runs only when `BUILD_CMD` is set; by default no build command is configured.
 - Dist checks are skipped if `site/dist` or `dist` do not exist.

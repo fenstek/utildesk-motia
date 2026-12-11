@@ -8,6 +8,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { existsSync } from 'node:fs';
+import { inspectPublishInputs } from './lib/publish_readiness.mjs';
 
 const args = process.argv.slice(2);
 const countArg = args.find((a) => /^\d+$/.test(String(a)));
@@ -240,10 +241,11 @@ for (let i = 0; i < COUNT; i++){
     // validated official_url. The autogen gate (sheet_ai_autogen_9_strict_v2.mjs)
     // already blocks NEW status for missing URLs; this is the defense-in-depth
     // layer inside the publish orchestrator itself.
-    const officialUrl = String(norm.official_url || '').trim().toLowerCase();
-    const officialUrlMissing = !officialUrl ||
-      ['', 'nan', 'null', 'undefined', 'none', '""', "''"].includes(officialUrl);
-    if (officialUrlMissing) {
+    const readiness = inspectPublishInputs({
+      officialUrl: norm.official_url,
+      tags: norm.tags,
+    });
+    if (!readiness.officialUrlPresent) {
       console.error(`[GATE] BLOCKED row=${rowNum} slug=${norm.slug || '?'}: missing official_url`);
       console.error(`[GATE] publish blocked: missing official_url — setting NEEDS_REVIEW`);
       updateStatus(rowNum, 'NEEDS_REVIEW', 'publish blocked: missing official_url', updateCounts);
@@ -252,9 +254,7 @@ for (let i = 0; i < COUNT; i++){
     }
 
     // tags gate (defense-in-depth — tags should have been validated by autogen)
-    const tagsRaw = String(norm.tags || '').trim();
-    const tagsSpecific = tagsRaw.split(',').map(t => t.trim().toLowerCase()).filter(t => t && t !== 'ai' && t !== 'produktivitat');
-    if (tagsSpecific.length === 0) {
+    if (!readiness.hasSpecificTag) {
       console.error(`[GATE] BLOCKED row=${rowNum} slug=${norm.slug || '?'}: missing or non-specific tags`);
       updateStatus(rowNum, 'NEEDS_REVIEW', 'publish blocked: missing or non-specific tags', updateCounts);
       publishCounters.publish_blocked_missing_tags++;

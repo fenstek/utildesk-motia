@@ -132,10 +132,9 @@ Optional GPT-based chooser for `official_url` as fallback when deterministic URL
 - Validate patch JSON: `node scripts/validate_sheet_patch.mjs --patch backups/snapshots/sheet_patch.proposed.json`
 - Review patch without writing: `node scripts/apply_sheet_patch.mjs --patch backups/snapshots/sheet_patch.proposed.json --dry-run`
 - Apply patch to Sheet: `node scripts/apply_sheet_patch.mjs --patch backups/snapshots/sheet_patch.proposed.json`
-- End-to-end pipeline dry-run: `bash scripts/run_sheet_qc_pipeline.sh`
-- End-to-end pipeline with Codex proposer: `bash scripts/run_sheet_qc_pipeline.sh --proposer=codex`
-- End-to-end pipeline for URL errors: `bash scripts/run_sheet_qc_pipeline.sh --focus=url_errors`
-- End-to-end pipeline apply: `bash scripts/run_sheet_qc_pipeline.sh --proposer=stub --apply`
+- Combined local QC audits and self-test: `bash scripts/run_sheet_qc_pipeline.sh`
+  This wrapper does not create, propose, or apply Sheet patches; use the separate
+  proposal and apply commands above when those actions are intended.
 
 ### Feature Flags
 - `SHEET_PROPOSER=stub|codex` selects the proposer backend for the QC pipeline and the safe autogen orchestrator.

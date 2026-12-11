@@ -48,6 +48,15 @@ test('url_policy: product domains containing city are allowed', () => {
   assert.equal(r.ok, true);
 });
 
+test('url_policy: hostname mismatch is advisory and does not block a valid URL', () => {
+  const r = validateOfficialUrl('https://snorkel.ai/', {
+    slug: 'unrelated-product',
+    title: 'Unrelated Product',
+  });
+  assert.equal(r.ok, true);
+  assert.ok(r.flags.includes('hostname_mismatch'));
+});
+
 test('url_suspicion: domain-for-sale URL is deny', () => {
   const r = classifyFinalUrl({ finalUrl: 'https://example.com/domain-for-sale' });
   assert.equal(r.verdict, 'deny');
