@@ -1,20 +1,34 @@
 ---
-description: "Browser Use ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "browser-use"
-title: "Browser Use"
-category: "Entwickler-Tools"
-price_model: "Open Source"
-tags: [browser-automation, ai-agents, open-source, python, developer-tools]
-official_url: "https://github.com/browser-use/browser-use"
+description: >-
+  Browser Use ist ein Open-Source-Werkzeug für Browser-Automation mit Fokus auf
+  KI-Agenten. Die Bibliothek verbindet LLMs mit einem echten Browser und macht
+  Webseiten damit nicht nur.
+slug: browser-use
+title: Browser Use
+category: Entwickler-Tools
+price_model: Open Source
+tags:
+  - browser-automation
+  - ai-agents
+  - open-source
+  - python
+  - developer-tools
+official_url: 'https://github.com/browser-use/browser-use'
 tier: D
-generated_at: 2026-06-24
+generated_at: 2026-06-24T00:00:00.000Z
 popularity: 0
-updated_at: "2026-07-17"
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Browser Use

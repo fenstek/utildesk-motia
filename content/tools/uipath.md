@@ -1,21 +1,34 @@
 ---
 slug: uipath
 title: UiPath
-updated_at: 2026-07-19
+updated_at: 2026-07-19T00:00:00.000Z
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-19
+editorial_reviewed_at: 2026-07-19T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-19-product-update
 category: AI Agents
 price_model: Plan-based
-tags: ["automation", "workflow", "data"]
-official_url: "https://www.uipath.com/"
+tags:
+  - automation
+  - workflow
+  - data
+official_url: 'https://www.uipath.com/'
 popularity: 0
-description: UiPath ist eine Enterprise-Plattform für Robotic Process Automation, Prozessautomatisierung und KI-gestützte Business-Workflows.
+description: >-
+  UiPath ist eine Enterprise-Plattform für Robotic Process Automation,
+  Prozessautomatisierung und KI-gestützte Business-Workflows.
 tier: A
-lastReviewed: 2026-07-19
-mentionedIn: ["make-vs-n8n-vs-zapier-rechnungsautomatisierung", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
+lastReviewed: 2026-07-19T00:00:00.000Z
+mentionedIn:
+  - make-vs-n8n-vs-zapier-rechnungsautomatisierung
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 # UiPath
 

@@ -486,6 +486,24 @@ const initCompareAndShortlist = () => {
     tray.append(clearBtn);
   };
 
+  const toggleCompare = (slug: string) => {
+    const current = getCompare();
+    const next = current.includes(slug)
+      ? current.filter((item) => item !== slug)
+      : [...current.slice(-(MAX_COMPARE - 1)), slug];
+    writeList(COMPARE_KEY, next);
+    syncButtonsAndTray();
+  };
+
+  const toggleShortlist = (slug: string) => {
+    const current = getShortlist();
+    const next = current.includes(slug)
+      ? current.filter((item) => item !== slug)
+      : [...current, slug];
+    writeList(SHORTLIST_KEY, next);
+    syncButtonsAndTray();
+  };
+
   const enhanceToolCards = () => {
     document.querySelectorAll<HTMLElement>("#tools-grid .tool-card[data-slug]").forEach((card) => {
       if (card.dataset.deskEnhanced === "true") return;
@@ -501,37 +519,36 @@ const initCompareAndShortlist = () => {
       compareBtn.type = "button";
       compareBtn.className = "desk-mini-btn";
       compareBtn.dataset.deskCompare = slug;
-      compareBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        const current = getCompare();
-        const next = current.includes(slug)
-          ? current.filter((item) => item !== slug)
-          : [...current.slice(-(MAX_COMPARE - 1)), slug];
-        writeList(COMPARE_KEY, next);
-        syncButtonsAndTray();
-      });
 
       const saveBtn = document.createElement("button");
       saveBtn.type = "button";
       saveBtn.className = "desk-mini-btn";
       saveBtn.dataset.deskSave = slug;
-      saveBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        const current = getShortlist();
-        const next = current.includes(slug)
-          ? current.filter((item) => item !== slug)
-          : [...current, slug];
-        writeList(SHORTLIST_KEY, next);
-        syncButtonsAndTray();
-      });
 
       actions.append(compareBtn, saveBtn);
       info.append(actions);
     });
     syncButtonsAndTray();
   };
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    const compareBtn = target?.closest<HTMLButtonElement>("[data-desk-compare]");
+    if (compareBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      const slug = compareBtn.dataset.deskCompare;
+      if (slug) toggleCompare(slug);
+      return;
+    }
+    const saveBtn = target?.closest<HTMLButtonElement>("[data-desk-save]");
+    if (saveBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      const slug = saveBtn.dataset.deskSave;
+      if (slug) toggleShortlist(slug);
+    }
+  });
 
   enhanceToolCards();
   window.addEventListener("utildesk:inventory-ready", enhanceToolCards);

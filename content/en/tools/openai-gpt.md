@@ -2,10 +2,10 @@
 slug: openai-gpt
 title: OpenAI GPT
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk manual editorial pass"
-editorial_reviewed_at: 2026-05-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-05-31-complete-tool-card-polish"
+editorial_reviewed_by: Utildesk manual editorial pass
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-05-31-complete-tool-card-polish
 category: AI
 price_model: Freemium
 tags:
@@ -15,6 +15,10 @@ official_url: 'https://openai.com/index/hello-gpt-4o'
 created_at: 2026-02-13T00:00:00.000Z
 popularity: 0
 translation: full
+description: >-
+  OpenAI GPT is an advanced AI language model that understands and generates
+  natural language. It is used for a wide range of applications, from text
+  generation and customer service.
 ---
 # OpenAI GPT
 

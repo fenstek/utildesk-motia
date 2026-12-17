@@ -1,20 +1,32 @@
 ---
-description: "Cypress ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "cypress"
-title: "Cypress"
+description: >-
+  Cypress ist ein Test-Framework für moderne Webanwendungen. Der wichtigste
+  Unterschied zu vielen älteren Browser-Test-Setups: Tests laufen nah an der
+  echten Anwendung, lassen sich.
+slug: cypress
+title: Cypress
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Je nach Plan"
-tags: [assistant, automation, workflow]
-official_url: "https://www.cypress.io/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: Je nach Plan
+tags:
+  - assistant
+  - automation
+  - workflow
+official_url: 'https://www.cypress.io/'
 popularity: 0
 tier: C
-generated_at: 2026-05-26
-updated_at: "2026-07-17"
+generated_at: 2026-05-26T00:00:00.000Z
+updated_at: '2026-07-17'
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Cypress

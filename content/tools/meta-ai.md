@@ -3,18 +3,29 @@ slug: meta-ai
 title: Meta AI
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-17
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
 category: AI Chatbots
 price_model: Freemium
-official_url: "https://www.meta.ai/"
-description: "Meta AI im Praxischeck: Einsatz, Grenzen, Datenfluss, Kosten und passende Alternativen für eine belastbare Entscheidung."
-updated_at: 2026-07-17
-tags: [ai,assistant,chatbot]
+official_url: 'https://www.meta.ai/'
+description: >-
+  Meta AI im Praxischeck: Einsatz, Grenzen, Datenfluss, Kosten und passende
+  Alternativen für eine belastbare Entscheidung.
+updated_at: 2026-07-17T00:00:00.000Z
+tags:
+  - ai
+  - assistant
+  - chatbot
 popularity: 0
 tier: C
-generated_at: 2026-05-15
+generated_at: 2026-05-15T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Meta AI
 

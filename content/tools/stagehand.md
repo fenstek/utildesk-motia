@@ -1,21 +1,34 @@
 ---
-description: "Stagehand ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "stagehand"
-title: "Stagehand"
+description: >-
+  Stagehand setzt auf eine Brücke zwischen klassischer Browserautomatisierung
+  und KI-gestützter Bedienung. Für Teams ist das interessant, wenn Web-Workflows
+  weniger spröde werden sollen.
+slug: stagehand
+title: Stagehand
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "caution"
-category: "Automatisierung"
-price_model: "Open Source"
-tags: [browser, automation, developer-tools, agents]
-official_url: "https://www.browserbase.com/stagehand/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: caution
+category: Automatisierung
+price_model: Open Source
+tags:
+  - browser
+  - automation
+  - developer-tools
+  - agents
+official_url: 'https://www.browserbase.com/stagehand/'
 popularity: 0
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Nein (Browser / App)
 ---
 
 # Stagehand

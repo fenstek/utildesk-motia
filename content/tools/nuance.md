@@ -1,20 +1,32 @@
 ---
-description: "Nuance ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "nuance"
-title: "Nuance"
-updated_at: "2026-07-17"
+description: >-
+  Nuance ist eine führende KI-basierte Softwarelösung, die sich auf
+  Spracherkennung, natürliche Sprachverarbeitung und Automatisierung
+  spezialisiert hat. Die Technologie wird vor allem.
+slug: nuance
+title: Nuance
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Chatbots"
-price_model: "Freemium"
-tags: ["chatbot", "data"]
-official_url: "http://www.nuance.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Chatbots
+price_model: Freemium
+tags:
+  - chatbot
+  - data
+official_url: 'http://www.nuance.com/'
 popularity: 0
 tier: A
-mentionedIn: ["wispr-flow-im-vergleich-welche-diktier-app-passt-wirklich-zu-deinem-workflow"]
+mentionedIn:
+  - wispr-flow-im-vergleich-welche-diktier-app-passt-wirklich-zu-deinem-workflow
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Nuance

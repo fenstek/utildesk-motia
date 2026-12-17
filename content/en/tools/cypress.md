@@ -1,23 +1,26 @@
 ---
-description: "Cypress is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "cypress"
-title: "Cypress"
+description: >-
+  Cypress is a testing framework for modern web applications. Its main advantage
+  over many older browser-testing setups is that tests run close to the real
+  application, can be debugged.
+slug: cypress
+title: Cypress
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Je nach Plan"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: Je nach Plan
 tags:
   - assistant
   - automation
   - workflow
-official_url: "https://www.cypress.io/"
+official_url: 'https://www.cypress.io/'
 popularity: 0
 source_language: de
-translation: "full"
-updated_at: "2026-07-17"
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Cypress

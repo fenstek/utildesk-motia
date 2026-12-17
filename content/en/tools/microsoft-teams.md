@@ -1,22 +1,25 @@
 ---
-slug: "microsoft-teams"
-title: "Microsoft Teams"
+slug: microsoft-teams
+title: Microsoft Teams
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Freemium, Abonnement"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: 'Freemium, Abonnement'
 tags:
   - assistant
   - automation
   - workflow
-official_url: "https://www.microsoft.com/en-us/microsoft-teams"
+official_url: 'https://www.microsoft.com/en-us/microsoft-teams'
 popularity: 0
-description: "Microsoft Teams is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
-updated_at: "2026-07-17"
+description: >-
+  Microsoft Teams is a comprehensive collaboration platform that brings
+  communication, teamwork, and automation together in one tool. Especially in
+  the area of AI-powered assistance and.
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Microsoft Teams

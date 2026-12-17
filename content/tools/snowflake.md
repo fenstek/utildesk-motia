@@ -3,18 +3,29 @@ slug: snowflake
 title: Snowflake
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh-50
 category: AI Infrastructure
 price_model: Nutzungsbasiert
-tags: [data-warehouse, analytics, cloud]
-official_url: "https://www.snowflake.com/de/"
+tags:
+  - data-warehouse
+  - analytics
+  - cloud
+official_url: 'https://www.snowflake.com/de/'
 popularity: 0
 tier: D
-generated_at: 2026-05-17
-updated_at: 2026-07-31
-description: "Snowflake ist eine verwaltete Datenplattform für Warehousing, Analyse und Datenaustausch mit getrennten Ressourcen und kontrollierten Zugriffsmodellen."
+generated_at: 2026-05-17T00:00:00.000Z
+updated_at: 2026-07-31T00:00:00.000Z
+description: >-
+  Snowflake ist eine verwaltete Datenplattform für Warehousing, Analyse und
+  Datenaustausch mit getrennten Ressourcen und kontrollierten Zugriffsmodellen.
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Snowflake
 

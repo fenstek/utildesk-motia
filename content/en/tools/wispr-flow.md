@@ -1,13 +1,13 @@
 ---
-slug: "wispr-flow"
-title: "Wispr Flow"
+slug: wispr-flow
+title: Wispr Flow
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Audio & Video"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Audio & Video
+price_model: Freemium
 tags:
   - ai
   - audio
@@ -16,13 +16,16 @@ tags:
   - speech
   - productivity
   - writing
-description: "Wispr Flow is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-official_url: "https://wisprflow.ai/"
+description: >-
+  Wispr Flow is an AI-powered dictation tool for anyone who can speak faster
+  than they type. The app turns speech into clear text and is designed to work
+  inside existing workflows.
+official_url: 'https://wisprflow.ai/'
 affiliate_url: 'https://wisprflow.ai/r?SSERGEJ1'
 created_at: 2026-04-25T00:00:00.000Z
 popularity: 0
-translation: "full"
-updated_at: "2026-07-17"
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Wispr Flow

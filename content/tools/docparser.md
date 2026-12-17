@@ -1,22 +1,36 @@
 ---
 slug: docparser
-title: "Docparser"
-updated_at: 2026-08-17
+title: Docparser
+updated_at: 2026-08-17T00:00:00.000Z
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-08-17
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-08-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-08-17-ocr-document-rewrite
-category: "Automatisierung"
-price_model: "Abonnement"
-tags: [pdf, document-parser, data-extraction, automation, no-code]
-official_url: "https://docparser.com/"
-description: "Docparser extrahiert strukturierte Daten aus wiederkehrenden PDFs und Dokumenten. Der Ansatz passt besonders dann, wenn Layouts, Positionen und erwartete Felder ausreichend stabil sind."
-created_at: 2026-05-10
+category: Automatisierung
+price_model: Abonnement
+tags:
+  - pdf
+  - document-parser
+  - data-extraction
+  - automation
+  - no-code
+official_url: 'https://docparser.com/'
+description: >-
+  Docparser extrahiert strukturierte Daten aus wiederkehrenden PDFs und
+  Dokumenten. Der Ansatz passt besonders dann, wenn Layouts, Positionen und
+  erwartete Felder ausreichend stabil sind.
+created_at: 2026-05-10T00:00:00.000Z
 popularity: 0
 tier: A
-lastReviewed: 2026-08-17
+lastReviewed: 2026-08-17T00:00:00.000Z
 translation: full
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 # Docparser
 

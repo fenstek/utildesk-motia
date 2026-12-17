@@ -1,20 +1,32 @@
 ---
-description: "Google AI Studio ist ein Browser-Labor für Gemini-Prototypen: Prompts, multimodale Eingaben, strukturierte Ausgaben und API-Code lassen sich vor der Produktintegration prüfen."
-slug: "google-ai-studio"
-title: "Google AI Studio"
+description: >-
+  Google AI Studio ist ein Browser-Labor für Gemini-Prototypen: Prompts,
+  multimodale Eingaben, strukturierte Ausgaben und API-Code lassen sich vor der
+  Produktintegration prüfen.
+slug: google-ai-studio
+title: Google AI Studio
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-31"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-31-story-card-refresh-next20"
-category: "Entwickler-Tools"
-price_model: "Freemium"
-tags: [ai,developer,api]
-official_url: "https://aistudio.google.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-31'
+editorial_status: manual_polished
+editorial_batch: 2026-07-31-story-card-refresh-next20
+category: Entwickler-Tools
+price_model: Freemium
+tags:
+  - ai
+  - developer
+  - api
+official_url: 'https://aistudio.google.com/'
 popularity: 0
 tier: C
-generated_at: 2026-05-12
-updated_at: "2026-07-31"
+generated_at: 2026-05-12T00:00:00.000Z
+updated_at: '2026-07-31'
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 
 # Google AI Studio

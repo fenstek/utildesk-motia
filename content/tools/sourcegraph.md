@@ -3,18 +3,29 @@ slug: sourcegraph
 title: Sourcegraph
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh-50
-category: "AI Coding"
+category: AI Coding
 price_model: Je nach Plan
-tags: [code-search, developer-tools, code-intelligence]
-official_url: "https://sourcegraph.com/"
+tags:
+  - code-search
+  - developer-tools
+  - code-intelligence
+official_url: 'https://sourcegraph.com/'
 popularity: 0
-tier: "C"
-generated_at: "2026-05-17"
-updated_at: 2026-07-31
-description: "Sourcegraph erschließt große Codebestände über Suche und Code-Zusammenhänge, damit Änderungen mit mehr Kontext geplant werden können."
+tier: C
+generated_at: '2026-05-17'
+updated_at: 2026-07-31T00:00:00.000Z
+description: >-
+  Sourcegraph erschließt große Codebestände über Suche und Code-Zusammenhänge,
+  damit Änderungen mit mehr Kontext geplant werden können.
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 # Sourcegraph
 

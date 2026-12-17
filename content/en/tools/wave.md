@@ -1,21 +1,24 @@
 ---
-slug: "wave"
-title: "Wave"
-updated_at: "2026-07-17"
+slug: wave
+title: Wave
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Infrastructure"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Infrastructure
+price_model: Freemium
 tags:
   - accounting
   - finance
-official_url: "https://www.waveapps.com/"
+official_url: 'https://www.waveapps.com/'
 popularity: 0
-description: "Wave is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
+description: >-
+  Wave is cloud-based accounting and finance software designed specifically for
+  small businesses, freelancers, and self-employed professionals. The platform
+  combines accounting.
+translation: full
 ---
 
 # Wave

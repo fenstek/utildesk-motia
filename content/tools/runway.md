@@ -1,22 +1,32 @@
 ---
-description: "Runway verbindet generative Videomodelle, Referenzsteuerung und Editing für Konzeptfilme, Kampagnenclips und Previsualisierung mit menschlicher Auswahl."
-slug: "runway"
-title: "Runway"
+description: >-
+  Runway verbindet generative Videomodelle, Referenzsteuerung und Editing für
+  Konzeptfilme, Kampagnenclips und Previsualisierung mit menschlicher Auswahl.
+slug: runway
+title: Runway
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-31"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-31-story-card-refresh-next20"
-category: "AI Image"
-price_model: "Freemium"
-tags: ["video", "automation"]
-official_url: "https://runwayml.com/"
-affiliate_url: "https://runwayml.com/"
-tier: "C"
-generated_at: "2026-05-21"
-created_at: "2026-02-02"
-updated_at: "2026-07-31"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-31'
+editorial_status: manual_polished
+editorial_batch: 2026-07-31-story-card-refresh-next20
+category: AI Image
+price_model: Freemium
+tags:
+  - video
+  - automation
+official_url: 'https://runwayml.com/'
+affiliate_url: 'https://runwayml.com/'
+tier: C
+generated_at: '2026-05-21'
+created_at: '2026-02-02'
+updated_at: '2026-07-31'
 popularity: 0
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Runway

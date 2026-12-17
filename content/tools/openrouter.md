@@ -1,20 +1,31 @@
 ---
-description: "OpenRouter ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "openrouter"
-title: "OpenRouter"
+description: >-
+  OpenRouter ist heute mehr als ein Modellschalter. Die Plattform hat einen
+  eigenen MCP-Server, eine vereinheitlichte Image-API und Workspace-Guardrails
+  wie Modell-Listen.
+slug: openrouter
+title: OpenRouter
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-19"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-19-product-update"
-category: "AI Coding"
-price_model: "tags: [\"developer-tools\", \"api\"]"
-tags: ["developer-tools", "api"]
-official_url: "https://openrouter.ai"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-19'
+editorial_status: manual_polished
+editorial_batch: 2026-07-19-product-update
+category: AI Coding
+price_model: 'tags: ["developer-tools", "api"]'
+tags:
+  - developer-tools
+  - api
+official_url: 'https://openrouter.ai'
 popularity: 0
 tier: D
-generated_at: 2026-05-13
-updated_at: "2026-07-19"
+generated_at: 2026-05-13T00:00:00.000Z
+updated_at: '2026-07-19'
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 
 # OpenRouter

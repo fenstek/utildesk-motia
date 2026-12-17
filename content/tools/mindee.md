@@ -1,22 +1,36 @@
 ---
 slug: mindee
-title: "Mindee"
-updated_at: 2026-08-17
+title: Mindee
+updated_at: 2026-08-17T00:00:00.000Z
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-08-17
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-08-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-08-17-ocr-document-rewrite
-category: "Entwickler-Tools"
-price_model: "Nutzungsbasiert"
-tags: [ocr, invoice, document-ai, api, data-extraction]
-official_url: "https://www.mindee.com/"
-description: "Mindee ist eine API-orientierte Document-AI-Plattform für Entwickler. Vorgefertigte und anpassbare Parser helfen, Felder aus Rechnungen, Belegen und anderen Dokumenten in eigene Anwendungen zu übernehmen."
-created_at: 2026-05-10
+category: Entwickler-Tools
+price_model: Nutzungsbasiert
+tags:
+  - ocr
+  - invoice
+  - document-ai
+  - api
+  - data-extraction
+official_url: 'https://www.mindee.com/'
+description: >-
+  Mindee ist eine API-orientierte Document-AI-Plattform für Entwickler.
+  Vorgefertigte und anpassbare Parser helfen, Felder aus Rechnungen, Belegen und
+  anderen Dokumenten in eigene Anwendungen zu übernehmen.
+created_at: 2026-05-10T00:00:00.000Z
 popularity: 0
 tier: A
-lastReviewed: 2026-08-17
+lastReviewed: 2026-08-17T00:00:00.000Z
 translation: full
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 # Mindee
 

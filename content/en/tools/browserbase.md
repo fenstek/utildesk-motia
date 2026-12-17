@@ -1,23 +1,30 @@
 ---
-description: "Browserbase is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "browserbase"
-title: "Browserbase"
+description: >-
+  Browserbase provides managed browser infrastructure for teams that do not want
+  to run web automation, tests or agents on local machines. It turns isolated
+  scripts into a more operable.
+slug: browserbase
+title: Browserbase
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "recommend"
-category: "Automatisierung"
-price_model: "Nutzungsbasiert"
-tags: [browser, agents, automation, developer-tools]
-official_url: "https://www.browserbase.com/"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: recommend
+category: Automatisierung
+price_model: Nutzungsbasiert
+tags:
+  - browser
+  - agents
+  - automation
+  - developer-tools
+official_url: 'https://www.browserbase.com/'
 popularity: 0
 source_language: de
-translation: "full"
+translation: full
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
 ---
 
 # Browserbase

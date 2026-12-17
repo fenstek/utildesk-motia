@@ -1,22 +1,25 @@
 ---
-slug: "remove-bg"
-title: "Remove.bg"
-updated_at: "2026-07-17"
+slug: remove-bg
+title: Remove.bg
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Design"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Design
+price_model: Freemium
 tags:
   - AI
   - design
   - images
-official_url: "https://www.remove.bg/"
+official_url: 'https://www.remove.bg/'
 popularity: 0
-description: "Remove.bg is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
+description: >-
+  remove.bg is a specialized tool for automatically removing image backgrounds.
+  It is especially useful when product photos, portraits, or social media
+  visuals need to be cut out quickly.
+translation: full
 ---
 
 # Remove.bg

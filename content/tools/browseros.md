@@ -1,21 +1,34 @@
 ---
-description: BrowserOS ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben.
+description: >-
+  BrowserOS verfolgt die Idee, Browserarbeit stärker mit KI-Funktionen und
+  offener Kontrolle zu verbinden. Spannend ist daran weniger der nächste
+  Browser-Hype, sondern die Frage, ob.
 slug: browseros
 title: BrowserOS
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-17
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
 editorial_verdict: caution
 category: Produktivität
 price_model: Open Source
-tags: [browser, ai-agents, automation, privacy]
-official_url: "https://www.browseros.ai/"
+tags:
+  - browser
+  - ai-agents
+  - automation
+  - privacy
+official_url: 'https://www.browseros.ai/'
 popularity: 0
 tier: B
-updated_at: 2026-07-17
-generated_at: 2026-05-31
+updated_at: 2026-07-17T00:00:00.000Z
+generated_at: 2026-05-31T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Nein (Browser / App)
 ---
 
 # BrowserOS

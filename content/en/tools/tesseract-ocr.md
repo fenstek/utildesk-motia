@@ -1,24 +1,27 @@
 ---
-slug: "tesseract-ocr"
-title: "Tesseract OCR"
-updated_at: "2026-07-17"
+slug: tesseract-ocr
+title: Tesseract OCR
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Entwickler-Tools"
-price_model: "Open Source"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Entwickler-Tools
+price_model: Open Source
 tags:
   - ocr
   - open-source
   - developer
   - documents
   - local
-official_url: "https://github.com/tesseract-ocr/tesseract"
+official_url: 'https://github.com/tesseract-ocr/tesseract'
 source_language: de
-translation: "full"
-description: "Tesseract OCR is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
+translation: full
+description: >-
+  Tesseract OCR is an open-source OCR engine for local text recognition and
+  remains an important building block when privacy, control, or cost argue
+  against cloud OCR. In the Utildesk.
 created_at: '2026-05-10'
 ---
 

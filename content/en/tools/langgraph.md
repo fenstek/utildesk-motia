@@ -1,23 +1,30 @@
 ---
-description: "LangGraph is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "langgraph"
-title: "LangGraph"
+description: >-
+  LangGraph helps model agents not as loose prompts, but as controllable graphs
+  with state, loops and handoffs. That addresses the point where many agent
+  demos fail in production.
+slug: langgraph
+title: LangGraph
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "recommend"
-category: "Entwickler-Tools"
-price_model: "Open Source"
-tags: [ai-agents, orchestration, developer-tools, framework]
-official_url: "https://www.langchain.com/langgraph"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: recommend
+category: Entwickler-Tools
+price_model: Open Source
+tags:
+  - ai-agents
+  - orchestration
+  - developer-tools
+  - framework
+official_url: 'https://www.langchain.com/langgraph'
 popularity: 0
 source_language: de
-translation: "full"
+translation: full
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
 ---
 
 # LangGraph

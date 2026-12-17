@@ -2,23 +2,34 @@
 slug: deepl
 title: DeepL
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk manual editorial pass"
-editorial_reviewed_at: 2026-05-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-05-31-complete-tool-card-polish"
+editorial_reviewed_by: Utildesk manual editorial pass
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-05-31-complete-tool-card-polish
 category: Produktivität
-price_model: "Freemium"
+price_model: Freemium
 tags:
   - ai
   - produktivitat
 official_url: 'https://www.deepl.com/translator'
 affiliate_url: 'https://www.deepl.com/translator'
-tier: "A"
-lastReviewed: "2026-05-21"
-mentionedIn: ["ki-tools-ohne-anmeldung-bequem-aber-selten-wirklich-privat"]
-created_at: "2026-02-07"
-updated_at: 2026-05-21
+tier: A
+lastReviewed: '2026-05-21'
+mentionedIn:
+  - ki-tools-ohne-anmeldung-bequem-aber-selten-wirklich-privat
+created_at: '2026-02-07'
+updated_at: 2026-05-21T00:00:00.000Z
 popularity: 0
+description: >-
+  DeepL ist ein leistungsstarker KI-gestützter Übersetzungsdienst, der sich
+  durch hohe Genauigkeit und natürliche Sprachqualität auszeichnet. Er wird von
+  vielen Unternehmen und.
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Ja
 ---
 # DeepL
 

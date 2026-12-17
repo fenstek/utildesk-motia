@@ -1,20 +1,33 @@
 ---
-description: "Remove.bg ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "remove-bg"
-title: "Remove.bg"
-updated_at: "2026-07-17"
+description: >-
+  remove.bg ist ein spezialisiertes Tool zum automatischen Entfernen von
+  Bildhintergründen. Es ist besonders praktisch, wenn Produktbilder, Portraits
+  oder Social-Media-Visuals schnell.
+slug: remove-bg
+title: Remove.bg
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Design"
-price_model: "Freemium"
-tags: [ai, design, image]
-official_url: "https://www.remove.bg/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Design
+price_model: Freemium
+tags:
+  - ai
+  - design
+  - image
+official_url: 'https://www.remove.bg/'
 popularity: 0
-tier: "A"
-mentionedIn: ["ki-tools-ohne-anmeldung-bequem-aber-selten-wirklich-privat"]
+tier: A
+mentionedIn:
+  - ki-tools-ohne-anmeldung-bequem-aber-selten-wirklich-privat
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Remove.bg

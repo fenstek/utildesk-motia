@@ -1026,13 +1026,27 @@ html[data-design="decision"] .ds-tasks > .ds-task-finder {
 }
 
 /* Prevent inventory/category row right-column overflow on desktop */
-html[data-design="decision"] .inv-row {
-  overflow: hidden;
-}
+@media (min-width: 960px) {
+  html[data-design="decision"] .inv-view-register .inv-row {
+    grid-template-columns: 38px minmax(0, 1.8fr) minmax(110px, 0.85fr) minmax(0, 1fr) minmax(96px, 0.8fr) 22px !important;
+    gap: 10px !important;
+    padding-right: 14px !important;
+    overflow: hidden !important;
+  }
 
-html[data-design="decision"] .inv-row-meta {
-  min-width: 0;
-  flex-wrap: wrap;
+  html[data-design="decision"] .inv-row-meta {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+
+  html[data-design="decision"] .inv-row-cat,
+  html[data-design="decision"] .inv-row-price {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 /* Mobile top pill nav: fit all 5 items cleanly without clipping at 390px */
@@ -1451,4 +1465,55 @@ html[data-design="decision"] .ds-test-row-caution b {
   font-size: 12px;
   line-height: 1.45;
   color: #4f4d46;
+}
+
+/* 13. Watchlist / Reviewed Index scope tabs in /tools/ */
+.inv-scope-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.inv-scope-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #b7b09c;
+  background: #fffdf8;
+  color: #282821;
+  font: 700 11px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.inv-scope-tab span {
+  padding: 2px 6px;
+  background: #efece3;
+  color: #5d5b53;
+  font-size: 10px;
+}
+
+.inv-scope-tab.is-active {
+  border-color: #0c0c0a;
+  background: #0c0c0a;
+  color: #fffdf8;
+}
+
+.inv-scope-tab.is-active span {
+  background: #c5251c;
+  color: #fff;
+}
+
+/* 14. Compare & Save buttons on individual tool pages */
+.akte-action.desk-detail-btn {
+  cursor: pointer;
+}
+
+.akte-action.desk-detail-btn[aria-pressed="true"] {
+  border-color: #c5251c !important;
+  background: #c5251c !important;
+  color: #fff !important;
 }

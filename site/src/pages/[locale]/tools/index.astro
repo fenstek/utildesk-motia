@@ -69,6 +69,8 @@ const verdictCounts = enabledTools.reduce((map, tool) => {
 }, new Map<string, number>());
 const recommendedCount = verdictCounts.get("recommend") || 0;
 const rejectedCount = verdictCounts.get("reject") || 0;
+const unratedCount = verdictCounts.get("unrated") || 0;
+const reviewedCount = enabledTools.length - unratedCount;
 
 const itemListSchema = {
   "@context": "https://schema.org",
@@ -145,6 +147,18 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </div>
       </div>
     </header>
+
+    <div class="inv-scope-tabs" role="tablist" aria-label="Index status">
+      <button type="button" class="inv-scope-tab is-active" role="tab" data-scope-tab="reviewed" aria-selected="true">
+        Reviewed Index <span>{reviewedCount}</span>
+      </button>
+      <button type="button" class="inv-scope-tab" role="tab" data-scope-tab="watchlist" aria-selected="false">
+        Watchlist · Under Review <span>{unratedCount}</span>
+      </button>
+      <button type="button" class="inv-scope-tab" role="tab" data-scope-tab="all" aria-selected="false">
+        All <span>{enabledTools.length}</span>
+      </button>
+    </div>
 
     <div class="inv-controls inv-modebar">
       <div class="inv-search-panel">
@@ -295,6 +309,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
             data-category={categoryValue}
             data-search={tool.description.toLowerCase()}
             data-verdict={verdict.value}
+            data-watchlist={verdict.value === "unrated" ? "true" : "false"}
             data-letter={getToolLetter(tool.title)}
             data-added={tool.addedAtMs}
             data-added-order={tool.addedAtOrderMs}
@@ -428,6 +443,20 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       const initialLetter = urlParams.get('letter');
       const initialVerdicts = urlParams.get('verdict');
       const initialCategories = urlParams.get('category');
+      const initialScope = urlParams.get('scope');
+      const scopeButtons = Array.from(document.querySelectorAll('[data-scope-tab]'));
+      let activeScope = (initialScope === 'reviewed' || initialScope === 'watchlist' || initialScope === 'all')
+        ? initialScope
+        : (initialQuery || initialVerdicts || initialCategories || initialLetter ? 'all' : 'reviewed');
+
+      function syncScopeButtons() {
+        scopeButtons.forEach(function(btn) {
+          const isCurrent = btn.getAttribute('data-scope-tab') === activeScope;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+      }
+      syncScopeButtons();
 
       if (initialQuery && !toolsGrid.dataset.inventoryState) {
         toolsGrid.dataset.inventoryState = 'loading';
@@ -486,7 +515,22 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         activeView = viewMode === 'tiles' || viewMode === 'setzkasten' ? 'tiles' : 'list';
         toolsGrid.classList.toggle('inv-view-setzkasten', activeView === 'tiles');
         toolsGrid.classList.toggle('inv-view-register', activeView === 'list');
-        viewButtons.forEach(function(button) {
+        scopeButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          const nextScope = button.getAttribute('data-scope-tab');
+          if (!nextScope) return;
+          activeScope = nextScope;
+          syncScopeButtons();
+          const params = new URLSearchParams(window.location.search);
+          if (activeScope === 'reviewed') params.delete('scope');
+          else params.set('scope', activeScope);
+          const nextUrl = params.toString() ? routeBase + '?' + params.toString() : routeBase;
+          history.replaceState(null, '', nextUrl);
+          resetAndFilter();
+        });
+      });
+
+      viewButtons.forEach(function(button) {
           const active = button.getAttribute('data-view-mode') === activeView;
           button.classList.toggle('inv-mode-button-active', active);
           button.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -675,8 +719,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
           const verdictMatch = selectedFilters.verdict.size === 0 || selectedFilters.verdict.has(verdict);
           const categoryMatch = selectedFilters.category.size === 0 || selectedFilters.category.has(category);
+          const isWatchlist = card.getAttribute('data-watchlist') === 'true';
+          const scopeMatch = (query || selectedFilters.verdict.has('unrated') || activeScope === 'all')
+            ? true
+            : activeScope === 'watchlist'
+              ? isWatchlist
+              : !isWatchlist;
 
-          return searchMatch && verdictMatch && categoryMatch;
+          return searchMatch && verdictMatch && categoryMatch && scopeMatch;
         });
 
         const availableLetters = new Set(baseFiltered.map(function(card) {
@@ -802,6 +852,21 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           }
           syncFilterButtons();
           syncFilterUrl();
+          resetAndFilter();
+        });
+      });
+
+      scopeButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          const nextScope = button.getAttribute('data-scope-tab');
+          if (!nextScope) return;
+          activeScope = nextScope;
+          syncScopeButtons();
+          const params = new URLSearchParams(window.location.search);
+          if (activeScope === 'reviewed') params.delete('scope');
+          else params.set('scope', activeScope);
+          const nextUrl = params.toString() ? routeBase + '?' + params.toString() : routeBase;
+          history.replaceState(null, '', nextUrl);
           resetAndFilter();
         });
       });

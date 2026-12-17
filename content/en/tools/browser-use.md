@@ -1,25 +1,28 @@
 ---
-slug: "browser-use"
-title: "Browser Use"
-category: "Entwickler-Tools"
-price_model: "Open Source"
+slug: browser-use
+title: Browser Use
+category: Entwickler-Tools
+price_model: Open Source
 tags:
   - browser automation
   - AI agents
   - open source
   - Python
   - developer tools
-official_url: "https://github.com/browser-use/browser-use"
+official_url: 'https://github.com/browser-use/browser-use'
 tier: D
 generated_at: '2026-06-24'
-description: "Browser Use is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-updated_at: "2026-07-17"
+description: >-
+  Browser Use is an open-source browser automation tool with a focus on AI
+  agents. The library connects LLMs to a real browser and makes websites not
+  just “readable,” but actively.
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-translation: "full"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+translation: full
 ---
 
 # Browser Use

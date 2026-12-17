@@ -1,20 +1,32 @@
 ---
-description: "Microsoft Teams ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "microsoft-teams"
-title: "Microsoft Teams"
+description: >-
+  Microsoft Teams ist eine umfassende Kollaborationsplattform, die
+  Kommunikation, Zusammenarbeit und Automatisierung in einem Tool vereint.
+  Besonders im Bereich der KI-gestützten.
+slug: microsoft-teams
+title: Microsoft Teams
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Freemium, Abonnement"
-tags: [assistant, automation, workflow]
-official_url: "https://www.microsoft.com/en-us/microsoft-teams"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: 'Freemium, Abonnement'
+tags:
+  - assistant
+  - automation
+  - workflow
+official_url: 'https://www.microsoft.com/en-us/microsoft-teams'
 popularity: 0
-updated_at: "2026-07-17"
+updated_at: '2026-07-17'
 tier: C
-generated_at: 2026-05-28
+generated_at: 2026-05-28T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 
 # Microsoft Teams

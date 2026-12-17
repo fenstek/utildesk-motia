@@ -66,7 +66,7 @@ if (grid) {
       title: text(item.title).toLowerCase(), slug: text(item.slug).toLowerCase(),
       tags: tags.map((tag) => text(tag).toLowerCase()).join(","), category: text(item.categoryFilterValue || category).toLowerCase(),
       search: text(item.excerpt || item.description).toLowerCase(),
-      verdict: verdict.value, letter: letterFor(text(item.title)), added: text(item.addedAtMs || 0),
+      verdict: verdict.value, watchlist: verdict.value === "unrated" ? "true" : "false", letter: letterFor(text(item.title)), added: text(item.addedAtMs || 0),
       addedOrder: text(item.addedAtOrderMs || 0), popularity: text(item.popularity || 0),
     });
 
@@ -124,12 +124,12 @@ if (grid) {
     return loading;
   };
 
-  const needsFullInventory = new URLSearchParams(window.location.search).toString().length > 0;
+  const needsFullInventory = new URLSearchParams(window.location.search).toString().length > 0 || Boolean(document.querySelector("[data-scope-tab]"));
   if (needsFullInventory) void loadInventory();
   document.addEventListener("input", (event) => { if ((event.target as HTMLElement)?.id === "search-input") void loadInventory(); }, true);
   document.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
-    if (target.closest("#load-more-btn, [data-filter-type], [data-jump-letter]")) void loadInventory();
+    if (target.closest("#load-more-btn, [data-filter-type], [data-jump-letter], [data-scope-tab]")) void loadInventory();
   }, true);
   document.addEventListener("change", (event) => { if ((event.target as HTMLElement)?.id === "sort-select") void loadInventory(); }, true);
 }

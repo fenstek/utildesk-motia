@@ -1,20 +1,33 @@
 ---
-description: "Zoho Books ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "zoho-books"
-title: "Zoho Books"
+description: >-
+  Zoho Books ist eine cloudbasierte Buchhaltungssoftware, die kleinen und
+  mittelständischen Unternehmen hilft, ihre Finanzen effizient zu verwalten. Mit
+  automatisierten Funktionen für.
+slug: zoho-books
+title: Zoho Books
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Infrastructure"
-price_model: "Abonnement"
-tags: ["accounting", "finance"]
-official_url: "https://www.zoho.com/de-de/books/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Infrastructure
+price_model: Abonnement
+tags:
+  - accounting
+  - finance
+official_url: 'https://www.zoho.com/de-de/books/'
 popularity: 0
-tier: "A"
-mentionedIn: ["ki-tools-eu-datenverarbeitung-kleine-unternehmen", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
-updated_at: "2026-07-17"
+tier: A
+mentionedIn:
+  - ki-tools-eu-datenverarbeitung-kleine-unternehmen
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
+updated_at: '2026-07-17'
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 
 # Zoho Books

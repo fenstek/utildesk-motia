@@ -2,10 +2,10 @@
 slug: deepl
 title: DeepL
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk manual editorial pass"
-editorial_reviewed_at: 2026-05-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-05-31-complete-tool-card-polish"
+editorial_reviewed_by: Utildesk manual editorial pass
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-05-31-complete-tool-card-polish
 category: Productivity
 price_model: Freemium
 tags:
@@ -14,10 +14,14 @@ tags:
 official_url: 'https://www.deepl.com/translator'
 affiliate_url: 'https://www.deepl.com/translator'
 created_at: '2026-02-07'
-updated_at: 2026-05-21
+updated_at: 2026-05-21T00:00:00.000Z
 popularity: 0
 source_language: de
 translation: full
+description: >-
+  DeepL is a powerful AI-powered translation service that is known for its high
+  accuracy and natural language quality. It is widely used by many companies and
+  individuals to quickly and.
 ---
 # DeepL
 

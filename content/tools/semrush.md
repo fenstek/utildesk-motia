@@ -1,20 +1,33 @@
 ---
-description: SEMrush ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben.
+description: >-
+  SEMrush ist eine umfassende Softwarelösung für digitales Marketing, die vor
+  allem im Bereich Suchmaschinenoptimierung (SEO) und Online-Marketing
+  eingesetzt wird. Das Tool bietet eine.
 slug: semrush
 title: SEMrush
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-17
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
 category: AI Agents
 price_model: Abonnement
-tags: [marketing, seo, automation, analytics]
-official_url: "https://www.semrush.com/"
+tags:
+  - marketing
+  - seo
+  - automation
+  - analytics
+official_url: 'https://www.semrush.com/'
 popularity: 0
 tier: C
-generated_at: 2026-05-14
-updated_at: 2026-07-17
+generated_at: 2026-05-14T00:00:00.000Z
+updated_at: 2026-07-17T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # SEMrush

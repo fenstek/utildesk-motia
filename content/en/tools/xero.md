@@ -1,23 +1,26 @@
 ---
-slug: "xero"
-title: "Xero"
-updated_at: "2026-07-17"
+slug: xero
+title: Xero
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: Freemium
 tags:
   - productivity
   - automation
   - data
   - crm
-official_url: "https://www.xero.com/"
+official_url: 'https://www.xero.com/'
 popularity: 0
-description: "Xero is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
+description: >-
+  Xero fits workflows where cloud accounting for small businesses and firms is
+  not something that happens on the side, but comes up regularly. Its strength
+  lies in bringing invoices.
+translation: full
 ---
 
 # Xero

@@ -1,22 +1,25 @@
 ---
-description: "Google Chat is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "google-chat"
-title: "Google Chat"
+description: >-
+  Google Chat is the team messenger inside Google Workspace. It is strongest
+  when messages, spaces, files, Meet, Calendar and Workspace bots are used as
+  one work flow rather than just.
+slug: google-chat
+title: Google Chat
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Produktivität"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Produktivität
+price_model: Freemium
 tags:
   - chat
   - communication
   - collaboration
   - productivity
-official_url: "https://workspace.google.com/products/chat/"
-translation: "full"
-updated_at: "2026-07-17"
+official_url: 'https://workspace.google.com/products/chat/'
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Google Chat

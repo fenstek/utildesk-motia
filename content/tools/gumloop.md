@@ -1,20 +1,35 @@
 ---
-description: "Gumloop ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "gumloop"
-title: "Gumloop"
+description: >-
+  Gumloop ist ein Tool zur Automatisierung von Arbeitsabläufen, das speziell auf
+  No-Code- und KI-gestützte Prozesse ausgelegt ist. Es ermöglicht Nutzern,
+  komplexe Workflows ohne.
+slug: gumloop
+title: Gumloop
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Automatisierung"
-price_model: "Je nach Plan"
-tags: [ai, automation, workflow, no-code]
-official_url: "https://www.gumloop.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Automatisierung
+price_model: Je nach Plan
+tags:
+  - ai
+  - automation
+  - workflow
+  - no-code
+official_url: 'https://www.gumloop.com/'
 popularity: 0
 tier: A
-mentionedIn: ["beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast"]
-updated_at: "2026-07-17"
+mentionedIn:
+  - >-
+    beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast
+updated_at: '2026-07-17'
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Gumloop

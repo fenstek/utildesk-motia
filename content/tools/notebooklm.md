@@ -1,23 +1,37 @@
 ---
 slug: notebooklm
 title: Gemini Notebook (NotebookLM)
-updated_at: 2026-11-03
+updated_at: 2026-11-03T00:00:00.000Z
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-11-03
+editorial_reviewed_at: 2026-11-03T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-11-03-notebooklm-editorial-motion
 editorial_verdict: recommend
 editorial_verdict_headline: Sehr empfehlenswert für die Arbeit mit eigenen Quellen
-editorial_verdict_text: Eine sehr gute und nützliche Hilfe, wenn du kuratierte Dokumente schneller verstehen und ihre Fundstellen selbst prüfen willst.
+editorial_verdict_text: >-
+  Eine sehr gute und nützliche Hilfe, wenn du kuratierte Dokumente schneller
+  verstehen und ihre Fundstellen selbst prüfen willst.
 category: Productivity
 price_model: Freemium
-tags: [ai, research, notes]
-official_url: "https://notebook.google/"
+tags:
+  - ai
+  - research
+  - notes
+official_url: 'https://notebook.google/'
 popularity: 0
-description: Gemini Notebook (früher NotebookLM) ordnet eigene Dokumente, Notizen und Webquellen, beantwortet Fragen mit Fundstellen und erstellt daraus Lern- und Arbeitsmaterial.
+description: >-
+  Gemini Notebook (früher NotebookLM) ordnet eigene Dokumente, Notizen und
+  Webquellen, beantwortet Fragen mit Fundstellen und erstellt daraus Lern- und
+  Arbeitsmaterial.
 tier: C
-generated_at: 2026-05-28
+generated_at: 2026-05-28T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Gemini Notebook – früher NotebookLM
 

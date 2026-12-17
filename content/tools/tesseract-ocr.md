@@ -1,21 +1,32 @@
 ---
-slug: "tesseract-ocr"
-title: "Tesseract OCR"
-updated_at: "2026-07-17"
+slug: tesseract-ocr
+title: Tesseract OCR
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Entwickler-Tools"
-price_model: "Open Source"
-tags:
-official_url: "https://github.com/tesseract-ocr/tesseract"
-description: "Tesseract OCR ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-created_at: 2026-05-10
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Entwickler-Tools
+price_model: Open Source
+tags: null
+official_url: 'https://github.com/tesseract-ocr/tesseract'
+description: >-
+  Tesseract OCR ist eine Open-Source-OCR-Engine für lokale Texterkennung und
+  bleibt ein wichtiger Baustein, wenn Datenschutz, Kontrolle oder Kosten gegen
+  Cloud-OCR sprechen. Im.
+created_at: 2026-05-10T00:00:00.000Z
 popularity: 0
-tier: "A"
-mentionedIn: ["open-source-ocr-pdfs-tesseract-ocrmypdf-paddleocr", "pdf-daten-extrahieren-ki-tools-apis-kosten-vergleich"]
+tier: A
+mentionedIn:
+  - open-source-ocr-pdfs-tesseract-ocrmypdf-paddleocr
+  - pdf-daten-extrahieren-ki-tools-apis-kosten-vergleich
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 
 # Tesseract OCR

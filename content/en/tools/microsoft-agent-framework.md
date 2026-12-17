@@ -1,8 +1,8 @@
 ---
-slug: "microsoft-agent-framework"
-title: "Microsoft Agent Framework"
-category: "Entwickler-Tools"
-price_model: "Open Source"
+slug: microsoft-agent-framework
+title: Microsoft Agent Framework
+category: Entwickler-Tools
+price_model: Open Source
 tags:
   - ai
   - agents
@@ -10,17 +10,20 @@ tags:
   - dotnet
   - python
   - developer-tools
-official_url: "https://learn.microsoft.com/en-us/agent-framework/overview/"
+official_url: 'https://learn.microsoft.com/en-us/agent-framework/overview/'
 tier: D
 generated_at: '2026-06-24'
-description: "Microsoft Agent Framework is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-updated_at: "2026-07-17"
+description: >-
+  Microsoft Agent Framework is a developer framework for building agent-based
+  applications and multi-step workflows. It is aimed at teams that want to
+  implement autonomous or.
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-translation: "full"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+translation: full
 ---
 
 # Microsoft Agent Framework

@@ -1,20 +1,36 @@
 ---
-description: "Make (ehemals Integromat) ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "make-ehemals-integromat"
-title: "Make (ehemals Integromat)"
+description: >-
+  Make, früher Integromat, ist eine visuelle Automatisierungsplattform für
+  Szenarien zwischen Apps, APIs, Datenquellen und internen Prozessen. Der Reiz
+  liegt im Editor: Verzweigungen.
+slug: make-ehemals-integromat
+title: Make (ehemals Integromat)
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Freemium"
-tags: [ai, assistant, automation]
-official_url: "https://www.make.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: Freemium
+tags:
+  - ai
+  - assistant
+  - automation
+official_url: 'https://www.make.com/'
 popularity: 0
-updated_at: "2026-07-17"
+updated_at: '2026-07-17'
 tier: A
-mentionedIn: ["beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast", "make-vs-n8n-vs-zapier-rechnungsautomatisierung", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
+mentionedIn:
+  - >-
+    beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast
+  - make-vs-n8n-vs-zapier-rechnungsautomatisierung
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Ja
 ---
 
 # Make (ehemals Integromat)

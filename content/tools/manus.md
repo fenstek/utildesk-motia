@@ -3,18 +3,30 @@ slug: manus
 title: Manus
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-19
+editorial_reviewed_at: 2026-07-19T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-19-product-update
 category: AI Agents
 price_model: Je nach Plan
-tags: [ai, agent, automation, research]
-official_url: "https://manus.im/"
+tags:
+  - ai
+  - agent
+  - automation
+  - research
+official_url: 'https://manus.im/'
 popularity: 0
-description: Manus steht für agentische KI-Workflows, bei denen Aufgaben über mehrere Schritte geplant, ausgeführt und zusammengeführt werden.
+description: >-
+  Manus steht für agentische KI-Workflows, bei denen Aufgaben über mehrere
+  Schritte geplant, ausgeführt und zusammengeführt werden.
 tier: C
-generated_at: 2026-05-27
-updated_at: 2026-07-19
+generated_at: 2026-05-27T00:00:00.000Z
+updated_at: 2026-07-19T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Manus
 

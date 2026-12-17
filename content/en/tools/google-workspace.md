@@ -1,22 +1,25 @@
 ---
-slug: "google-workspace"
-title: "Google Workspace"
-updated_at: "2026-07-17"
+slug: google-workspace
+title: Google Workspace
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Produktivität"
-price_model: "Abonnement"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Produktivität
+price_model: Abonnement
 tags:
   - productivity
   - collaboration
   - workspace
-official_url: "https://workspace.google.com/"
+official_url: 'https://workspace.google.com/'
 popularity: 0
-description: "Google Workspace is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
+description: >-
+  Google Workspace is a comprehensive suite of cloud-based tools and
+  applications designed specifically to boost productivity and collaboration in
+  businesses and teams. With applications.
+translation: full
 ---
 
 # Google Workspace

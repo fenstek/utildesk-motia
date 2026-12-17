@@ -1,20 +1,33 @@
 ---
-description: "OpenAI GPT Agents ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "openai-gpt-agents"
-title: "OpenAI GPT Agents"
-updated_at: "2026-07-17"
+description: >-
+  OpenAI GPT Agents sind fortschrittliche KI-basierte Werkzeuge, die darauf
+  ausgelegt sind, komplexe Aufgaben durch automatisierte Workflows und
+  intelligente Assistenz zu optimieren. Sie.
+slug: openai-gpt-agents
+title: OpenAI GPT Agents
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Chatbots"
-price_model: "Je nach Plan"
-tags: [assistant, workflow]
-official_url: "https://platform.openai.com/docs/guides/agents"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Chatbots
+price_model: Je nach Plan
+tags:
+  - assistant
+  - workflow
+official_url: 'https://platform.openai.com/docs/guides/agents'
 popularity: 0
-tier: "A"
-mentionedIn: ["agent-security-und-mcp-governance-welche-guardrails-unternehmen-jetzt-brauchen"]
+tier: A
+mentionedIn:
+  - >-
+    agent-security-und-mcp-governance-welche-guardrails-unternehmen-jetzt-brauchen
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # OpenAI GPT Agents

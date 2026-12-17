@@ -1,22 +1,34 @@
 ---
-description: "Microsoft Copilot unterstützt Arbeit in Microsoft 365 und Copilot Studio; Datenberechtigungen, Agentenidentitäten und klare Freigaben bestimmen den tatsächlichen Nutzen."
-slug: "microsoft-copilot"
-title: "Microsoft Copilot"
+description: >-
+  Microsoft Copilot unterstützt Arbeit in Microsoft 365 und Copilot Studio;
+  Datenberechtigungen, Agentenidentitäten und klare Freigaben bestimmen den
+  tatsächlichen Nutzen.
+slug: microsoft-copilot
+title: Microsoft Copilot
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-31"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-31-story-card-refresh-next20"
-category: "AI Writing"
-price_model: "Freemium"
-tags: ["writing"]
-official_url: "https://copilot.microsoft.com/"
-affiliate_url: "https://copilot.microsoft.com/"
-tier: "A"
-mentionedIn: ["beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast"]
-created_at: 2026-02-02
-updated_at: "2026-07-31"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-31'
+editorial_status: manual_polished
+editorial_batch: 2026-07-31-story-card-refresh-next20
+category: AI Writing
+price_model: Freemium
+tags:
+  - writing
+official_url: 'https://copilot.microsoft.com/'
+affiliate_url: 'https://copilot.microsoft.com/'
+tier: A
+mentionedIn:
+  - >-
+    beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast
+created_at: 2026-02-02T00:00:00.000Z
+updated_at: '2026-07-31'
 popularity: 0
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 
 # Microsoft Copilot

@@ -1,23 +1,30 @@
 ---
-description: "Pydantic AI is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "pydantic-ai"
-title: "Pydantic AI"
+description: >-
+  Pydantic AI brings the Pydantic idea of types, validation and clear data
+  models into AI agents. For Python teams, that is interesting because agents
+  move closer to normal software.
+slug: pydantic-ai
+title: Pydantic AI
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "recommend"
-category: "Entwickler-Tools"
-price_model: "Open Source"
-tags: [ai-agents, python, developer-tools, framework]
-official_url: "https://pydantic.dev/docs/ai/overview/"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: recommend
+category: Entwickler-Tools
+price_model: Open Source
+tags:
+  - ai-agents
+  - python
+  - developer-tools
+  - framework
+official_url: 'https://pydantic.dev/docs/ai/overview/'
 popularity: 0
 source_language: de
-translation: "full"
+translation: full
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
 ---
 
 # Pydantic AI

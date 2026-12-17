@@ -1,20 +1,33 @@
 ---
-description: "Wave ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "wave"
-title: "Wave"
-updated_at: "2026-07-17"
+description: >-
+  Wave ist eine cloudbasierte Buchhaltungs- und Finanzsoftware, die speziell für
+  kleine Unternehmen, Freiberufler und Selbstständige entwickelt wurde. Die
+  Plattform bietet eine.
+slug: wave
+title: Wave
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Infrastructure"
-price_model: "Freemium"
-tags: ["accounting", "finance"]
-official_url: "https://www.waveapps.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Infrastructure
+price_model: Freemium
+tags:
+  - accounting
+  - finance
+official_url: 'https://www.waveapps.com/'
 popularity: 0
-tier: "A"
-mentionedIn: ["ki-tools-eu-datenverarbeitung-kleine-unternehmen", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
+tier: A
+mentionedIn:
+  - ki-tools-eu-datenverarbeitung-kleine-unternehmen
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Wave

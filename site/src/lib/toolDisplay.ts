@@ -42,7 +42,7 @@ export const stripMarkdown = (text: string) =>
     .trim();
 
 const BOILERPLATE_DESC_PATTERN =
-  /ist ein Werkzeug für den beschriebenen Arbeitsablauf|Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten/i;
+  /ist ein Werkzeug für den beschriebenen Arbeitsablauf|Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten|is a tool for the (?:described workflow|workflow described here)|Before adoption, review data handling/i;
 
 export const isBoilerplateDescription = (value: string) =>
   !value || BOILERPLATE_DESC_PATTERN.test(value);

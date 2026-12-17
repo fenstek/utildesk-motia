@@ -1,22 +1,25 @@
 ---
-slug: "make-ehemals-integromat"
-title: "Make (ehemals Integromat)"
+slug: make-ehemals-integromat
+title: Make (ehemals Integromat)
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: Freemium
 tags:
   - AI
   - assistant
   - automation
-official_url: "https://www.make.com/"
+official_url: 'https://www.make.com/'
 popularity: 0
-description: "Make (ehemals Integromat) is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
-updated_at: "2026-07-17"
+description: >-
+  Make, formerly known as Integromat, is a powerful automation platform that
+  makes it possible to connect different applications and services and create
+  complex workflows. With a visual.
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Make (formerly Integromat)

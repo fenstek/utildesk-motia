@@ -1,22 +1,36 @@
 ---
 slug: rossum
-title: "Rossum"
-updated_at: 2026-08-17
+title: Rossum
+updated_at: 2026-08-17T00:00:00.000Z
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-08-17
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-08-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-08-17-ocr-document-rewrite
-category: "Automatisierung"
-price_model: "Individuelles Angebot"
-tags: [ocr, invoice, document-ai, automation, api]
-official_url: "https://rossum.ai/"
-description: "Rossum ist eine Document-AI-Plattform für wiederkehrende Geschäftsdokumente wie Rechnungen, Bestellungen und Lieferscheine. Der Schwerpunkt liegt auf Extraktion, Ausnahmebehandlung und einem operativen Review-Prozess."
-created_at: 2026-05-10
+category: Automatisierung
+price_model: Individuelles Angebot
+tags:
+  - ocr
+  - invoice
+  - document-ai
+  - automation
+  - api
+official_url: 'https://rossum.ai/'
+description: >-
+  Rossum ist eine Document-AI-Plattform für wiederkehrende Geschäftsdokumente
+  wie Rechnungen, Bestellungen und Lieferscheine. Der Schwerpunkt liegt auf
+  Extraktion, Ausnahmebehandlung und einem operativen Review-Prozess.
+created_at: 2026-05-10T00:00:00.000Z
 popularity: 0
 tier: A
-lastReviewed: 2026-08-17
+lastReviewed: 2026-08-17T00:00:00.000Z
 translation: full
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 # Rossum
 

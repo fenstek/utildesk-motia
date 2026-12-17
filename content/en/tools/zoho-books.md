@@ -1,21 +1,24 @@
 ---
-slug: "zoho-books"
-title: "Zoho Books"
+slug: zoho-books
+title: Zoho Books
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Infrastructure"
-price_model: "Abonnement"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Infrastructure
+price_model: Abonnement
 tags:
   - accounting
   - finance
-official_url: "https://www.zoho.com/de-de/books/"
+official_url: 'https://www.zoho.com/de-de/books/'
 popularity: 0
-description: "Zoho Books is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
-updated_at: "2026-07-17"
+description: >-
+  Zoho Books is a cloud-based accounting software that helps small and
+  medium-sized businesses manage their finances efficiently. With automated
+  features for invoicing, expense.
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Zoho Books

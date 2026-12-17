@@ -3,18 +3,31 @@ slug: openhands
 title: OpenHands
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-19
+editorial_reviewed_at: 2026-07-19T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-19-product-update-echelon
 category: AI Agents
 price_model: Plan-based
-tags: [ai, coding, automation, developer]
-official_url: "https://openhands.dev/"
+tags:
+  - ai
+  - coding
+  - automation
+  - developer
+official_url: 'https://openhands.dev/'
 popularity: 0
-description: OpenHands ist ein Open-Source-orientierter KI-Coding-Agent für Softwareaufgaben, Repositories und kontrollierte Entwicklungsschritte mit Sandbox und Review.
+description: >-
+  OpenHands ist ein Open-Source-orientierter KI-Coding-Agent für
+  Softwareaufgaben, Repositories und kontrollierte Entwicklungsschritte mit
+  Sandbox und Review.
 tier: C
-generated_at: 2026-05-28
-updated_at: 2026-07-19
+generated_at: 2026-05-28T00:00:00.000Z
+updated_at: 2026-07-19T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 # OpenHands
 

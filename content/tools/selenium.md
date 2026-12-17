@@ -2,19 +2,31 @@
 slug: selenium
 title: Selenium
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk manual editorial pass"
-editorial_reviewed_at: 2026-05-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-05-31-complete-tool-card-polish"
-category: "AI Coding"
-price_model: "Open Source"
-tags: [test-automation, webdriver, developer-tools]
-official_url: "https://www.selenium.dev/"
+editorial_reviewed_by: Utildesk manual editorial pass
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-05-31-complete-tool-card-polish
+category: AI Coding
+price_model: Open Source
+tags:
+  - test-automation
+  - webdriver
+  - developer-tools
+official_url: 'https://www.selenium.dev/'
 popularity: 0
-description: "Selenium ist ein Entwickler- und Infrastrukturwerkzeug für Browserautomatisierung und End-to-End-Tests für Webanwendungen."
-tier: "A"
-lastReviewed: "2026-05-17"
-mentionedIn: ["browser-agenten-im-praxistest-wo-automation-hilft-und-wo-sie-gefahrlich-wird"]
+description: >-
+  Selenium ist ein Entwickler- und Infrastrukturwerkzeug für
+  Browserautomatisierung und End-to-End-Tests für Webanwendungen.
+tier: A
+lastReviewed: '2026-05-17'
+mentionedIn:
+  - browser-agenten-im-praxistest-wo-automation-hilft-und-wo-sie-gefahrlich-wird
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Selenium
 

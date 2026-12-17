@@ -1,23 +1,30 @@
 ---
-description: "Perplexity Comet is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "perplexity-comet"
-title: "Perplexity Comet"
+description: >-
+  Perplexity Comet connects browser work with the idea of bringing questions,
+  sources and follow-up steps into one research surface. That is useful when
+  answers remain evidence-based.
+slug: perplexity-comet
+title: Perplexity Comet
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "recommend"
-category: "Produktivität"
-price_model: "Freemium"
-tags: [ai, browser, search, assistant]
-official_url: "https://www.perplexity.ai/comet"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: recommend
+category: Produktivität
+price_model: Freemium
+tags:
+  - ai
+  - browser
+  - search
+  - assistant
+official_url: 'https://www.perplexity.ai/comet'
 popularity: 0
 source_language: de
-translation: "full"
+translation: full
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
 ---
 
 # Perplexity Comet

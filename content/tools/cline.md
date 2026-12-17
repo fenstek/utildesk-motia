@@ -1,21 +1,34 @@
 ---
-description: Cline ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben.
+description: >-
+  Cline bringt agentisches Arbeiten direkt in den Editor: Dateien lesen,
+  Änderungen vorschlagen, Befehle ausführen und Ergebnisse für den Review
+  vorbereiten. Der Nutzen entsteht nicht.
 slug: cline
 title: Cline
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-17
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
 editorial_verdict: caution
 category: Entwickler-Tools
 price_model: Freemium
-tags: [ai, coding, developer-tools, agents]
-official_url: "https://cline.bot/"
+tags:
+  - ai
+  - coding
+  - developer-tools
+  - agents
+official_url: 'https://cline.bot/'
 popularity: 0
 tier: B
-updated_at: 2026-07-17
-generated_at: 2026-05-31
+updated_at: 2026-07-17T00:00:00.000Z
+generated_at: 2026-05-31T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Cline

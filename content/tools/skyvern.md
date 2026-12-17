@@ -1,21 +1,34 @@
 ---
-description: "Skyvern ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "skyvern"
-title: "Skyvern"
+description: >-
+  Skyvern automatisiert Web-Workflows dort, wo klassische Skripte wegen
+  wechselnder Oberflächen oder komplexer Abläufe schnell brüchig werden. Der
+  praktische Wert hängt davon ab, ob ein.
+slug: skyvern
+title: Skyvern
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "caution"
-category: "Automatisierung"
-price_model: "Freemium"
-tags: [browser, automation, agents, data]
-official_url: "https://www.skyvern.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: caution
+category: Automatisierung
+price_model: Freemium
+tags:
+  - browser
+  - automation
+  - agents
+  - data
+official_url: 'https://www.skyvern.com/'
 popularity: 0
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Nein (Browser / App)
 ---
 
 # Skyvern

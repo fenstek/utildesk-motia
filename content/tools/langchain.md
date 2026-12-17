@@ -3,22 +3,48 @@ slug: langchain
 title: LangChain
 editorial_reviewed: true
 editorial_verdict: caution
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-07-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-31-story-card-refresh-20"
-category: "AI Chatbots"
-price_model: "Freemium"
-tags: ["chatbot", "automation"]
-official_url: "https://langchain.com/"
-affiliate_url: "https://langchain.com/"
-tier: "A"
-lastReviewed: "2026-07-31"
-mentionedIn: ["agent-security-und-mcp-governance-welche-guardrails-unternehmen-jetzt-brauchen", "ai-launch-und-distribution-die-neue-tool-schicht-fur-den-erfolg-nach-dem-build", "ai-search-und-agenten-crawler-websites-2026-sichtbar-kontrollierbar", "browser-agenten-im-praxistest-wo-automation-hilft-und-wo-sie-gefahrlich-wird", "e2a-open-source-email-gateway-for-ai-agents-so-gelingt-der-einsatz-in-der-praxis", "ist-deine-website-bereit-fur-ki-agenten-so-gelingt-der-einsatz-in-der-praxis", "ki-orchestrierung-die-neue-workflow-ebene-in-der-softwareentwicklung", "multimodale-agenten-warum-bild-video-und-code-jetzt-in-einem-workflow-landen-ein", "pandaprobe-was-das-tool-im-alltag-wirklich-taugt", "wie-agentische-developer-workflows-gerade-produktionsreif-werden-einordnung-prax", "wispr-flow-im-vergleich-welche-diktier-app-passt-wirklich-zu-deinem-workflow"]
-created_at: "2026-02-07"
-updated_at: 2026-07-31
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-07-31-story-card-refresh-20
+category: AI Chatbots
+price_model: Freemium
+tags:
+  - chatbot
+  - automation
+official_url: 'https://langchain.com/'
+affiliate_url: 'https://langchain.com/'
+tier: A
+lastReviewed: '2026-07-31'
+mentionedIn:
+  - >-
+    agent-security-und-mcp-governance-welche-guardrails-unternehmen-jetzt-brauchen
+  - >-
+    ai-launch-und-distribution-die-neue-tool-schicht-fur-den-erfolg-nach-dem-build
+  - ai-search-und-agenten-crawler-websites-2026-sichtbar-kontrollierbar
+  - browser-agenten-im-praxistest-wo-automation-hilft-und-wo-sie-gefahrlich-wird
+  - >-
+    e2a-open-source-email-gateway-for-ai-agents-so-gelingt-der-einsatz-in-der-praxis
+  - ist-deine-website-bereit-fur-ki-agenten-so-gelingt-der-einsatz-in-der-praxis
+  - ki-orchestrierung-die-neue-workflow-ebene-in-der-softwareentwicklung
+  - >-
+    multimodale-agenten-warum-bild-video-und-code-jetzt-in-einem-workflow-landen-ein
+  - pandaprobe-was-das-tool-im-alltag-wirklich-taugt
+  - >-
+    wie-agentische-developer-workflows-gerade-produktionsreif-werden-einordnung-prax
+  - wispr-flow-im-vergleich-welche-diktier-app-passt-wirklich-zu-deinem-workflow
+created_at: '2026-02-07'
+updated_at: 2026-07-31T00:00:00.000Z
 popularity: 0
-description: Framework und Laufzeit-Bausteine für LLM-Anwendungen mit Tools, Zustand, menschlichen Freigaben, Tracing und Evaluation.
+description: >-
+  Framework und Laufzeit-Bausteine für LLM-Anwendungen mit Tools, Zustand,
+  menschlichen Freigaben, Tracing und Evaluation.
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 # LangChain
 

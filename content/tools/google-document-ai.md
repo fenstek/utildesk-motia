@@ -1,22 +1,37 @@
 ---
 slug: google-document-ai
-title: "Google Document AI"
-updated_at: 2026-08-17
+title: Google Document AI
+updated_at: 2026-08-17T00:00:00.000Z
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-08-17
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-08-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-08-17-ocr-document-rewrite
-category: "Entwickler-Tools"
-price_model: "Nutzungsbasiert"
-tags: [ocr, document-ai, api, cloud, data-extraction]
-official_url: "https://cloud.google.com/document-ai"
-description: "Google Document AI ist eine Sammlung verwalteter Prozessoren in Google Cloud: Enterprise Document OCR extrahiert gedruckten und handschriftlichen Text, während Form Parser, Layout Parser und spezialisierte Prozessoren strukturierte Felder liefern."
-created_at: 2026-05-10
+category: Entwickler-Tools
+price_model: Nutzungsbasiert
+tags:
+  - ocr
+  - document-ai
+  - api
+  - cloud
+  - data-extraction
+official_url: 'https://cloud.google.com/document-ai'
+description: >-
+  Google Document AI ist eine Sammlung verwalteter Prozessoren in Google Cloud:
+  Enterprise Document OCR extrahiert gedruckten und handschriftlichen Text,
+  während Form Parser, Layout Parser und spezialisierte Prozessoren
+  strukturierte Felder liefern.
+created_at: 2026-05-10T00:00:00.000Z
 popularity: 0
 tier: A
-lastReviewed: 2026-08-17
+lastReviewed: 2026-08-17T00:00:00.000Z
 translation: full
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Ja
 ---
 # Google Document AI
 

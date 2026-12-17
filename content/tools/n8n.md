@@ -4,20 +4,38 @@ title: n8n
 editorial_reviewed: true
 editorial_verdict: recommend
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh-20
 category: Automatisierung
 price_model: Freemium
-tags: ["automation", "workflow", "integration", "developer", "api"]
-official_url: "https://n8n.io"
-affiliate_url: "https://n8n.io"
+tags:
+  - automation
+  - workflow
+  - integration
+  - developer
+  - api
+official_url: 'https://n8n.io'
+affiliate_url: 'https://n8n.io'
 tier: A
-lastReviewed: 2026-07-31
-mentionedIn: ["beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast", "ki-tools-eu-datenverarbeitung-kleine-unternehmen", "make-vs-n8n-vs-zapier-rechnungsautomatisierung", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
+lastReviewed: 2026-07-31T00:00:00.000Z
+mentionedIn:
+  - >-
+    beste-ki-tools-fur-workflow-automation-welche-plattformen-teams-wirklich-entlast
+  - ki-tools-eu-datenverarbeitung-kleine-unternehmen
+  - make-vs-n8n-vs-zapier-rechnungsautomatisierung
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
 popularity: 0
-description: Entwicklernahe Workflow-Automation für APIs, Datenflüsse, Self-Hosting und kontrollierte KI-Schritte.
-updated_at: 2026-07-31
+description: >-
+  Entwicklernahe Workflow-Automation für APIs, Datenflüsse, Self-Hosting und
+  kontrollierte KI-Schritte.
+updated_at: 2026-07-31T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Ja
 ---
 # n8n
 

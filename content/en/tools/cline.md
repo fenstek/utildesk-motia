@@ -1,23 +1,30 @@
 ---
-description: "Cline is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "cline"
-title: "Cline"
+description: >-
+  Cline brings agentic work directly into the editor: reading files, proposing
+  changes, running commands and preparing results for review. Its value is not
+  the demo itself, but a narrow.
+slug: cline
+title: Cline
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "caution"
-category: "Entwickler-Tools"
-price_model: "Freemium"
-tags: [ai, coding, developer-tools, agents]
-official_url: "https://cline.bot/"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: caution
+category: Entwickler-Tools
+price_model: Freemium
+tags:
+  - ai
+  - coding
+  - developer-tools
+  - agents
+official_url: 'https://cline.bot/'
 popularity: 0
 source_language: de
-translation: "full"
+translation: full
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
 ---
 
 # Cline

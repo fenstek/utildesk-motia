@@ -3,20 +3,30 @@ slug: adobe-firefly
 title: Adobe Firefly
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-19
+editorial_reviewed_at: 2026-07-19T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-19-product-update
 category: Design
 price_model: Freemium
-tags: ["ai", "design"]
-official_url: "https://firefly.adobe.com/?media=featured"
-affiliate_url: "https://firefly.adobe.com/?media=featured"
+tags:
+  - ai
+  - design
+official_url: 'https://firefly.adobe.com/?media=featured'
+affiliate_url: 'https://firefly.adobe.com/?media=featured'
 tier: C
-generated_at: 2026-05-28
-created_at: 2026-02-02
+generated_at: 2026-05-28T00:00:00.000Z
+created_at: 2026-02-02T00:00:00.000Z
 popularity: 0
-updated_at: 2026-07-19
-description: Adobe Firefly verbindet generative Bild- und Designarbeit mit editierbaren Creative-Cloud-Workflows und klaren Freigabeschritten.
+updated_at: 2026-07-19T00:00:00.000Z
+description: >-
+  Adobe Firefly verbindet generative Bild- und Designarbeit mit editierbaren
+  Creative-Cloud-Workflows und klaren Freigabeschritten.
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Adobe Firefly
 

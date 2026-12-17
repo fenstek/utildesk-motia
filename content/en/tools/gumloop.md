@@ -1,23 +1,26 @@
 ---
-slug: "gumloop"
-title: "Gumloop"
+slug: gumloop
+title: Gumloop
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Automatisierung"
-price_model: "Je nach Plan"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Automatisierung
+price_model: Je nach Plan
 tags:
   - AI
   - automation
   - workflow
   - no-code
-official_url: "https://www.gumloop.com/"
+official_url: 'https://www.gumloop.com/'
 popularity: 0
-description: "Gumloop is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
-updated_at: "2026-07-17"
+description: >-
+  Gumloop is a workflow automation tool designed specifically for no-code and
+  AI-driven processes. It allows users to build complex workflows without
+  programming knowledge, making.
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Gumloop

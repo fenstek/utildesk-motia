@@ -1,20 +1,33 @@
 ---
-description: "Airtable ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "airtable"
-title: "Airtable"
+description: >-
+  Airtable ist eine flexible Cloud-basierte Plattform, die Elemente von
+  Tabellenkalkulationen mit Datenbankfunktionen kombiniert. Sie ermöglicht es
+  Teams und Einzelpersonen, Daten.
+slug: airtable
+title: Airtable
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Automatisierung"
-price_model: "Freemium"
-tags: ["data", "automation"]
-official_url: "https://airtable.com"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Automatisierung
+price_model: Freemium
+tags:
+  - data
+  - automation
+official_url: 'https://airtable.com'
 popularity: 0
-updated_at: "2026-07-17"
+updated_at: '2026-07-17'
 tier: A
-mentionedIn: ["ki-tools-eu-datenverarbeitung-kleine-unternehmen", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
+mentionedIn:
+  - ki-tools-eu-datenverarbeitung-kleine-unternehmen
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Airtable

@@ -1,23 +1,30 @@
 ---
-description: "ChatGPT Atlas is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "chatgpt-atlas"
-title: "ChatGPT Atlas"
+description: >-
+  ChatGPT Atlas moves the assistant from a chat window into browser context.
+  Research, reading and action can move closer together, while privacy, source
+  checking and account separation.
+slug: chatgpt-atlas
+title: ChatGPT Atlas
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-editorial_verdict: "caution"
-category: "Produktivität"
-price_model: "Freemium"
-tags: [ai, browser, assistant, research]
-official_url: "https://openai.com/index/introducing-chatgpt-atlas/"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+editorial_verdict: caution
+category: Produktivität
+price_model: Freemium
+tags:
+  - ai
+  - browser
+  - assistant
+  - research
+official_url: 'https://openai.com/index/introducing-chatgpt-atlas/'
 popularity: 0
 source_language: de
-translation: "full"
+translation: full
 tier: B
-updated_at: "2026-07-17"
-generated_at: 2026-05-31
+updated_at: '2026-07-17'
+generated_at: 2026-05-31T00:00:00.000Z
 ---
 
 # ChatGPT Atlas

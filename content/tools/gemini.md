@@ -4,21 +4,36 @@ title: Gemini
 editorial_reviewed: true
 editorial_verdict: recommend
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh-20
 category: AI Writing
 price_model: Freemium
-tags: ["writing"]
-official_url: "https://gemini.google.com/"
-affiliate_url: "https://gemini.google.com/"
+tags:
+  - writing
+official_url: 'https://gemini.google.com/'
+affiliate_url: 'https://gemini.google.com/'
 tier: A
-lastReviewed: 2026-07-31
-mentionedIn: ["ai-search-und-agenten-crawler-websites-2026-sichtbar-kontrollierbar", "chatgpt-claude-gemini", "claude-alternativen-welche-ki-assistenten-je-nach-aufgabe-besser-passen", "coding-agenten-2026-codex-claude-code-und-gemini-cli-im-entwickler-workflow", "perplexity-alternativen-das-ende-der-linkliste-und-der-aufstieg-spezialisierter"]
-created_at: 2026-02-02
-updated_at: 2026-07-31
+lastReviewed: 2026-07-31T00:00:00.000Z
+mentionedIn:
+  - ai-search-und-agenten-crawler-websites-2026-sichtbar-kontrollierbar
+  - chatgpt-claude-gemini
+  - claude-alternativen-welche-ki-assistenten-je-nach-aufgabe-besser-passen
+  - coding-agenten-2026-codex-claude-code-und-gemini-cli-im-entwickler-workflow
+  - >-
+    perplexity-alternativen-das-ende-der-linkliste-und-der-aufstieg-spezialisierter
+created_at: 2026-02-02T00:00:00.000Z
+updated_at: 2026-07-31T00:00:00.000Z
 popularity: 0
-description: Googles multimodaler KI-Assistent für Recherche, Schreiben, Analyse und Workspace-nahe Arbeitsabläufe.
+description: >-
+  Googles multimodaler KI-Assistent für Recherche, Schreiben, Analyse und
+  Workspace-nahe Arbeitsabläufe.
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Gemini
 

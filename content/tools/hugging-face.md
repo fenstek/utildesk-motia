@@ -4,18 +4,31 @@ title: Hugging Face
 editorial_reviewed: true
 editorial_verdict: recommend
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh-20
 category: AI Infrastructure
 price_model: Freemium
-tags: [ai, machine-learning, model-hub, inference, open-source]
-official_url: "https://huggingface.co/"
+tags:
+  - ai
+  - machine-learning
+  - model-hub
+  - inference
+  - open-source
+official_url: 'https://huggingface.co/'
 popularity: 0
-description: Offener Hub für Modelle, Datensätze und Spaces sowie Bibliotheken und Inferenzdienste; entscheidend sind Evaluation, Lizenz und Betriebsweg.
-updated_at: 2026-07-31
+description: >-
+  Offener Hub für Modelle, Datensätze und Spaces sowie Bibliotheken und
+  Inferenzdienste; entscheidend sind Evaluation, Lizenz und Betriebsweg.
+updated_at: 2026-07-31T00:00:00.000Z
 tier: C
-generated_at: 2026-05-21
+generated_at: 2026-05-21T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Ja
+  hosting: Self-hosted / Lokal
+  dpa: Nicht erforderlich (lokal)
+  api: Ja
 ---
 # Hugging Face
 

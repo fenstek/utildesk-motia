@@ -3,19 +3,33 @@ slug: hermes-agent
 title: Hermes Agent
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk manual editorial pass
-editorial_reviewed_at: 2026-05-31
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-05-31-complete-tool-card-polish
 category: AI Coding
 price_model: Open Source
-tags: [ai, assistant, llm, developer-tools, open-source]
-official_url: "https://hermes-agent.nousresearch.com/"
-created_at: "2026-05-10T17:00:00+02:00"
+tags:
+  - ai
+  - assistant
+  - llm
+  - developer-tools
+  - open-source
+official_url: 'https://hermes-agent.nousresearch.com/'
+created_at: '2026-05-10T17:00:00+02:00'
 search_index: true
 popularity: 0
-description: Hermes Agent ist ein Open-Source-Agent von Nous Research, der mit Memory, Skills, Tools und Messaging-Integrationen als langfristiger persönlicher Arbeitsagent gedacht ist.
+description: >-
+  Hermes Agent ist ein Open-Source-Agent von Nous Research, der mit Memory,
+  Skills, Tools und Messaging-Integrationen als langfristiger persönlicher
+  Arbeitsagent gedacht ist.
 tier: C
-generated_at: 2026-05-28
+generated_at: 2026-05-28T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Hermes Agent
 

@@ -1,23 +1,35 @@
 ---
-description: "Microsoft-Automation für Cloud-Flows, Desktop-RPA, Genehmigungen und kontrollierte Übergaben zwischen Microsoft 365 und Power Platform."
-slug: "microsoft-power-automate"
-title: "Microsoft Power Automate"
-updated_at: "2026-07-31"
+description: >-
+  Microsoft-Automation für Cloud-Flows, Desktop-RPA, Genehmigungen und
+  kontrollierte Übergaben zwischen Microsoft 365 und Power Platform.
+slug: microsoft-power-automate
+title: Microsoft Power Automate
+updated_at: '2026-07-31'
 editorial_reviewed: true
 editorial_verdict: recommend
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-31"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-31-story-card-refresh-20"
-category: "AI Agents"
-price_model: "Freemium"
-tags: ["automation"]
-official_url: "https://www.microsoft.com/power-platform/products/power-automate"
-created_at: "2026-02-13"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-31'
+editorial_status: manual_polished
+editorial_batch: 2026-07-31-story-card-refresh-20
+category: AI Agents
+price_model: Freemium
+tags:
+  - automation
+official_url: 'https://www.microsoft.com/power-platform/products/power-automate'
+created_at: '2026-02-13'
 popularity: 0
-tier: "A"
-lastReviewed: "2026-07-31"
-mentionedIn: ["ki-tools-eu-datenverarbeitung-kleine-unternehmen", "make-vs-n8n-vs-zapier-rechnungsautomatisierung", "rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows"]
+tier: A
+lastReviewed: '2026-07-31'
+mentionedIn:
+  - ki-tools-eu-datenverarbeitung-kleine-unternehmen
+  - make-vs-n8n-vs-zapier-rechnungsautomatisierung
+  - rechnungen-automatisch-aus-e-mails-auslesen-tools-workflows
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Ja
 ---
 # Microsoft Power Automate
 

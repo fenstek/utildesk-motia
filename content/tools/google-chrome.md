@@ -1,20 +1,33 @@
 ---
-description: "Google Chrome ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "google-chrome"
-title: "Google Chrome"
+description: >-
+  Google Chrome ist ein weitverbreiteter Webbrowser, der von Google entwickelt
+  wurde. Er zeichnet sich durch seine Geschwindigkeit, Benutzerfreundlichkeit
+  und umfangreiche.
+slug: google-chrome
+title: Google Chrome
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Produktivität"
-price_model: "Free"
-tags: [browser, web, productivity, developer-tools]
-official_url: "https://www.google.com/chrome/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Produktivität
+price_model: Free
+tags:
+  - browser
+  - web
+  - productivity
+  - developer-tools
+official_url: 'https://www.google.com/chrome/'
 popularity: 0
-tier: "C"
-generated_at: "2026-05-15"
-updated_at: "2026-07-17"
+tier: C
+generated_at: '2026-05-15'
+updated_at: '2026-07-17'
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Nein (Browser / App)
 ---
 
 # Google Chrome

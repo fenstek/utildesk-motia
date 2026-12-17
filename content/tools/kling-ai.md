@@ -1,20 +1,29 @@
 ---
 slug: kling-ai
-title: "Kling AI"
+title: Kling AI
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-11-02
-editorial_status: "manual_polished"
-editorial_batch: "2026-11-02-full-tool-card-editorial"
-category: "Audio & Video"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-11-02T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-11-02-full-tool-card-editorial
+category: Audio & Video
 price_model: Freemium
-official_url: "https://kling.ai/feature/ai-video-generator"
-description: "Kling AI erzeugt kurze Videoclips aus Texten und Bildern. Welche Länge, Steuerung und Qualität möglich sind, hängt vom gewählten Modell und den Einstellungen ab."
-updated_at: 2026-11-02
-tags: "[ai, video, creative]"
+official_url: 'https://kling.ai/feature/ai-video-generator'
+description: >-
+  Kling AI erzeugt kurze Videoclips aus Texten und Bildern. Welche Länge,
+  Steuerung und Qualität möglich sind, hängt vom gewählten Modell und den
+  Einstellungen ab.
+updated_at: 2026-11-02T00:00:00.000Z
+tags: '[ai, video, creative]'
 popularity: 0
 tier: C
-generated_at: 2026-05-15
+generated_at: 2026-05-15T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Kling AI
 

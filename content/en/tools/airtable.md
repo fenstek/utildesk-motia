@@ -1,22 +1,25 @@
 ---
-description: "Airtable is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "airtable"
-title: "Airtable"
+description: >-
+  Airtable is a flexible cloud-based platform that combines elements of
+  spreadsheet calculations with database functions. It enables teams and
+  individuals to manage, organize, and.
+slug: airtable
+title: Airtable
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Automatisierung"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Automatisierung
+price_model: Freemium
 tags:
   - data
   - automation
-official_url: "https://airtable.com"
+official_url: 'https://airtable.com'
 popularity: 0
 source_language: de
-translation: "full"
-updated_at: "2026-07-17"
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # Airtable

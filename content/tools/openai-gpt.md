@@ -2,18 +2,30 @@
 slug: openai-gpt
 title: OpenAI GPT
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk manual editorial pass"
-editorial_reviewed_at: 2026-05-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-05-31-complete-tool-card-polish"
-category: "AI Chatbots"
+editorial_reviewed_by: Utildesk manual editorial pass
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-05-31-complete-tool-card-polish
+category: AI Chatbots
 price_model: Freemium
-tags: [ai,llm]
-official_url: "https://openai.com/index/hello-gpt-4o"
-created_at: 2026-02-13
+tags:
+  - ai
+  - llm
+official_url: 'https://openai.com/index/hello-gpt-4o'
+created_at: 2026-02-13T00:00:00.000Z
 popularity: 0
-tier: "C"
-generated_at: "2026-05-13"
+tier: C
+generated_at: '2026-05-13'
+description: >-
+  OpenAI GPT ist ein fortschrittliches KI-Sprachmodell, das natürliche Sprache
+  versteht und generiert. Es wird für vielfältige Anwendungen eingesetzt, von
+  der Textgenerierung über die.
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # OpenAI GPT
 

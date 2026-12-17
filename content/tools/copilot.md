@@ -2,19 +2,31 @@
 slug: copilot
 title: Assembly (ehemals Copilot)
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk manual editorial pass"
-editorial_reviewed_at: 2026-05-31
-editorial_status: "manual_polished"
-editorial_batch: "2026-05-31-complete-tool-card-polish"
-category: "Produktivität"
-price_model: "Freemium"
-tags: [client-portal, workflow, automation]
-official_url: "https://assembly.com/platform"
+editorial_reviewed_by: Utildesk manual editorial pass
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
+editorial_status: manual_polished
+editorial_batch: 2026-05-31-complete-tool-card-polish
+category: Produktivität
+price_model: Freemium
+tags:
+  - client-portal
+  - workflow
+  - automation
+official_url: 'https://assembly.com/platform'
 popularity: 0
-description: "Assembly (ehemals Copilot) ist eine Client-Portal-Plattform fuer Dienstleister, Agenturen und Beratungen, nicht Microsoft Copilot."
-tier: "A"
-lastReviewed: "2026-05-18"
-mentionedIn: ["claude-alternativen-welche-ki-assistenten-je-nach-aufgabe-besser-passen"]
+description: >-
+  Assembly (ehemals Copilot) ist eine Client-Portal-Plattform fuer
+  Dienstleister, Agenturen und Beratungen, nicht Microsoft Copilot.
+tier: A
+lastReviewed: '2026-05-18'
+mentionedIn:
+  - claude-alternativen-welche-ki-assistenten-je-nach-aufgabe-besser-passen
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Tarif- / Produktabhängig
 ---
 # Assembly (ehemals Copilot)
 

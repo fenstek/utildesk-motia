@@ -115,6 +115,12 @@ const priceModel = view.priceModel;
               {en ? "Open provider" : "↗ Zum Anbieter"}{view.providerDomain ? `${en ? " / " : " · "}${view.providerDomain}` : ""}
             </a>}
             <a class="akte-action akte-action-ghost" href={toolIndexHref}>{en ? "Back to index" : "⇄ Zurück zum Index"}</a>
+            <button type="button" class="akte-action akte-action-ghost desk-detail-btn" data-desk-compare={entry.slug} aria-pressed="false">
+              {en ? "⇄ Compare" : "⇄ Vergleichen"}
+            </button>
+            <button type="button" class="akte-action akte-action-ghost desk-detail-btn" data-desk-save={entry.slug} aria-pressed="false">
+              {en ? "☆ Save" : "☆ Merken"}
+            </button>
           </div>}
         </div>
 

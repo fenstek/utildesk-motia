@@ -1,20 +1,28 @@
 ---
 slug: github-codespaces
-title: "GitHub Codespaces"
-editorial_reviewed: "true"
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-07-17
+title: GitHub Codespaces
+editorial_reviewed: 'true'
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
 category: Entwickler-Tools
 price_model: Nutzungsbasiert
-official_url: "https://github.com/features/codespaces"
-description: "GitHub Codespaces im Praxischeck: Einsatz, Grenzen, Datenfluss, Kosten und passende Alternativen für eine belastbare Entscheidung."
-updated_at: 2026-07-17
-tags: "[coding, developer-tools, automation, productivity]"
+official_url: 'https://github.com/features/codespaces'
+description: >-
+  GitHub Codespaces im Praxischeck: Einsatz, Grenzen, Datenfluss, Kosten und
+  passende Alternativen für eine belastbare Entscheidung.
+updated_at: 2026-07-17T00:00:00.000Z
+tags: '[coding, developer-tools, automation, productivity]'
 popularity: 0
 tier: C
-generated_at: 2026-05-15
+generated_at: 2026-05-15T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # GitHub Codespaces
 

@@ -1,20 +1,34 @@
 ---
-description: "OpenAI GPT API ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "openai-gpt-api"
-title: "OpenAI GPT API"
+description: >-
+  Die OpenAI GPT API ermöglicht Entwicklern den Zugriff auf leistungsstarke
+  KI-Modelle zur Verarbeitung natürlicher Sprache. Mit dieser Schnittstelle
+  lassen sich vielfältige Anwendungen.
+slug: openai-gpt-api
+title: OpenAI GPT API
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Coding"
-price_model: "Je nach Plan"
-tags: [api, developer-tools, automation, productivity, data]
-official_url: "https://openai.com/api/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Coding
+price_model: Je nach Plan
+tags:
+  - api
+  - developer-tools
+  - automation
+  - productivity
+  - data
+official_url: 'https://openai.com/api/'
 popularity: 0
-tier: "C"
-generated_at: "2026-05-16"
-updated_at: "2026-07-17"
+tier: C
+generated_at: '2026-05-16'
+updated_at: '2026-07-17'
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Ja
 ---
 
 # OpenAI GPT API

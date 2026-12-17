@@ -1,21 +1,24 @@
 ---
-description: "OpenAI GPT Agents is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-slug: "openai-gpt-agents"
-title: "OpenAI GPT Agents"
-updated_at: "2026-07-17"
+description: >-
+  OpenAI GPT Agents are advanced AI-based tools designed to streamline complex
+  tasks through automated workflows and intelligent assistance. They use the
+  power of GPT models to.
+slug: openai-gpt-agents
+title: OpenAI GPT Agents
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Chatbots"
-price_model: "Je nach Plan"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Chatbots
+price_model: Je nach Plan
 tags:
   - assistant
   - workflow
-official_url: "https://platform.openai.com/docs/guides/agents"
+official_url: 'https://platform.openai.com/docs/guides/agents'
 popularity: 0
-translation: "full"
+translation: full
 ---
 
 # OpenAI GPT Agents

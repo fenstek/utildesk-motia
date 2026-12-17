@@ -1,20 +1,33 @@
 ---
-description: "Google Workspace ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben."
-slug: "google-workspace"
-title: "Google Workspace"
-updated_at: "2026-07-17"
+description: >-
+  Google Workspace ist eine umfassende Sammlung von cloudbasierten Tools und
+  Anwendungen, die speziell für die Steigerung der Produktivität und
+  Zusammenarbeit in Unternehmen und Teams.
+slug: google-workspace
+title: Google Workspace
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "Produktivität"
-price_model: "Abonnement"
-tags: [productivity,collaboration,workspace]
-official_url: "https://workspace.google.com/"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: Produktivität
+price_model: Abonnement
+tags:
+  - productivity
+  - collaboration
+  - workspace
+official_url: 'https://workspace.google.com/'
 popularity: 0
 tier: A
-mentionedIn: ["claude-alternativen-welche-ki-assistenten-je-nach-aufgabe-besser-passen"]
+mentionedIn:
+  - claude-alternativen-welche-ki-assistenten-je-nach-aufgabe-besser-passen
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 
 # Google Workspace

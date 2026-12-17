@@ -4,18 +4,31 @@ title: Playwright
 editorial_reviewed: true
 editorial_verdict: recommend
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh
 category: Entwickler-Tools
 price_model: Open Source
-tags: [testing, automation, developer-tools, browser]
-official_url: "https://playwright.dev/"
-description: Playwright prüft kritische Webabläufe in Chromium, Firefox und WebKit. Besonders wertvoll sind Isolation, belastbare Assertions und nachvollziehbare Fehlerartefakte.
+tags:
+  - testing
+  - automation
+  - developer-tools
+  - browser
+official_url: 'https://playwright.dev/'
+description: >-
+  Playwright prüft kritische Webabläufe in Chromium, Firefox und WebKit.
+  Besonders wertvoll sind Isolation, belastbare Assertions und nachvollziehbare
+  Fehlerartefakte.
 popularity: 0
 tier: D
-generated_at: 2026-05-17
-updated_at: 2026-07-31
+generated_at: 2026-05-17T00:00:00.000Z
+updated_at: 2026-07-31T00:00:00.000Z
+tool_facts:
+  open_source: Ja
+  self_hostable: Nein
+  hosting: Lokal / Open Source
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Nein (Browser / App)
 ---
 # Playwright
 

@@ -328,19 +328,38 @@ export function buildToolDetailViewModel({
   const category = categoryValue ? (locale === "en" ? translateLabel(categoryValue) : categoryValue) : null;
   const priceModelValue = asString(localized.priceModel ?? data.price_model);
   const priceModel = priceModelValue ? (locale === "en" ? translatePriceModelLabel(priceModelValue) : priceModelValue) : null;
-  const sourceToolFacts = localized.toolFacts ?? (locale === "de" ? data.tool_facts : null);
+  const sourceToolFacts = localized.toolFacts ?? data.tool_facts ?? null;
   const unknownFact = locale === "en" ? "check" : "prüfen";
   const yesLabel = locale === "en" ? "Yes" : "Ja";
+  const translateFactToEn = (value) => {
+    const raw = asString(value);
+    if (!raw || locale !== "en") return raw;
+    const exact = {
+      "Ja": "Yes",
+      "Nein": "No",
+      "prüfen": "check",
+      "Cloud (Anbieter)": "Cloud (Provider)",
+      "Self-hosted / Lokal": "Self-hosted / Local",
+      "Lokal / Open Source": "Local / Open Source",
+      "Cloud + Self-hosted": "Cloud + Self-hosted",
+      "Ja (Business / Enterprise)": "Yes (Business / Enterprise)",
+      "Nicht erforderlich (lokal)": "Not required (local)",
+      "Auf Anfrage / Tarifabhängig": "On request / plan-dependent",
+      "Tarif- / Produktabhängig": "Plan / product-dependent",
+      "Nein (Browser / App)": "No (Browser / App)",
+    };
+    return exact[raw] ?? raw;
+  };
   const tagsLower = (Array.isArray(data.tags) ? data.tags : []).map((t) => String(t).toLowerCase());
-  const openSourceFact = asString(sourceToolFacts?.open_source)
+  const openSourceFact = translateFactToEn(asString(sourceToolFacts?.open_source))
     || (priceModel === "Open Source" ? yesLabel : unknownFact);
-  const selfHostableFact = asString(sourceToolFacts?.self_hostable)
+  const selfHostableFact = translateFactToEn(asString(sourceToolFacts?.self_hostable))
     || (tagsLower.some((t) => t === "self-hosting" || t === "self-hosted") ? yesLabel : unknownFact);
-  const apiFact = asString(sourceToolFacts?.api)
+  const apiFact = translateFactToEn(asString(sourceToolFacts?.api))
     || (tagsLower.some((t) => t === "api" || t === "sdk") ? yesLabel : unknownFact);
-  const dpaFact = asString(sourceToolFacts?.dpa) || unknownFact;
+  const dpaFact = translateFactToEn(asString(sourceToolFacts?.dpa)) || unknownFact;
   const toolFacts = {
-    hosting: asString(sourceToolFacts?.hosting) || unknownFact,
+    hosting: translateFactToEn(asString(sourceToolFacts?.hosting)) || unknownFact,
     dpa: dpaFact,
     openSource: openSourceFact,
     selfHostable: selfHostableFact,

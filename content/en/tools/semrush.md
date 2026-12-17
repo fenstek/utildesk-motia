@@ -1,23 +1,26 @@
 ---
-slug: "semrush"
-title: "SEMrush"
+slug: semrush
+title: SEMrush
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Agents"
-price_model: "Abonnement"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Agents
+price_model: Abonnement
 tags:
   - marketing
   - SEO
   - automation
   - analytics
-official_url: "https://www.semrush.com/"
+official_url: 'https://www.semrush.com/'
 popularity: 0
-description: "SEMrush is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
-updated_at: "2026-07-17"
+description: >-
+  SEMrush is a comprehensive digital marketing software solution used primarily
+  in search engine optimization (SEO) and online marketing. The tool offers a
+  wide range of features for.
+translation: full
+updated_at: '2026-07-17'
 ---
 
 # SEMrush

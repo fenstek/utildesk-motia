@@ -1,20 +1,28 @@
 ---
 slug: microsoft-edge
-title: "Microsoft Edge"
-editorial_reviewed: "true"
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: 2026-07-17
+title: Microsoft Edge
+editorial_reviewed: 'true'
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
 category: Produktivität
 price_model: Freemium
-official_url: "https://www.microsoft.com/en-us/edge?cs=3783549923&form=MA13FJ"
-description: "Microsoft Edge im Praxischeck: Einsatz, Grenzen, Datenfluss, Kosten und passende Alternativen für eine belastbare Entscheidung."
-updated_at: 2026-07-17
-tags: "[ai,browser,web]"
+official_url: 'https://www.microsoft.com/en-us/edge?cs=3783549923&form=MA13FJ'
+description: >-
+  Microsoft Edge im Praxischeck: Einsatz, Grenzen, Datenfluss, Kosten und
+  passende Alternativen für eine belastbare Entscheidung.
+updated_at: 2026-07-17T00:00:00.000Z
+tags: '[ai,browser,web]'
 popularity: 0
 tier: C
-generated_at: 2026-05-16
+generated_at: 2026-05-16T00:00:00.000Z
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Microsoft Edge
 

@@ -1,20 +1,34 @@
 ---
-description: Latitude ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben.
+description: >-
+  Latitude ist eine Plattform für das Beobachten, Auswerten und Absichern von
+  KI-Agenten und LLM-gestützten Anwendungen. Der Fokus liegt nicht auf einer
+  abstrakten Metrik-Sammlung.
 slug: latitude
 title: Latitude
 category: AI Infrastructure
 price_model: Freemium
-tags: [ai-agents, observability, evaluation, llmops, developer-tools]
-official_url: "https://latitude.so/"
+tags:
+  - ai-agents
+  - observability
+  - evaluation
+  - llmops
+  - developer-tools
+official_url: 'https://latitude.so/'
 tier: D
-generated_at: 2026-06-24
+generated_at: 2026-06-24T00:00:00.000Z
 popularity: 0
-updated_at: 2026-07-17
+updated_at: 2026-07-17T00:00:00.000Z
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-17
+editorial_reviewed_at: 2026-07-17T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-17-full-tool-card-editorial
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Ja (Business / Enterprise)
+  api: Ja
 ---
 
 # Latitude

@@ -1,22 +1,33 @@
 ---
-description: "Textbasierter Audio- und Videoeditor für Interviews, Podcasts, Schulungen, Transkripte, Audioreparatur und Content-Clips."
-slug: "descript"
-title: "Descript"
+description: >-
+  Textbasierter Audio- und Videoeditor für Interviews, Podcasts, Schulungen,
+  Transkripte, Audioreparatur und Content-Clips.
+slug: descript
+title: Descript
 editorial_reviewed: true
 editorial_verdict: recommend
-editorial_reviewed_by: "Utildesk Redaktion"
-editorial_reviewed_at: "2026-07-31"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-31-story-card-refresh-20"
-category: "Audio & Video"
-price_model: "Freemium"
-tags: [ai, video]
-official_url: "https://www.descript.com/"
-created_at: 2026-02-13
-updated_at: "2026-07-31"
+editorial_reviewed_by: Utildesk Redaktion
+editorial_reviewed_at: '2026-07-31'
+editorial_status: manual_polished
+editorial_batch: 2026-07-31-story-card-refresh-20
+category: Audio & Video
+price_model: Freemium
+tags:
+  - ai
+  - video
+official_url: 'https://www.descript.com/'
+created_at: 2026-02-13T00:00:00.000Z
+updated_at: '2026-07-31'
 popularity: 0
-tier: "A"
-mentionedIn: ["wispr-flow-im-vergleich-welche-diktier-app-passt-wirklich-zu-deinem-workflow"]
+tier: A
+mentionedIn:
+  - wispr-flow-im-vergleich-welche-diktier-app-passt-wirklich-zu-deinem-workflow
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Descript
 

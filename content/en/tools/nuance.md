@@ -1,21 +1,24 @@
 ---
-slug: "nuance"
-title: "Nuance"
-updated_at: "2026-07-17"
+slug: nuance
+title: Nuance
+updated_at: '2026-07-17'
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-17"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-17-full-tool-card-editorial"
-category: "AI Chatbots"
-price_model: "Freemium"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-17'
+editorial_status: manual_polished
+editorial_batch: 2026-07-17-full-tool-card-editorial
+category: AI Chatbots
+price_model: Freemium
 tags:
   - chatbot
   - data
-official_url: "http://www.nuance.com/"
+official_url: 'http://www.nuance.com/'
 popularity: 0
-description: "Nuance is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
+description: >-
+  Nuance is a leading AI-powered software solution specializing in speech
+  recognition, natural language processing, and automation. The technology is
+  used primarily in healthcare.
+translation: full
 ---
 
 # Nuance

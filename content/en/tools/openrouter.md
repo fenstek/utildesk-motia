@@ -1,21 +1,24 @@
 ---
-slug: "openrouter"
-title: "OpenRouter"
+slug: openrouter
+title: OpenRouter
 editorial_reviewed: true
-editorial_reviewed_by: "Utildesk Editorial"
-editorial_reviewed_at: "2026-07-19"
-editorial_status: "manual_polished"
-editorial_batch: "2026-07-19-product-update"
-category: "AI Coding"
-price_model: "tags: [\"developer-tools\", \"api\"]"
+editorial_reviewed_by: Utildesk Editorial
+editorial_reviewed_at: '2026-07-19'
+editorial_status: manual_polished
+editorial_batch: 2026-07-19-product-update
+category: AI Coding
+price_model: 'tags: ["developer-tools", "api"]'
 tags:
   - developer-tools
   - api
-official_url: "https://openrouter.ai"
+official_url: 'https://openrouter.ai'
 popularity: 0
-description: "OpenRouter is a tool for the workflow described here. Before adoption, review data handling, ownership, cost and the provider's official product information."
-translation: "full"
-updated_at: "2026-07-19"
+description: >-
+  OpenRouter is now more than a model switchboard. The platform has added its
+  own MCP server, a unified image API, and workspace guardrails such as model
+  allowlists, spend limits, PII.
+translation: full
+updated_at: '2026-07-19'
 ---
 
 # OpenRouter

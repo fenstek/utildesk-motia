@@ -3,20 +3,32 @@ slug: apify
 title: Apify
 category: Entwickler-Tools
 price_model: Freemium
-tags: ["web-scraping", "automation", "developer-tools", "data"]
-official_url: "https://apify.com/"
-affiliate_url: 
-created_at: 2026-06-14
-updated_at: 2026-07-31
+tags:
+  - web-scraping
+  - automation
+  - developer-tools
+  - data
+official_url: 'https://apify.com/'
+affiliate_url: null
+created_at: 2026-06-14T00:00:00.000Z
+updated_at: 2026-07-31T00:00:00.000Z
 editorial_reviewed: true
 editorial_verdict: recommend
 editorial_reviewed_by: Utildesk Redaktion
-editorial_reviewed_at: 2026-07-31
+editorial_reviewed_at: 2026-07-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh
 tier: D
-description: Apify betreibt wiederholbare Webdaten- und Browserabläufe als Actors. Der Nutzen entsteht durch prüfbare Datensätze, Wartung und klare Nutzungsrechte.
+description: >-
+  Apify betreibt wiederholbare Webdaten- und Browserabläufe als Actors. Der
+  Nutzen entsteht durch prüfbare Datensätze, Wartung und klare Nutzungsrechte.
 popularity: 0
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Apify
 

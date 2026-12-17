@@ -3,19 +3,32 @@ slug: consensus
 title: Consensus
 editorial_reviewed: true
 editorial_reviewed_by: Utildesk manual editorial pass
-editorial_reviewed_at: 2026-05-31
+editorial_reviewed_at: 2026-05-31T00:00:00.000Z
 editorial_status: manual_polished
 editorial_batch: 2026-05-31-complete-tool-card-polish
 category: AI Research
 price_model: Freemium
-tags: ["ai", "research", "science"]
-official_url: "https://consensus.app/"
-created_at: 2026-02-14
+tags:
+  - ai
+  - research
+  - science
+official_url: 'https://consensus.app/'
+created_at: 2026-02-14T00:00:00.000Z
 popularity: 0
-description: Consensus ist ein Recherche- und Analysewerkzeug für KI-gestützte Suche nach wissenschaftlicher Evidenz und schnellen Studienantworten.
+description: >-
+  Consensus ist ein Recherche- und Analysewerkzeug für KI-gestützte Suche nach
+  wissenschaftlicher Evidenz und schnellen Studienantworten.
 tier: A
-lastReviewed: 2026-05-28
-mentionedIn: ["perplexity-alternativen-das-ende-der-linkliste-und-der-aufstieg-spezialisierter"]
+lastReviewed: 2026-05-28T00:00:00.000Z
+mentionedIn:
+  - >-
+    perplexity-alternativen-das-ende-der-linkliste-und-der-aufstieg-spezialisierter
+tool_facts:
+  open_source: Nein
+  self_hostable: Nein
+  hosting: Cloud (Anbieter)
+  dpa: Auf Anfrage / Tarifabhängig
+  api: Tarif- / Produktabhängig
 ---
 # Consensus
 
