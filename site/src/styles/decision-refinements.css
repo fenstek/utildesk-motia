@@ -1337,6 +1337,35 @@ html[data-design="decision"] .ds-verdict-caution .ds-verdict-glyph {
   text-transform: uppercase;
 }
 
+/* 12. Style editorial verdict badges inside "Im Test" sidebar cleanly */
+html[data-design="decision"] .ds-test-row {
+  grid-template-columns: 28px minmax(0, 1fr) auto !important;
+  padding: 12px 18px !important;
+}
+
+html[data-design="decision"] .ds-test-row b {
+  font: 700 10.5px/1.2 "JetBrains Mono", ui-monospace, monospace !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  padding: 5px 8px !important;
+  border: 1px solid #d9d3c3 !important;
+  background: #f6f4ee !important;
+  color: #3a3a35 !important;
+  white-space: nowrap !important;
+}
+
+html[data-design="decision"] .ds-test-row-recommend b {
+  border-color: rgba(0, 120, 76, 0.35) !important;
+  background: rgba(0, 120, 76, 0.08) !important;
+  color: #00784c !important;
+}
+
+html[data-design="decision"] .ds-test-row-caution b {
+  border-color: rgba(182, 106, 0, 0.35) !important;
+  background: rgba(182, 106, 0, 0.08) !important;
+  color: #9a5800 !important;
+}
+
 /* 11. Interactive Task Decision Finder on Homepage */
 .ds-task-finder {
   margin: 0 0 18px;
