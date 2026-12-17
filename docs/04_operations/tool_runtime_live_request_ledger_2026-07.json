@@ -7624,6 +7624,60 @@
         "https://www.bing.com/indexnow"
       ],
       "retryPolicy": "No automatic retry; one manually ledgered retry is allowed only for a genuine transient network failure."
+    },
+    {
+      "reservedAt": "2026-12-17T23:26:10.386Z",
+      "mode": "production-publish",
+      "command": "publish_runtime_content.mjs --kind tool --operation upsert [bounded release]",
+      "estimate": {
+        "d1": 18,
+        "r2": 20,
+        "pagesAssets": 0,
+        "catalogD1": 14,
+        "catalogR2": 20,
+        "total": 38
+      },
+      "worstCaseRequests": 38,
+      "plannedUrls": [
+        "https://api.cloudflare.com/client/v4/accounts/{account}/d1/database/{database}"
+      ],
+      "retryPolicy": "No automatic retry; one manually ledgered retry is allowed only for a genuine transient network failure."
+    },
+    {
+      "reservedAt": "2026-12-17T23:26:26.891Z",
+      "mode": "production-publish",
+      "command": "publish_runtime_content.mjs --kind tool --operation upsert [bounded release]",
+      "estimate": {
+        "d1": 18,
+        "r2": 183,
+        "pagesAssets": 0,
+        "catalogD1": 14,
+        "catalogR2": 20,
+        "total": 201
+      },
+      "worstCaseRequests": 201,
+      "plannedUrls": [
+        "https://api.cloudflare.com/client/v4/accounts/{account}/d1/database/{database}"
+      ],
+      "retryPolicy": "No automatic retry; one manually ledgered retry is allowed only for a genuine transient network failure."
+    },
+    {
+      "reservedAt": "2026-12-17T23:29:14.036Z",
+      "mode": "production-publish",
+      "command": "publish_runtime_content.mjs --kind tool --operation upsert [bounded release]",
+      "estimate": {
+        "d1": 18,
+        "r2": 20,
+        "pagesAssets": 81,
+        "catalogD1": 14,
+        "catalogR2": 20,
+        "total": 119
+      },
+      "worstCaseRequests": 119,
+      "plannedUrls": [
+        "https://api.cloudflare.com/client/v4/accounts/{account}/d1/database/{database}"
+      ],
+      "retryPolicy": "No automatic retry; one manually ledgered retry is allowed only for a genuine transient network failure."
     }
   ]
 }
