@@ -1,4 +1,5 @@
 import { filterItemsByEligibleSlugs } from "../../shared/toolArticleEligibility.mjs";
+import { translateLabel } from "../../shared/toolLabelTranslations.mjs";
 
 type InventoryItem = {
   slug: string;
@@ -57,7 +58,8 @@ if (grid) {
   };
   const buildCard = (item: InventoryItem, index: number) => {
     const verdict = verdictFor(item);
-    const category = text(item.category || (locale === "en" ? "Unsorted" : "Unsortiert"));
+    const rawCategory = text(item.category || (locale === "en" ? "Unsorted" : "Unsortiert"));
+    const category = locale === "en" ? translateLabel(rawCategory) : rawCategory;
     const tags = Array.isArray(item.tags) ? item.tags : [];
     const card = document.createElement("a");
     card.href = `${locale === "en" ? "/en" : ""}/tools/${encodeURIComponent(item.slug)}/`;
