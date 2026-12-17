@@ -6,7 +6,7 @@ editorial_reviewed_by: Utildesk Redaktion
 editorial_reviewed_at: 2026-07-19
 editorial_status: manual_polished
 editorial_batch: 2026-07-19-product-update
-category: Design & Kreativität
+category: AI Image
 price_model: Freemium
 editorial_verdict: recommend
 tags: [ai, design, ui, ux, prototyping]

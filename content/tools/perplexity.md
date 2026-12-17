@@ -7,7 +7,7 @@ editorial_reviewed_by: "Utildesk Redaktion"
 editorial_reviewed_at: 2026-07-31
 editorial_status: manual_polished
 editorial_batch: 2026-07-31-story-card-refresh-20
-category: Recherche & AI Search
+category: Produktivität
 price_model: Freemium
 tags: ["research", "ai-search", "chatbot", "productivity"]
 tool_facts:
