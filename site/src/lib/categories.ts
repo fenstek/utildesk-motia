@@ -198,3 +198,28 @@ export const CATEGORIES: Category[] = [
     }
   }
 ];
+
+export const toolMatchesCategory = (
+  tool: { category?: string | null; rawTags?: string[]; tags?: string[] },
+  category: Category,
+): boolean => {
+  const rawTerms = [
+    tool.category ?? "",
+    ...(Array.isArray(tool.rawTags) ? tool.rawTags : []),
+    ...(Array.isArray(tool.tags) ? tool.tags : []),
+  ]
+    .map((term) => String(term).trim().toLowerCase())
+    .filter(Boolean);
+
+  if (rawTerms.length === 0) return false;
+
+  const normalizedCategoryTitle = category.title.trim().toLowerCase();
+  if (rawTerms.some((term) => term === normalizedCategoryTitle || term === category.slug)) {
+    return true;
+  }
+
+  return category.matchTags.some((match) => {
+    const needle = match.toLowerCase();
+    return rawTerms.some((term) => term === needle || (needle.length >= 4 && term.includes(needle)));
+  });
+};

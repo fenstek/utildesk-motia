@@ -48,10 +48,9 @@
 
   function updateChrome() {
     if (!nav) return;
-    const visible = window.scrollY > 24 || keyboardReveal;
-    nav.dataset.visible = String(visible);
-    nav.toggleAttribute("inert", !visible);
-    nav.setAttribute("aria-hidden", String(!visible));
+    nav.dataset.visible = "true";
+    nav.removeAttribute("inert");
+    nav.setAttribute("aria-hidden", "false");
   }
 
   function setMotion(nextValue, { persist = false } = {}) {

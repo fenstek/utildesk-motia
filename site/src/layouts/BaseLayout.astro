@@ -25,6 +25,7 @@ import {
 } from "../lib/i18n";
 import { getLatestContentDateLabels } from "../lib/contentFreshness";
 import { getDecisionIssueCount, getDecisionIssueLabel, getDecisionIssueNavLabel } from "../lib/contentIssue";
+import guideBacklinkManifest from "../data/guide-backlinks.json";
 import { getRecoveryPageRobots } from "../lib/searchIndexPolicy.mjs";
 import "../styles/global.css";
 import "../styles/decision-refinements.css";
@@ -89,6 +90,10 @@ const decisionIssueCount = getDecisionIssueCount();
 const decisionIssueNavLabel = getDecisionIssueNavLabel(locale);
 const decisionIssueLine = getDecisionIssueLabel(locale);
 const decisionIssueCountLabel = decisionIssueCount.toLocaleString(locale === "en" ? "en-US" : "de-DE");
+const indexedToolsCount = Object.keys(
+  (guideBacklinkManifest as Record<string, Record<string, unknown>>)[locale] ?? {},
+).length;
+const indexedToolsCountLabel = indexedToolsCount.toLocaleString(locale === "en" ? "en-US" : "de-DE");
 const decisionNavHome = locale === "en" ? "Decisions" : "Entscheidungen";
 const decisionNavTools = locale === "en" ? "Tool Index" : "Tool-Index";
 const decisionNavGuides = locale === "en" ? "Guides" : "Ratgeber";
@@ -139,6 +144,7 @@ const decisionMastheadTitleText = decisionMastheadTitle.replace(/\.$/, "");
 const isDecisionHome = normalizedPathname === "/" || normalizedPathname === "/en/";
 const isRatgeberSection = /^(?:\/en)?\/ratgeber(?:\/|$)/.test(normalizedPathname);
 const isToolsSection = /^(?:\/en)?\/tools(?:\/|$)/.test(normalizedPathname);
+const isCategorySection = /^(?:\/en)?\/category(?:\/|$)/.test(normalizedPathname);
 const isMethodologySection = normalizedPathname === "/methodologie/" || normalizedPathname === "/en/methodology/";
 const isToolDetail = /^(?:\/en)?\/tools\/[^/]+\/$/.test(normalizedPathname) && !/^(?:\/en)?\/tools\/tag\//.test(normalizedPathname);
 const isToolInventory = normalizedPathname === "/tools/" || normalizedPathname === "/en/tools/" || /^(?:\/en)?\/tools\/tag\/[^/]+\/$/.test(normalizedPathname);
@@ -486,18 +492,11 @@ const analyticsConsentLabels = locale === "en"
     <a href="#main-content" class="skip-link">{ui.skipLink}</a>
 
     <nav class="ki-blatt-topbar" aria-label={locale === "en" ? "Edition context" : "Ausgabe-Kontext"}>
-      <a class={isDecisionHome ? "active" : undefined} href={homeHref} data-mobile-label={locale === "en" ? "Issue" : "Ausgabe"}>&#x21B3; {decisionIssueNavLabel}</a>
-      {isRatgeberDetail ? (
-        <span class="active" aria-current="page" data-mobile-label={locale === "en" ? "Guide" : "Artikel"}>&#x21B3; {locale === "en" ? "Current decision" : "Diese Entscheidung"}</span>
-      ) : (
-        <a class={isRatgeberIndex ? "active" : undefined} href={ratgeberHref} data-mobile-label={locale === "en" ? "Guides" : "Ratgeber"}>&#x21B3; {locale === "en" ? "Guide archive" : "Ratgeber-Archiv"}</a>
-      )}
-      {isToolDetail ? (
-        <span class="active" aria-current="page" data-mobile-label={locale === "en" ? "Tool" : "Tool"}>&#x21B3; {locale === "en" ? "Current tool file" : "Diese Tool-Akte"}</span>
-      ) : (
-        <a class={isToolInventory ? "active" : undefined} href={toolsHref} data-mobile-label={locale === "en" ? "Tools" : "Tools"}>&#x21B3; {locale === "en" ? "Inventory" : "Inventar"}</a>
-      )}
-      <a class={isMethodologySection ? "active" : undefined} href={methodologyHref} data-mobile-label={locale === "en" ? "Rules" : "Methodik"}>&#x21B3; {locale === "en" ? "Rules" : "Methodik"}</a>
+      <a class={isDecisionHome ? "active" : undefined} href={homeHref} aria-current={isDecisionHome ? "page" : undefined} data-mobile-label={locale === "en" ? "Issue" : "Ausgabe"}>&#x21B3; {decisionIssueNavLabel}</a>
+      <a class={isRatgeberSection ? "active" : undefined} href={ratgeberHref} aria-current={isRatgeberIndex ? "page" : undefined} data-mobile-label={locale === "en" ? "Guides" : "Ratgeber"}>&#x21B3; {locale === "en" ? "Guides" : "Ratgeber"}</a>
+      <a class={isToolsSection ? "active" : undefined} href={toolsHref} aria-current={isToolInventory ? "page" : undefined} data-mobile-label={locale === "en" ? "Tools" : "Tools"}>&#x21B3; {locale === "en" ? "Inventory" : "Inventar"}</a>
+      <a class={isCategorySection ? "active" : undefined} href={categoryHref} aria-current={isCategorySection ? "page" : undefined} data-mobile-label={locale === "en" ? "Cats" : "Kat."}>&#x21B3; {locale === "en" ? "Categories" : "Kategorien"}</a>
+      <a class={isMethodologySection ? "active" : undefined} href={methodologyHref} aria-current={isMethodologySection ? "page" : undefined} data-mobile-label={locale === "en" ? "Rules" : "Methodik"}>&#x21B3; {locale === "en" ? "Rules" : "Methodik"}</a>
     </nav>
 
     <header class="site-header ki-blatt-header" id="site-header">
@@ -552,7 +551,7 @@ const analyticsConsentLabels = locale === "en"
             <p>{decisionDeck}</p>
           </div>
           <div class="decision-masthead-side decision-masthead-side-right">
-            {decisionIssueCountLabel} {locale === "en" ? "decisions" : "Entscheidungen"} · 1171 {locale === "en" ? "tools indexed" : "Tools indiziert"}<br />
+            {decisionIssueCountLabel} {locale === "en" ? "decisions" : "Entscheidungen"} · {indexedToolsCountLabel} {locale === "en" ? "tools indexed" : "Tools indiziert"}<br />
             0 {locale === "en" ? "paid placements" : "bezahlte Platzierungen"}
           </div>
         </div>
@@ -572,10 +571,12 @@ const analyticsConsentLabels = locale === "en"
           <input type="search" name="q" placeholder={commandPlaceholder} autocomplete="off" data-command-input />
           <button type="submit">{commandSubmit}</button>
         </form>
+        <div class="site-command-results" data-command-results role="listbox" aria-label={commandTitle} hidden></div>
         <nav class="site-command-links" aria-label={commandQuickLinks}>
           <a href={homeHref}>{decisionNavHome}</a>
           <a href={toolsHref}>{decisionNavTools}</a>
           <a href={ratgeberHref}>{decisionNavGuides}</a>
+          <a href={categoryHref}>{ui.footerCategories}</a>
           <a href={methodologyHref}>{decisionNavMethod}</a>
         </nav>
         <p class="site-command-note">
@@ -1087,6 +1088,10 @@ const analyticsConsentLabels = locale === "en"
 
       })();
 
+    </script>
+
+    <script>
+      import "../scripts/decisionDeskClient";
     </script>
 
   </body>

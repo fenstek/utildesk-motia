@@ -37,6 +37,8 @@ interface ArticleItem {
     decisionTools?: DecisionToolItem[];
     decisionAvoid?: string[];
     decisionNote?: string;
+    editorial_reviewed?: boolean;
+    ai_assistance?: boolean;
     relatedTools?: { title: string; href?: string; slug?: string; note?: string }[];
     sidebarPoints?: string[];
   };
@@ -64,6 +66,7 @@ const {
   guides = [],
   latestGuides = [],
   tools = [],
+  toolVerdicts = {},
   tasks = [],
   tags = [],
 } = Astro.props as {
@@ -74,6 +77,7 @@ const {
   guides: ArticleItem[];
   latestGuides?: ArticleItem[];
   tools: ToolItem[];
+  toolVerdicts?: Record<string, ToolEditorialVerdictValue | null>;
   tasks: TaskItem[];
   tags: [string, number][];
 };
@@ -235,16 +239,29 @@ const localizeToolHref = (href?: string, slug?: string | null) => {
   return href;
 };
 
+const toolVerdictLookup = new Map<string, ToolEditorialVerdictValue | null>(
+  Object.entries(toolVerdicts),
+);
+tools.forEach((tool) => {
+  if (!toolVerdictLookup.has(tool.slug)) {
+    toolVerdictLookup.set(tool.slug, tool.editorialVerdict ?? null);
+  }
+});
+
 const normalizeDecisionTools = (items: DecisionToolItem[] = []) =>
-  items.slice(0, 3).map((item, index) => {
+  items.slice(0, 3).map((item) => {
     const slug = item.slug ?? slugFromHref(item.href);
+    const rawVerdict = slug ? toolVerdictLookup.get(slug) ?? null : null;
+    const resolvedVerdict = rawVerdict
+      ? getToolEditorialVerdict(rawVerdict, locale)
+      : getUnratedToolVerdict(locale);
     return {
       title: item.title,
       href: localizeToolHref(item.href, slug),
       note: item.note ?? (isEn ? "related tool in this decision" : "Tool aus dieser Entscheidung"),
-      score: item.score ? String(item.score) : ["9.0", "8.4", "7.8"][index],
-      icon: item.icon ?? (index < 2 ? "\u2713" : "\u25d0"),
-      kind: item.kind ?? (index < 2 ? "recommend" : "caution"),
+      score: item.score ? String(item.score) : resolvedVerdict.label,
+      icon: item.icon ?? resolvedVerdict.icon,
+      kind: item.kind ?? resolvedVerdict.kind,
     };
   });
 
@@ -310,6 +327,28 @@ const taskRows = [...tasks, ...fallbackTasks].slice(0, 6);
 while (taskRows.length < 6) {
   taskRows.push(fallbackTasks[taskRows.length % fallbackTasks.length]);
 }
+const primaryGuideUnreviewed = primaryGuide?.data.editorial_reviewed === false;
+const primaryVerdictTone = primaryGuideUnreviewed ? "ds-verdict-caution" : "ds-verdict-recommend";
+const primaryVerdictGlyph = primaryGuideUnreviewed ? "◐" : "✓";
+const primaryVerdictStrong = primaryGuideUnreviewed
+  ? (isEn ? "AI-assisted draft · not yet editorially reviewed" : "KI-Entwurf · noch nicht redaktionell geprüft")
+  : (primaryGuide ? copy.latestLabel : copy.verdict);
+const primaryVerdictText = primaryGuideUnreviewed
+  ? (isEn
+      ? "Published transparently as an AI-assisted draft before final human review. Check sources and notes inside."
+      : "Transparent als KI-gestützter Entwurf vor abschließender Redaktionsprüfung veröffentlicht. Quellen und Hinweise stehen im Artikel.")
+  : (primaryGuide ? copy.latestDeck : copy.verdictText);
+const antiCards = isEn
+  ? [
+      { badge: "not recommended", title: "AI detector tools", text: "High false-positive rates make them unusable as a decision basis." },
+      { badge: "overrated", title: "Unbounded autonomous agents", text: "Without scope, logs and review, demos move faster than real processes." },
+      { badge: "wait", title: "AI-first SaaS wrappers", text: "Subscription wrappers around base models need more proof than landing pages." },
+    ]
+  : [
+      { badge: "nicht empfehlen", title: "AI-Detector-Tools", text: "False positives machen sie als Entscheidungsgrundlage unbrauchbar." },
+      { badge: "überbewertet", title: "Autonome Agenten", text: "Ohne Scope, Logs und Review werden Demos schneller als Prozesse." },
+      { badge: "abwarten", title: "AI-first SaaS-Resterampe", text: "GPT-Wrapper mit Abo-Preis brauchen mehr Belege als Landingpages." },
+    ];
 const tagRows = tags.slice(0, 12);
 const categoryRows = categories.slice(0, 8);
 ---
@@ -332,46 +371,6 @@ const categoryRows = categories.slice(0, 8);
           0 {isEn ? "paid placements" : "bezahlte Platzierungen"}
         </div>
       </div>
-
-      <section class="ds-home-motion" data-home-motion aria-labelledby="ds-home-motion-title">
-        <div class="ds-home-motion-intro">
-          <h2 id="ds-home-motion-title">{isEn ? "See this page in motion" : "Diese Seite in Bewegung"}</h2>
-          <p id="ds-home-motion-note" data-home-motion-note>
-            {isEn ? "Both views use the page you are reading now." : "Beide Ansichten verwenden diese aktuelle Seite."}
-          </p>
-        </div>
-        <div class="ds-home-motion-choices" role="group" aria-label={isEn ? "Choose an animation" : "Animation auswählen"}>
-          <button type="button" data-home-motion-choice="cloth" aria-pressed="false" aria-describedby="ds-home-motion-note" disabled>
-            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-              <path d="M3 4.5c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 7.4-.1M3 9.9c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 7.4-.1M3 15.3c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 7.4-.1" />
-            </svg>
-            <span>{isEn ? "Unfold as fabric" : "Als Stoff entfalten"}</span>
-          </button>
-          <button type="button" data-home-motion-choice="swarm" aria-pressed="false" aria-describedby="ds-home-motion-note" disabled>
-            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-              <path d="M3.2 2.2v13.4l3.3-3.4 2.3 5.5 2.8-1.2-2.4-5.4 5 .2L3.2 2.2Z" />
-              <path d="M14 3.5h3M15.5 2v3" />
-            </svg>
-            <span>{isEn ? "Assemble with cursors" : "Mit Cursorn aufbauen"}</span>
-          </button>
-        </div>
-        <div class="ds-home-motion-runtime" data-home-motion-runtime hidden>
-          <p class="ds-home-motion-status" data-home-motion-status role="status" aria-live="polite"></p>
-          <div class="ds-home-motion-progress" data-home-motion-progress-wrap hidden>
-            <progress max="100" value="0" data-home-motion-progress aria-label={isEn ? "Animation progress" : "Animationsfortschritt"}></progress>
-            <span data-home-motion-progress-label>0%</span>
-          </div>
-          <div class="ds-home-motion-utility">
-            <button type="button" data-home-motion-skip hidden>{isEn ? "Skip" : "Überspringen"}</button>
-            <button type="button" data-home-motion-close hidden>{isEn ? "Close view" : "Ansicht schließen"}</button>
-          </div>
-        </div>
-        <noscript>
-          <p class="ds-home-motion-noscript">
-            {isEn ? "Animations need JavaScript; the full page remains available below." : "Für die Animationen wird JavaScript benötigt; die ganze Seite bleibt darunter verfügbar."}
-          </p>
-        </noscript>
-      </section>
 
       {shaderPreviewImage && shaderPreviewGuide ? (
         <section id="shader-preview" class="ds-shader-preview" data-shader-preview-panel hidden aria-labelledby="ds-shader-preview-title">
@@ -445,12 +444,12 @@ const categoryRows = categories.slice(0, 8);
           <h2>{primaryGuide?.data.title || copy.headline}</h2>
           <p class="ds-dek">{primaryGuide?.data.excerpt || copy.dek}</p>
 
-          <div class="ds-verdict ds-verdict-recommend">
+          <div class={`ds-verdict ${primaryVerdictTone}`}>
             <span class="ds-verdict-label">{primaryGuide?.data.eyebrow || primaryGuide?.data.category || copy.verdictLabel}</span>
-            <span class="ds-verdict-glyph">✓</span>
+            <span class="ds-verdict-glyph">{primaryVerdictGlyph}</span>
             <div>
-              <strong>{primaryGuide ? copy.latestLabel : copy.verdict}</strong>
-              <p>{primaryGuide ? copy.latestDeck : copy.verdictText}</p>
+              <strong>{primaryVerdictStrong}</strong>
+              <p>{primaryVerdictText}</p>
             </div>
           </div>
 
@@ -510,15 +509,26 @@ const categoryRows = categories.slice(0, 8);
       <section class="ds-anti">
         <h2>{copy.antiTitle}</h2>
         <div>
-          <article><span>nicht empfehlen</span><strong>AI-Detector-Tools</strong><p>False positives machen sie als Entscheidungsgrundlage unbrauchbar.</p></article>
-          <article><span>überbewertet</span><strong>Autonome Agenten</strong><p>Ohne Scope, Logs und Review werden Demos schneller als Prozesse.</p></article>
-          <article><span>abwarten</span><strong>AI-first SaaS-Resterampe</strong><p>GPT-Wrapper mit Abo-Preis brauchen mehr Belege als Landingpages.</p></article>
+          {antiCards.map((card) => (
+            <article><span>{card.badge}</span><strong>{card.title}</strong><p>{card.text}</p></article>
+          ))}
         </div>
       </section>
 
       <section class="ds-tasks">
-        <p class="ds-kicker">↳ Aufgaben</p>
+        <p class="ds-kicker">{isEn ? "↳ Tasks" : "↳ Aufgaben"}</p>
         <h2>{copy.taskTitle}</h2>
+        <aside class="ds-task-finder" data-task-finder>
+          <div class="ds-task-finder-filters" role="group" aria-label={isEn ? "Quick decision by task" : "Schnellauswahl nach Aufgabe"}>
+            <span class="ds-task-finder-label">{isEn ? "Quick decision:" : "Schnellauswahl:"}</span>
+            <button type="button" class="ds-task-pill" data-task-preset="code" aria-pressed="false">{isEn ? "Code & Agents" : "Code & Agenten"}</button>
+            <button type="button" class="ds-task-pill" data-task-preset="privacy" aria-pressed="false">{isEn ? "Privacy / Local" : "Datenschutz / Lokal"}</button>
+            <button type="button" class="ds-task-pill" data-task-preset="automation" aria-pressed="false">{isEn ? "Automation" : "Automatisierung"}</button>
+            <button type="button" class="ds-task-pill" data-task-preset="research" aria-pressed="false">{isEn ? "Research" : "Recherche"}</button>
+            <button type="button" class="ds-task-pill" data-task-preset="design" aria-pressed="false">{isEn ? "Design & Voice" : "Design & Stimme"}</button>
+          </div>
+          <div class="ds-task-finder-output" data-task-finder-output aria-live="polite" hidden></div>
+        </aside>
         <div>
           {taskRows.map((task, index) => (
             <a href={task.href}>
@@ -587,6 +597,46 @@ const categoryRows = categories.slice(0, 8);
             <span>#{tag}<small>{count}</small></span>
           ))}
         </div>
+      </section>
+
+      <section class="ds-home-motion ds-home-motion-footer" data-home-motion aria-labelledby="ds-home-motion-title">
+        <div class="ds-home-motion-intro">
+          <h2 id="ds-home-motion-title">{isEn ? "Experimental print views" : "Experimentelle Druckansichten"}</h2>
+          <p id="ds-home-motion-note" data-home-motion-note>
+            {isEn ? "Optional WebGL animations using this front page." : "Optionale WebGL-Animationen dieser Titelseite."}
+          </p>
+        </div>
+        <div class="ds-home-motion-choices" role="group" aria-label={isEn ? "Choose an animation" : "Animation auswählen"}>
+          <button type="button" data-home-motion-choice="cloth" aria-pressed="false" aria-describedby="ds-home-motion-note" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M3 4.5c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 7.4-.1M3 9.9c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 7.4-.1M3 15.3c2.1-1.6 4.2-1.6 6.3 0s4.2 1.6 7.4-.1" />
+            </svg>
+            <span>{isEn ? "Unfold as fabric" : "Als Stoff entfalten"}</span>
+          </button>
+          <button type="button" data-home-motion-choice="swarm" aria-pressed="false" aria-describedby="ds-home-motion-note" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M3.2 2.2v13.4l3.3-3.4 2.3 5.5 2.8-1.2-2.4-5.4 5 .2L3.2 2.2Z" />
+              <path d="M14 3.5h3M15.5 2v3" />
+            </svg>
+            <span>{isEn ? "Assemble with cursors" : "Mit Cursorn aufbauen"}</span>
+          </button>
+        </div>
+        <div class="ds-home-motion-runtime" data-home-motion-runtime hidden>
+          <p class="ds-home-motion-status" data-home-motion-status role="status" aria-live="polite"></p>
+          <div class="ds-home-motion-progress" data-home-motion-progress-wrap hidden>
+            <progress max="100" value="0" data-home-motion-progress aria-label={isEn ? "Animation progress" : "Animationsfortschritt"}></progress>
+            <span data-home-motion-progress-label>0%</span>
+          </div>
+          <div class="ds-home-motion-utility">
+            <button type="button" data-home-motion-skip hidden>{isEn ? "Skip" : "Überspringen"}</button>
+            <button type="button" data-home-motion-close hidden>{isEn ? "Close view" : "Ansicht schließen"}</button>
+          </div>
+        </div>
+        <noscript>
+          <p class="ds-home-motion-noscript">
+            {isEn ? "Animations need JavaScript; the full page remains available below." : "Für die Animationen wird JavaScript benötigt; die ganze Seite bleibt darunter verfügbar."}
+          </p>
+        </noscript>
       </section>
 
     </div>

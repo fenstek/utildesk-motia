@@ -9,7 +9,14 @@ editorial_batch: 2026-07-17-full-tool-card-editorial
 category: Audio & Video
 price_model: Freemium
 tags: [ai, audio, voice, dictation, speech, productivity, writing]
-description: Wispr Flow ist ein Werkzeug für den beschriebenen Arbeitsablauf. Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten und die offiziellen Produktangaben.
+description: KI-gestütztes Diktierwerkzeug für flüssiges Schreiben per Stimme in E-Mails, Chats, Dokumenten und Browser-Workflows.
+editorial_verdict: recommend
+tool_facts:
+  hosting: Cloud (US) + lokale Desktop-App
+  dpa: Ja (Teams & Enterprise)
+  open_source: Nein
+  self_hostable: Nein
+  api: Nein (Desktop/Mobile App)
 official_url: "https://wisprflow.ai/"
 affiliate_url: "https://wisprflow.ai/r?SSERGEJ1"
 tier: A

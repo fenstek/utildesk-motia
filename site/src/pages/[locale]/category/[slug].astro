@@ -1,7 +1,7 @@
 ---
 import InventoryToolRow from "../../../components/InventoryToolRow.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { CATEGORIES } from "../../../lib/categories";
+import { CATEGORIES, toolMatchesCategory } from "../../../lib/categories";
 import { categoryDescriptionEn, categoryTitleEn } from "../../../lib/englishContent";
 import { listCatalogDisplayTools } from "../../../lib/toolDisplay";
 import { selectSearchFocusTools } from "../../../lib/searchFocus.mjs";
@@ -30,7 +30,7 @@ if (!category) {
 const title = categoryTitleEn(category.slug, category.title);
 const description = categoryDescriptionEn(category.slug, category.description);
 const tools = [...(runtimeTools ?? await listCatalogDisplayTools("en"))]
-  .filter((tool) => tool.rawTags.map((tag) => tag.toLowerCase()).some((tag) => category.matchTags.includes(tag)))
+  .filter((tool) => toolMatchesCategory(tool, category))
   .sort((a, b) => a.title.localeCompare(b.title, "en"));
 const toolCount = tools.length;
 const visibleTools = selectSearchFocusTools(tools, 24);
@@ -103,21 +103,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       </div>
     </header>
 
-    <section class="akte-article category-context">
-      <div class="akte-article-body">
-        <div>
-          <p>{description}</p>
-          <p>Use this category as a practical starting point when you want to compare tools by workflow fit instead of vendor language.</p>
-          {seoSections.map((section) => (
-            <>
-              <h2>{section.title}</h2>
-              <p>{section.text}</p>
-            </>
-          ))}
-        </div>
-      </div>
-    </section>
-
     {toolCount < 5 && (
       <div class="akte-colophon category-note">
         <span><span class="akte-colophon-key">Status:</span> This category is still being filled.</span>
@@ -155,4 +140,19 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="inv-hidden-count">Starting with {visibleTools.length} editorially prioritised files</div>
     </div>
   )}
+
+  <section class="tool-akte akte-article category-context category-context-below">
+    <div class="akte-article-body">
+      <div>
+        <p>{description}</p>
+        <p>Use this category as a practical starting point when you want to compare tools by workflow fit instead of vendor language.</p>
+        {seoSections.map((section) => (
+          <>
+            <h2>{section.title}</h2>
+            <p>{section.text}</p>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

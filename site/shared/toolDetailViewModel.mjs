@@ -47,18 +47,28 @@ const escapeHtml = (value) => String(value)
   .replace(/</g, "&lt;")
   .replace(/>/g, "&gt;");
 
+const BOILERPLATE_DESC_PATTERN =
+  /ist ein Werkzeug für den beschriebenen Arbeitsablauf|Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten/i;
+
+const truncateAtWordBoundary = (value, maxLength) => {
+  const clean = asString(value).replace(/\s+/g, " ");
+  if (clean.length <= maxLength) return clean;
+  const slice = clean.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > Math.floor(maxLength * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[,;:\-–—]+$/, "").trimEnd()}…`;
+};
+
 const linkFirstMention = (input, term, url) => {
   if (!url || term.trim().length < 4) return input;
-  const pattern = new RegExp(`(?<![\\w/>\"])${escapeRegExp(term)}(?![\\w/<\"])`, "gi");
+  const pattern = new RegExp(`(?<![\\w/>\"])${escapeRegExp(term)}(?![\\w/<\"])`, "i");
   let firstDone = false;
   return input.replace(/(<(?:p|li|h[2-6])\b[^>]*>)([\s\S]*?)(<\/(?:p|li|h[2-6])>)/gi, (whole, open, inner, close) => {
-    if (/<(?:a|code|pre)\b/i.test(inner)) return whole;
-    if (!pattern.test(inner)) { pattern.lastIndex = 0; return whole; }
-    pattern.lastIndex = 0;
+    if (firstDone || /<(?:a|code|pre)\b/i.test(inner)) return whole;
+    if (!pattern.test(inner)) return whole;
     const linked = inner.replace(pattern, (match) => {
-      const target = firstDone ? "" : ' target="_blank"';
       firstDone = true;
-      return `<a href="${escapeHtml(url)}"${target} rel="noopener noreferrer">${match}</a>`;
+      return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${match}</a>`;
     });
     return `${open}${linked}${close}`;
   });
@@ -320,12 +330,21 @@ export function buildToolDetailViewModel({
   const priceModel = priceModelValue ? (locale === "en" ? translatePriceModelLabel(priceModelValue) : priceModelValue) : null;
   const sourceToolFacts = localized.toolFacts ?? (locale === "de" ? data.tool_facts : null);
   const unknownFact = locale === "en" ? "check" : "prüfen";
+  const yesLabel = locale === "en" ? "Yes" : "Ja";
+  const tagsLower = (Array.isArray(data.tags) ? data.tags : []).map((t) => String(t).toLowerCase());
   const openSourceFact = asString(sourceToolFacts?.open_source)
-    || (priceModel === "Open Source" ? (locale === "en" ? "Yes" : "Ja") : unknownFact);
+    || (priceModel === "Open Source" ? yesLabel : unknownFact);
+  const selfHostableFact = asString(sourceToolFacts?.self_hostable)
+    || (tagsLower.some((t) => t === "self-hosting" || t === "self-hosted") ? yesLabel : unknownFact);
+  const apiFact = asString(sourceToolFacts?.api)
+    || (tagsLower.some((t) => t === "api" || t === "sdk") ? yesLabel : unknownFact);
+  const dpaFact = asString(sourceToolFacts?.dpa) || unknownFact;
   const toolFacts = {
     hosting: asString(sourceToolFacts?.hosting) || unknownFact,
+    dpa: dpaFact,
     openSource: openSourceFact,
-    selfHostable: asString(sourceToolFacts?.self_hostable) || unknownFact,
+    selfHostable: selfHostableFact,
+    api: apiFact,
   };
   const tags = Array.isArray(localized.tags ?? data.tags) ? (localized.tags ?? data.tags).map(String) : [];
   const rawTags = Array.isArray(data.tags) ? data.tags.map(String) : [];
@@ -363,12 +382,14 @@ export function buildToolDetailViewModel({
   );
 
   const alternatives = buildAlternatives(markdown, slug, displayTools).slice(0, 3);
-  const description = asString(localized.description ?? data.description ?? data.summary ?? data.excerpt ?? data.tagline) || firstParagraph(markdown) || `${title} - Informationen, Features und Anwendungsfälle`;
+  const rawDescription = asString(localized.description ?? data.description ?? data.summary ?? data.excerpt ?? data.tagline);
+  const description = (rawDescription && !BOILERPLATE_DESC_PATTERN.test(rawDescription) ? rawDescription : "")
+    || firstParagraph(markdown)
+    || `${title} - Informationen, Features und Anwendungsfälle`;
   const metaDescriptionLimit = locale === "en" ? 158 : 160;
-  const metaDescriptionSlice = locale === "en" ? 155 : 157;
   const metaDescription = asString(localized.metaDescription)
-    || (description.length > metaDescriptionLimit ? `${description.slice(0, metaDescriptionSlice).trimEnd()}...` : description);
-  const mastheadOneliner = description || firstParagraph(markdown);
+    || truncateAtWordBoundary(description, metaDescriptionLimit);
+  const mastheadOneliner = truncateAtWordBoundary(description || firstParagraph(markdown), 220);
   const featureList = Array.isArray(localized.featureList) ? localized.featureList : extractFeatureList(markdown);
   const faqPairs = isCuratedTool ? extractFaqPairs(markdown) : [];
   const faqSchema = faqPairs.length ? {

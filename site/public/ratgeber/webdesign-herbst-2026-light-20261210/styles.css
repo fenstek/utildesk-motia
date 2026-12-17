@@ -650,9 +650,37 @@ body.webdesign-story-page {
 
 body.webdesign-story-page > .ki-blatt-topbar,
 body.webdesign-story-page > #site-header,
-body.webdesign-story-page > .site-command,
 body.webdesign-story-page > .site-footer {
   display: none !important;
+}
+
+body.webdesign-story-page .webdesign-story .corner-nav,
+html[data-js="on"] body.webdesign-story-page .webdesign-story .corner-nav[data-visible="false"] {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(246, 244, 238, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(12, 12, 10, 0.12);
+}
+
+@media (max-width: 640px) {
+  body.webdesign-story-page .webdesign-story .corner-nav {
+    padding: 8px 12px;
+  }
+
+  body.webdesign-story-page .webdesign-story .corner-nav .nav-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  body.webdesign-story-page .webdesign-story .corner-nav .nav-control {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
 }
 
 body.webdesign-story-page > main#main-content.container {

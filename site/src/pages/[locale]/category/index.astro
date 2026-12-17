@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { CATEGORIES } from "../../../lib/categories";
+import { CATEGORIES, toolMatchesCategory } from "../../../lib/categories";
 import { getDecisionIssueNumber } from "../../../lib/contentIssue";
 import { categoryDescriptionEn, categoryTitleEn } from "../../../lib/englishContent";
 import { listCatalogDisplayTools } from "../../../lib/toolDisplay";
@@ -19,9 +19,7 @@ const runtimeTools = Astro.props.runtimeTools as Awaited<ReturnType<typeof listC
 const tools = runtimeTools ?? await listCatalogDisplayTools("en");
 const issueNo = getDecisionIssueNumber();
 const categories = CATEGORIES.map((category) => {
-  const count = tools.filter((tool) =>
-    tool.rawTags.map((tag) => tag.toLowerCase()).some((tag) => category.matchTags.includes(tag))
-  ).length;
+  const count = tools.filter((tool) => toolMatchesCategory(tool, category)).length;
   return {
     ...category,
     titleEn: categoryTitleEn(category.slug, category.title),

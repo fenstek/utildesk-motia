@@ -157,8 +157,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           autocomplete="off"
         />
       </div>
-      <div class="inv-mode-left" aria-label="Display">
-        <span class="inv-mode-label">Display</span>
+      <div class="inv-mode-left" aria-label="View">
+        <span class="inv-mode-label">View</span>
         <button type="button" class="inv-mode-button inv-mode-button-active" data-view-mode="list" aria-pressed="true">List</button>
         <button type="button" class="inv-mode-button" data-view-mode="tiles" aria-pressed="false">Tiles</button>
       </div>
@@ -188,6 +188,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         >{letter}</a>
       ))}
     </div>
+
+    <div class="inv-active-filters" id="active-filters" aria-live="polite" hidden></div>
 
     <div class="inv-table-head" aria-hidden="true">
       <span class="inv-th-no">No.</span>

@@ -110,8 +110,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <div class="webdesign-story">
     <span id="top" aria-hidden="true"></span>
-    <nav class="corner-nav" id="corner-nav" data-visible="false" aria-label={isEnglish ? "Article controls" : "Artikelsteuerung"}>
-      <a class="brand" href="#top" aria-label={isEnglish ? "Utildesk, back to top" : "Utildesk, zum Seitenanfang"}>
+    <nav class="corner-nav" id="corner-nav" data-visible="true" aria-label={isEnglish ? "Article navigation" : "Artikelnavigation"}>
+      <a class="brand" href={isEnglish ? "/en/" : "/"} aria-label={isEnglish ? "Utildesk home" : "Utildesk Startseite"}>
         <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
           <rect x="15" y="3" width="6" height="6" rx="1.5"></rect>
@@ -121,6 +121,15 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <span>Utildesk</span>
       </a>
       <div class="nav-actions">
+        <a class="nav-control" href={archivePath}>{isEnglish ? "← Guides" : "← Ratgeber"}</a>
+        <a class="nav-control" href={isEnglish ? "/en/tools/" : "/tools/"}>{isEnglish ? "Tools" : "Inventar"}</a>
+        <button
+          class="nav-control"
+          type="button"
+          data-command-open
+          aria-haspopup="dialog"
+          aria-controls="site-command"
+        >{isEnglish ? "Search ⌘K" : "Suche ⌘K"}</button>
         <a
           class="nav-control language-control"
           href={isEnglish ? alternatePaths.de : alternatePaths.en}

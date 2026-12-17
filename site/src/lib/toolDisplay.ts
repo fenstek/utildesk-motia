@@ -41,12 +41,28 @@ export const stripMarkdown = (text: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const BOILERPLATE_DESC_PATTERN =
+  /ist ein Werkzeug für den beschriebenen Arbeitsablauf|Prüfe vor dem Einsatz Daten, Zuständigkeiten, Kosten/i;
+
+export const isBoilerplateDescription = (value: string) =>
+  !value || BOILERPLATE_DESC_PATTERN.test(value);
+
+export const truncateAtWordBoundary = (value: string, maxLength = 190) => {
+  const clean = value.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLength) return clean;
+  const slice = clean.slice(0, maxLength);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace > Math.floor(maxLength * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[,;:\-–—]+$/, "").trimEnd()}…`;
+};
+
 export const getExcerpt = (content: string) => {
   const paragraphs = content.split(/\n\s*\n/);
   for (const paragraph of paragraphs) {
-    if (paragraph.trim().startsWith("#")) continue;
-    const cleaned = stripMarkdown(paragraph);
-    if (cleaned) return cleaned;
+    const trimmed = paragraph.trim();
+    if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("<figure") || trimmed.startsWith("![")) continue;
+    const cleaned = stripMarkdown(trimmed);
+    if (cleaned && !isBoilerplateDescription(cleaned)) return truncateAtWordBoundary(cleaned, 190);
   }
   return "";
 };
@@ -82,16 +98,17 @@ export const buildDisplayTool = async (entry: any, locale: Locale = "de"): Promi
   const rawTags = Array.isArray(entry.data.tags) ? entry.data.tags.map(String) : [];
   const popularity = entry.data.popularity ? Number(entry.data.popularity) : 0;
 
+  const rawDescriptionCandidates = [
+    entry.data.description,
+    entry.data.summary,
+    entry.data.excerpt,
+    entry.data.tagline,
+  ]
+    .map((candidate) => (candidate ? String(candidate).trim() : ""))
+    .filter((candidate) => candidate && !isBoilerplateDescription(candidate));
+
   const germanDescription =
-    entry.data.description
-      ? String(entry.data.description)
-      : entry.data.summary
-        ? String(entry.data.summary)
-        : entry.data.excerpt
-          ? String(entry.data.excerpt)
-          : entry.data.tagline
-            ? String(entry.data.tagline)
-            : getExcerpt(entry.content || "");
+    rawDescriptionCandidates[0] || getExcerpt(entry.content || "");
 
   const englishMeta = locale === "en" ? getEnglishToolMeta(entry) : null;
   const title = englishMeta?.title ?? String(entry.data.title ?? slug);

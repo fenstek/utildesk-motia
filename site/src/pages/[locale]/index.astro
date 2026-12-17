@@ -3,7 +3,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import DecisionTemplateHome from "../../components/DecisionTemplateHome.astro";
 import { resolveLocalLogo } from "../../lib/resolveLogoPath";
 import { getAvatarFallbackDataUrl, getFaviconCandidates } from "../../lib/favicon";
-import { CATEGORIES } from "../../lib/categories";
+import { CATEGORIES, toolMatchesCategory } from "../../lib/categories";
+import { isBoilerplateDescription, truncateAtWordBoundary } from "../../lib/toolDisplay";
+import { normalizeToolEditorialVerdict } from "../../lib/toolVerdict";
 import { categoryTitleEn, getEnglishToolMeta, hasEnglishToolTranslation } from "../../lib/englishContent";
 import { listRatgeberEntries } from "../../lib/ratgeber";
 import { filterStaticToolsByPublishedArticles } from "../../lib/toolArticleEligibility";
@@ -85,7 +87,11 @@ const tools = runtimeTools ?? filterStaticToolsByPublishedArticles(entries.map((
     ? []
     : [...faviconCandidates.slice(1), getAvatarFallbackDataUrl(meta.title)];
   const homeCardImage = normalizeImagePath(homeImage ?? image ?? icon ?? contentImage);
-  const excerpt = meta.description || String(entry.data.description ?? "") || getExcerpt(entry.content);
+  const rawDesc = meta.description || String(entry.data.description ?? "");
+  const excerpt = truncateAtWordBoundary(
+    (!isBoilerplateDescription(rawDesc) ? rawDesc : "") || getExcerpt(entry.content),
+    180,
+  );
 
   return {
     slug: entry.slug,
@@ -93,6 +99,7 @@ const tools = runtimeTools ?? filterStaticToolsByPublishedArticles(entries.map((
     rawCategory,
     rawTags,
     ...meta,
+    editorialVerdict: entry.data.editorial_verdict ? normalizeToolEditorialVerdict(entry.data.editorial_verdict) : null,
     excerpt,
     homeCardImage,
     homeCardLogo,
@@ -170,20 +177,13 @@ const topTags = Array.from(tagFrequency.entries())
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en"))
   .slice(0, 18);
 
-const normalizedToolTerms = (tool) =>
-  [tool.rawCategory ?? tool.category, ...(tool.rawTags.length ? tool.rawTags : tool.tags)]
-    .filter(Boolean)
-    .map((value) => String(value).toLowerCase());
-
 const categoryStats = CATEGORIES.map((category) => {
-  const count = enabledTools.filter((tool) => {
-    const terms = normalizedToolTerms(tool);
-    return category.matchTags.some((match) =>
-      terms.some((term) => term.includes(match.toLowerCase()))
-    );
-  }).length;
+  const count = enabledTools.filter((tool) => toolMatchesCategory(tool, category)).length;
   return { ...category, titleEn: categoryTitleEn(category.slug, category.title), count };
 }).sort((a, b) => b.count - a.count || a.titleEn.localeCompare(b.titleEn, "en"));
+const allToolVerdicts = Object.fromEntries(
+  enabledTools.map((tool) => [tool.slug, tool.editorialVerdict ?? null]),
+);
 
 const railCategories = categoryStats.slice(0, 9);
 const feedRows = [
@@ -247,6 +247,7 @@ const homepageSchemas = [
     guides={editorialRatgeber}
     latestGuides={recentRatgeber}
     tools={templateTools}
+    toolVerdicts={allToolVerdicts}
     tasks={taskIntents}
     tags={topTags}
   />

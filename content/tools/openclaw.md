@@ -12,6 +12,13 @@ editorial_batch: 2026-07-31-story-card-refresh
 category: AI Agents
 price_model: Open Source
 tags: ["ai-agents", "automation", "self-hosting", "messaging"]
+created_at: 2026-07-31
+tool_facts:
+  hosting: Self-hosted / Lokal
+  dpa: Nicht erforderlich (lokaler Betrieb)
+  open_source: Ja
+  self_hostable: Ja
+  api: Ja (Gateway & Skills API)
 official_url: "https://openclaw.ai/"
 popularity: 85
 tier: A

@@ -9,7 +9,14 @@ editorial_batch: 2026-07-27-gsc-recovery-editorial
 category: Entwickler-Tools
 description: Cursor verbindet Code-Editor, Agent, CLI und Cloud-Aufträge. Entscheidend sind kleine Aufgaben, überprüfbare Diffs und klare Zugriffsgrenzen.
 price_model: Freemium
-tags: 
+editorial_verdict: caution
+tags: ["developer", "coding", "ai-agents", "ide"]
+tool_facts:
+  hosting: Lokal + Cloud Agents (US)
+  dpa: Ja (Business & Enterprise)
+  open_source: Nein
+  self_hostable: Nein
+  api: Ja (CLI & Cloud Agents API)
 official_url: "https://cursor.com"
 affiliate_url: "https://cursor.com"
 tier: A

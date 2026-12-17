@@ -1,7 +1,7 @@
 ---
 import InventoryToolRow from "../../components/InventoryToolRow.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { CATEGORIES } from "../../lib/categories";
+import { CATEGORIES, toolMatchesCategory } from "../../lib/categories";
 import { listCatalogDisplayTools } from "../../lib/toolDisplay";
 import { selectSearchFocusTools } from "../../lib/searchFocus.mjs";
 import {
@@ -26,7 +26,7 @@ if (!category) {
 }
 
 const tools = [...(runtimeTools ?? await listCatalogDisplayTools("de"))]
-  .filter((tool) => tool.rawTags.map((tag) => tag.toLowerCase()).some((tag) => category.matchTags.includes(tag)))
+  .filter((tool) => toolMatchesCategory(tool, category))
   .sort((a, b) => a.title.localeCompare(b.title, "de"));
 const toolCount = tools.length;
 const visibleTools = selectSearchFocusTools(tools, 24);
@@ -90,22 +90,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       </div>
     </header>
 
-    {category.seo && (
-      <section class="akte-article category-context">
-        <div class="akte-article-body">
-          <div>
-            {seoIntroParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-            {category.seo.sections.map((section) => (
-              <>
-                <h2>{section.title}</h2>
-                <p>{section.text}</p>
-              </>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
     {toolCount < 5 && (
       <div class="akte-colophon category-note">
         <span><span class="akte-colophon-key">Status:</span> Diese Kategorie wird gerade gefüllt.</span>
@@ -140,7 +124,23 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <a class="akte-action akte-action-ghost" href={`/tools/?category=${encodeURIComponent(category.title.toLowerCase())}`}>
         Alle {toolCount} Tools im Inventar anzeigen
       </a>
-      <div class="inv-hidden-count">Zunachst {visibleTools.length} redaktionell priorisierte Akten</div>
+      <div class="inv-hidden-count">Zunächst {visibleTools.length} redaktionell priorisierte Akten</div>
     </div>
+  )}
+
+  {category.seo && (
+    <section class="tool-akte akte-article category-context category-context-below">
+      <div class="akte-article-body">
+        <div>
+          {seoIntroParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {category.seo.sections.map((section) => (
+            <>
+              <h2>{section.title}</h2>
+              <p>{section.text}</p>
+            </>
+          ))}
+        </div>
+      </div>
+    </section>
   )}
 </BaseLayout>

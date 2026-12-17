@@ -10,6 +10,12 @@ editorial_batch: 2026-07-31-story-card-refresh-20
 category: AI Chatbots
 price_model: Freemium
 tags: ["ai", "chatbot", "llm"]
+tool_facts:
+  hosting: Cloud (US/EU-Datenresidenz im Enterprise-Tarif)
+  dpa: Ja (Team & Enterprise)
+  open_source: Nein
+  self_hostable: Nein
+  api: Ja (OpenAI API)
 official_url: "https://chatgpt.com/"
 affiliate_url: "https://chatgpt.com/"
 tier: A

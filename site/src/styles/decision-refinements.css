@@ -958,3 +958,468 @@ html[data-design="decision"] #load-more-btn {
     border-radius: 18px;
   }
 }
+
+/* ==========================================================================
+   KI-Blatt UX, Layout & Decision Desk Overhaul (2026-12-17)
+   ========================================================================== */
+
+/* 1. Eliminate sticky header collision with fixed top pill nav */
+html[data-design="decision"] .ki-blatt-header.site-header {
+  position: relative !important;
+  top: auto !important;
+  margin-top: 76px !important;
+}
+
+/* 2. Remove stray space before trailing period in H1 headings */
+html[data-design="decision"] .akte-mast-h1 .akte-mast-dot,
+html[data-design="decision"] .inv-head-h1 .akte-mast-dot,
+html[data-design="decision"] .sheet-head-h1 .akte-mast-dot {
+  margin-left: 0 !important;
+}
+
+/* 3. Multi-column newspaper grids on desktop homepage (avoid vertical bloat) */
+@media (min-width: 960px) {
+  html[data-design="decision"] .ds-stack {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  html[data-design="decision"] .ds-stack article {
+    border-right: 1px solid #d9d3c3;
+    border-bottom: 0;
+  }
+
+  html[data-design="decision"] .ds-stack article:last-child {
+    border-right: 0;
+  }
+
+  html[data-design="decision"] .ds-anti > div {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  html[data-design="decision"] .ds-anti article {
+    border-right: 1px solid #d9d3c3;
+    border-bottom: 0;
+  }
+
+  html[data-design="decision"] .ds-anti article:last-child {
+    border-right: 0;
+  }
+
+  html[data-design="decision"] .ds-tasks > div:not(.ds-task-finder) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+}
+
+/* Keep Task Decision Finder light and readable on all viewports */
+html[data-design="decision"] .ds-tasks > .ds-task-finder {
+  display: block !important;
+  grid-template-columns: none !important;
+  background: #fffdf8 !important;
+  color: #0c0c0a !important;
+  border: 1px solid #d9d3c3 !important;
+}
+
+/* Prevent inventory/category row right-column overflow on desktop */
+html[data-design="decision"] .inv-row {
+  overflow: hidden;
+}
+
+html[data-design="decision"] .inv-row-meta {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* Mobile top pill nav: fit all 5 items cleanly without clipping at 390px */
+@media (max-width: 760px) {
+  html[data-design="decision"] .ki-blatt-topbar {
+    max-width: calc(100vw - 16px) !important;
+    padding: 4px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html[data-design="decision"] .ki-blatt-topbar > a,
+  html[data-design="decision"] .ki-blatt-topbar > span {
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+  }
+
+  html[data-design="decision"] .ki-blatt-topbar > a::after,
+  html[data-design="decision"] .ki-blatt-topbar > span::after {
+    font-size: 9.5px !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .desk-compare-inner {
+    padding: 14px 12px 18px;
+  }
+
+  .desk-compare-table {
+    font-size: 11px;
+  }
+
+  .desk-compare-table th,
+  .desk-compare-table td {
+    padding: 7px 8px;
+    word-break: break-word;
+  }
+}
+
+/* 4. Prevent horizontal clipping on TOP.TAGS bar */
+html[data-design="decision"] .ds-index-top-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 14px !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+
+/* 5. Experimental motion bar moved to footer of front-page sheet */
+html[data-design="decision"] .ds-home-motion-footer {
+  margin-top: 28px;
+  border-top: 2px solid #0c0c0a;
+  border-bottom: 0;
+  background: #efece3;
+}
+
+/* 6. Category SEO context placed cleanly below the tool register */
+html[data-design="decision"] .category-context-below {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #d9d3c3;
+}
+
+/* 7. Caution tone for unreviewed primary guide on homepage */
+html[data-design="decision"] .ds-verdict-caution {
+  border-color: #b45309 !important;
+  background: #fdf6e7 !important;
+}
+
+html[data-design="decision"] .ds-verdict-caution .ds-verdict-glyph {
+  color: #b45309 !important;
+}
+
+/* 8. Active filter chips in /tools/ */
+.inv-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 14px;
+}
+
+.inv-active-filters[hidden] {
+  display: none !important;
+}
+
+.inv-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #0c0c0a;
+  background: #fffdf7;
+  color: #0c0c0a;
+  font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.inv-filter-chip:hover {
+  background: #0c0c0a;
+  color: #fffdf7;
+}
+
+.inv-filter-chip-reset {
+  border-color: #c5251c;
+  color: #c5251c;
+}
+
+.inv-filter-chip-reset:hover {
+  background: #c5251c;
+  color: #fff;
+}
+
+/* 9. Live Command Palette results inside ⌘ K modal */
+.site-command-results {
+  display: grid;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #d9d3c3;
+}
+
+.site-command-results[hidden] {
+  display: none !important;
+}
+
+.site-command-group-label {
+  margin: 6px 0 2px;
+  color: #6b685f;
+  font: 700 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-command-result-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 9px 11px;
+  border: 1px solid #ded8c8;
+  background: #fffdf8;
+  color: #0c0c0a;
+  text-decoration: none;
+}
+
+.site-command-result-item:hover,
+.site-command-result-item:focus-visible,
+.site-command-result-item[aria-selected="true"] {
+  border-color: #0c0c0a;
+  background: #f3efe4;
+  outline: none;
+}
+
+.site-command-result-title {
+  font: 700 14px/1.25 Georgia, "Source Serif 4", serif;
+  color: #0c0c0a;
+}
+
+.site-command-result-meta {
+  font: 600 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5d5b53;
+}
+
+.site-command-result-desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #4f4d46;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.site-command-empty {
+  margin: 0;
+  padding: 10px 0;
+  font: 500 12px/1.5 "JetBrains Mono", ui-monospace, monospace;
+  color: #6b685f;
+}
+
+/* 10. Decision Desk: Compare & Shortlist controls */
+.desk-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.desk-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid #b7b09c;
+  background: #fffdf8;
+  color: #282821;
+  font: 700 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.desk-mini-btn:hover {
+  border-color: #0c0c0a;
+  color: #0c0c0a;
+}
+
+.desk-mini-btn[aria-pressed="true"] {
+  border-color: #c5251c;
+  background: #c5251c;
+  color: #fff;
+}
+
+.desk-tray {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1050;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border: 1px solid #0c0c0a;
+  background: #0c0c0a;
+  color: #f6f4ee;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  font: 600 11px/1.3 "JetBrains Mono", ui-monospace, monospace;
+}
+
+.desk-tray[hidden] {
+  display: none !important;
+}
+
+.desk-tray-btn {
+  padding: 6px 12px;
+  border: 1px solid #f6f4ee;
+  background: transparent;
+  color: #f6f4ee;
+  font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.desk-tray-btn-primary {
+  border-color: #c5251c;
+  background: #c5251c;
+  color: #fff;
+}
+
+.desk-compare-dialog {
+  width: min(1040px, calc(100vw - 28px));
+  max-height: 86vh;
+  padding: 0;
+  border: 2px solid #0c0c0a;
+  background: #f6f4ee;
+  color: #0c0c0a;
+}
+
+.desk-compare-dialog::backdrop {
+  background: rgba(12, 12, 10, 0.72);
+}
+
+.desk-compare-inner {
+  padding: 20px 22px 24px;
+}
+
+.desk-compare-table-wrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+.desk-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf8;
+  font-size: 13px;
+}
+
+.desk-compare-table th,
+.desk-compare-table td {
+  padding: 10px 12px;
+  border: 1px solid #d9d3c3;
+  text-align: left;
+  vertical-align: top;
+}
+
+.desk-compare-table th {
+  background: #efece3;
+  font: 700 11px/1.3 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 11. Interactive Task Decision Finder on Homepage */
+.ds-task-finder {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid #d9d3c3;
+  background: #fffdf8;
+}
+
+.ds-task-finder-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-task-finder-label {
+  font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5d5b53;
+  margin-right: 4px;
+}
+
+.ds-task-pill {
+  padding: 6px 11px;
+  border: 1px solid #b7b09c;
+  background: transparent;
+  color: #282821;
+  font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ds-task-pill[aria-pressed="true"] {
+  border-color: #0c0c0a;
+  background: #0c0c0a;
+  color: #fffdf8;
+}
+
+.ds-task-finder-output {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #c8c1ae;
+}
+
+.ds-task-finder-output[hidden] {
+  display: none !important;
+}
+
+.ds-task-pick {
+  display: block;
+  padding: 12px;
+  border: 1px solid #d9d3c3;
+  background: #f6f4ee;
+  color: #0c0c0a;
+  text-decoration: none;
+}
+
+.ds-task-pick:hover {
+  border-color: #0c0c0a;
+}
+
+.ds-task-pick-role {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c5251c;
+}
+
+.ds-task-pick strong {
+  display: block;
+  font: 700 16px/1.25 Georgia, "Source Serif 4", serif;
+}
+
+.ds-task-pick p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #4f4d46;
+}

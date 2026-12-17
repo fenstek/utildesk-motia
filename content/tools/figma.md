@@ -6,9 +6,16 @@ editorial_reviewed_by: Utildesk Redaktion
 editorial_reviewed_at: 2026-07-19
 editorial_status: manual_polished
 editorial_batch: 2026-07-19-product-update
-category: AI Image
+category: Design & Kreativität
 price_model: Freemium
-tags: [ai, design]
+editorial_verdict: recommend
+tags: [ai, design, ui, ux, prototyping]
+tool_facts:
+  hosting: Cloud (US/EU)
+  dpa: Ja (Organization/Enterprise)
+  open_source: Nein
+  self_hostable: Nein
+  api: Ja (REST & Plugin API)
 official_url: "https://figma.com"
 created_at: 2026-02-12
 updated_at: 2026-07-19
@@ -21,9 +28,9 @@ generated_at: 2026-05-28
 
 ## Stand vom 19. Juli 2026
 
-Figma erweitert Make, Dev Mode und KI-gestuetzte Arbeitsschritte kontinuierlich. Fuer Produktteams bleibt die Kernfrage dieselbe: Werden Ideen schneller zu pruefbaren Screens und anschliessend zu nachvollziehbaren Entscheidungen, oder entstehen neue Entwuerfe ohne Bezug zu Komponenten, Content und Umsetzung?
+Figma erweitert Make, Dev Mode und KI-gestützte Arbeitsschritte kontinuierlich. Für Produktteams bleibt die Kernfrage dieselbe: Werden Ideen schneller zu prüfbaren Screens und anschließend zu nachvollziehbaren Entscheidungen, oder entstehen neue Entwürfe ohne Bezug zu Komponenten, Content und Umsetzung?
 
-Ein guter Pilot nimmt einen vorhandenen Flow mit Design-System, echten Anforderungen und einem Entwickler-Review. Bewertet werden sollte nicht nur die Geschwindigkeit des ersten Screens, sondern ob Varianten, Komponenten und Uebergaben spaeter noch sauber weiterverwendbar sind.
+Ein guter Pilot nimmt einen vorhandenen Flow mit Design-System, echten Anforderungen und einem Entwickler-Review. Bewertet werden sollte nicht nur die Geschwindigkeit des ersten Screens, sondern ob Varianten, Komponenten und Übergaben später noch sauber weiterverwendbar sind.
 
 Figma ist zum Arbeitsraum vieler Produktteams geworden, weil Design, Feedback, Prototyping und Designsysteme im Browser zusammenlaufen. Der eigentliche Wert liegt nicht nur in Zeichenwerkzeugen, sondern in der gemeinsamen Produktkommunikation.
 
@@ -86,7 +93,7 @@ Im Katalog ist Figma mit dem Preismodell **Freemium** geführt. Für Teams sind 
 - [Canva](/tools/canva/): besser für schnelle Marketinggrafiken, Präsentationen und Vorlagenarbeit ohne UI-Design-Tiefe.
 - [Adobe Illustrator](/tools/adobe-illustrator/): stärker für Vektorillustrationen, Logos und präzise Markenassets.
 - [Sketch](/tools/sketch/): klassische Mac-nahe Alternative für UI-Design und Symbolbibliotheken.
-  - [Framer](/tools/framer/): Alternative fuer interaktive Prototypen und die Verbindung von Designarbeit mit einer veroeffentlichbaren Weboberflaeche.
+- [Framer](/tools/framer/): Alternative für interaktive Prototypen und die Verbindung von Designarbeit mit einer veröffentlichbaren Weboberfläche.
 - [Marvel](/tools/marvel/): stärker auf einfache Prototypen, Präsentation und frühe UX-Validierung ausgerichtet.
 
 ## Redaktionelle Einschätzung
@@ -109,4 +116,4 @@ Wichtig sind Rollen, Linkfreigaben, Bibliotheken, Namenskonventionen, Komponente
 
 **Wie sollte ein Team Figma pilotieren?**
 
-Nutzt einen echten bestehenden Screen und lasst Design sowie Entwicklung die Uebergabe gemeinsam pruefen. Entscheidend sind wiederverwendbare Komponenten, nachvollziehbare Kommentare und die Frage, ob die Umsetzung weniger Rueckfragen erzeugt.
+Nutzt einen echten bestehenden Screen und lasst Design sowie Entwicklung die Übergabe gemeinsam prüfen. Entscheidend sind wiederverwendbare Komponenten, nachvollziehbare Kommentare und die Frage, ob die Umsetzung weniger Rückfragen erzeugt.
