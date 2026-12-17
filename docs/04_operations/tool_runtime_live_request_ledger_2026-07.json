@@ -7678,6 +7678,24 @@
         "https://api.cloudflare.com/client/v4/accounts/{account}/d1/database/{database}"
       ],
       "retryPolicy": "No automatic retry; one manually ledgered retry is allowed only for a genuine transient network failure."
+    },
+    {
+      "reservedAt": "2026-12-17T23:41:09.063Z",
+      "mode": "production-tool-catalog-refresh",
+      "command": "refresh_tool_catalogs.mjs --execute --remote [explicit database and existing R2 bucket]",
+      "estimate": {
+        "d1": 14,
+        "r2": 20,
+        "pagesAssets": 0,
+        "total": 34
+      },
+      "worstCaseRequests": 34,
+      "plannedUrls": [
+        "https://api.cloudflare.com/client/v4/accounts/1e2548f3d1cdf6784b1f4dde9141a742/d1/database/259ed703-ba7c-4aba-a269-e167d391eae6/query",
+        "wrangler r2 bucket info utildesk-tool-assets",
+        "wrangler r2 object put/get utildesk-tool-assets/catalogs/tool/{de,en}/{sha256}.json"
+      ],
+      "retryPolicy": "No automatic retry; one manually ledgered retry is allowed only for a genuine transient network failure."
     }
   ]
 }
