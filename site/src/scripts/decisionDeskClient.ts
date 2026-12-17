@@ -550,6 +550,29 @@ const initCompareAndShortlist = () => {
     }
   });
 
+  const enhanceDetailActions = () => {
+    const match = window.location.pathname.match(/^\/(?:en\/)?tools\/([^/]+)\/?$/);
+    if (!match || match[1] === "tag") return;
+    const slug = decodeURIComponent(match[1]);
+    const actions = document.querySelector<HTMLElement>(".akte-actions");
+    if (!actions || actions.querySelector("[data-desk-compare]")) return;
+
+    const compareBtn = document.createElement("button");
+    compareBtn.type = "button";
+    compareBtn.className = "akte-action akte-action-ghost desk-detail-btn";
+    compareBtn.dataset.deskCompare = slug;
+    compareBtn.setAttribute("aria-pressed", "false");
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "akte-action akte-action-ghost desk-detail-btn";
+    saveBtn.dataset.deskSave = slug;
+    saveBtn.setAttribute("aria-pressed", "false");
+
+    actions.append(compareBtn, saveBtn);
+  };
+
+  enhanceDetailActions();
   enhanceToolCards();
   window.addEventListener("utildesk:inventory-ready", enhanceToolCards);
 };
