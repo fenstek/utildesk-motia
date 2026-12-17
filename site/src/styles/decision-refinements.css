@@ -1027,25 +1027,25 @@ html[data-design="decision"] .ds-tasks > .ds-task-finder {
 
 /* Prevent inventory/category row right-column overflow on desktop */
 @media (min-width: 960px) {
-  html[data-design="decision"] .inv-view-register .inv-row {
-    grid-template-columns: 38px minmax(0, 1.8fr) minmax(110px, 0.85fr) minmax(0, 1fr) minmax(96px, 0.8fr) 22px !important;
+  html[data-design="decision"] .inv-list-wrap .inv-register.inv-view-register .inv-row {
+    grid-template-columns: 36px minmax(0, 1.9fr) minmax(88px, 0.75fr) minmax(0, 0.9fr) minmax(88px, 0.75fr) 18px !important;
     gap: 10px !important;
-    padding-right: 14px !important;
+    padding: 14px 12px !important;
     overflow: hidden !important;
   }
 
-  html[data-design="decision"] .inv-row-meta {
-    min-width: 0;
-    max-width: 100%;
-    flex-wrap: wrap;
-    overflow: hidden;
+  html[data-design="decision"] .inv-list-wrap .inv-register.inv-view-register .inv-row-meta {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    overflow: hidden !important;
   }
 
-  html[data-design="decision"] .inv-row-cat,
-  html[data-design="decision"] .inv-row-price {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  html[data-design="decision"] .inv-list-wrap .inv-register.inv-view-register .inv-row-cat,
+  html[data-design="decision"] .inv-list-wrap .inv-register.inv-view-register .inv-row-price {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 }
 
