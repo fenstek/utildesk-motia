@@ -24,7 +24,7 @@ const alternatePaths = {
 };
 const title = String(data.title ?? (isEnglish ? "When an AI keeps working after you press send" : "Wenn die KI zwischen zwei Nachrichten weiterarbeitet"));
 const description = String(data.excerpt ?? title);
-const coverImage = String(data.coverImage ?? "/ratgeber/ki-agenten-zwischen-nachrichten-20261218/assets/art/s1-scene.webp");
+const coverImage = String(data.coverImage ?? "/ratgeber/ki-agenten-zwischen-nachrichten-20261218/assets/art-v2/s1-scene.webp");
 const tableScrollLabel = isEnglish
   ? "Comparison table; scroll horizontally on narrow screens"
   : "Vergleichstabelle; auf schmalen Bildschirmen horizontal verschiebbar";
@@ -51,15 +51,24 @@ if (scenes.length !== 5 || scenes[0]?.level !== 1 || scenes.slice(1).some((scene
 }
 
 const storyAssetBase = "/ratgeber/ki-agenten-zwischen-nachrichten-20261218";
-const storyAsset = (path: string) => `${storyAssetBase}/${path}`;
+const storyAsset = (path: string) => storyAssetBase + "/" + path;
 const planes = ["scene", "mid", "near"] as const;
 const sceneImage = (index: number, plane: (typeof planes)[number]) =>
-  storyAsset(`assets/art/s${index + 1}-${plane}.webp`);
-const sceneSize = (index: number) => index < 2 ? { width: 2688, height: 1512 } : { width: 1344, height: 756 };
+  storyAsset("assets/art-v2/s" + (index + 1) + "-" + plane + (plane === "scene" ? ".webp" : ".svg"));
+const sceneSize = () => ({ width: 1344, height: 756 });
 const archivePath = isEnglish ? "/en/ratgeber/" : "/ratgeber/";
 const privacyPath = isEnglish ? "/en/privacy/" : "/datenschutz/";
 const imprintPath = isEnglish ? "/en/imprint/" : "/impressum/";
 const publishedLabel = isEnglish ? "Browse the guides" : "Zum Ratgeber";
+const chapterKickers = isEnglish
+  ? ["Consumer AI agents", "Inside a task", "Six different routes", "Control points", "A cautious first test"]
+  : ["KI-Agenten im Alltag", "Blick in die Aufgabe", "Sechs unterschiedliche Wege", "Kontrollpunkte", "Ein sicherer erster Test"];
+const artworkCaptions = isEnglish
+  ? ["The task keeps moving", "Context is selected", "Six paths, six roles", "Progress is not permission", "Prepare, then decide"]
+  : ["Der Auftrag bleibt in Bewegung", "Kontext wird gezielt ausgew\u00e4hlt", "Sechs Wege, sechs Rollen", "Fortschritt ist keine Freigabe", "Vorbereiten, selbst entscheiden"];
+const illustrationDisclosure = isEnglish
+  ? "Five scene plates generated with AI; parallax layers drawn by Utildesk."
+  : "Fünf Szenenbilder KI-generiert; Parallax-Ebenen von Utildesk gestaltet.";
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -109,13 +118,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     <link rel="alternate" type="application/json" href={`${isEnglish ? "/en" : ""}/api/ratgeber/${slug}.json`} title={`${title} (JSON)`} />
     <link rel="alternate" type="text/markdown" href={`${isEnglish ? "/en" : ""}/markdown/ratgeber/${slug}.md`} title={`${title} (Markdown)`} />
     <link rel="preload" as="image" href={sceneImage(0, "scene")} fetchpriority="high" />
-    <link rel="stylesheet" href={storyAsset("styles.v1.css?v=20261218-1")} />
+    <link rel="stylesheet" href={storyAsset("styles.v2.css?v=20261218-5")} />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </Fragment>
 
   <div class="ki-agent-story">
     <span id="top" aria-hidden="true"></span>
+    <div class="story-progress" id="story-progress" aria-hidden="true"><span></span></div>
     <nav class="corner-nav" id="corner-nav" data-visible="true" aria-label={isEnglish ? "Article navigation" : "Artikelnavigation"}>
       <a class="brand" href={isEnglish ? "/en/" : "/"} aria-label={isEnglish ? "Utildesk home" : "Utildesk Startseite"}>
         <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
@@ -127,12 +137,25 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <span>Utildesk</span>
       </a>
       <div class="nav-actions">
-        <a class="nav-control" href={archivePath}>{isEnglish ? "← Guides" : "← Ratgeber"}</a>
-        <a class="nav-control" href={isEnglish ? "/en/tools/" : "/tools/"}>{isEnglish ? "Tools" : "Inventar"}</a>
+        <a
+          class="nav-control"
+          href={archivePath}
+          data-label-desktop={isEnglish ? "← Guides" : "← Ratgeber"}
+          data-label-compact={isEnglish ? "Guides" : "Ratgeber"}
+        >{isEnglish ? "← Guides" : "← Ratgeber"}</a>
+        <a
+          class="nav-control"
+          href={isEnglish ? "/en/tools/" : "/tools/"}
+          data-label-desktop={isEnglish ? "Tools" : "Inventar"}
+          data-label-compact="Tools"
+        >{isEnglish ? "Tools" : "Inventar"}</a>
         <button
           class="nav-control"
           type="button"
           data-command-open
+          data-label-desktop={isEnglish ? "Search ⌘K" : "Suche ⌘K"}
+          data-label-compact={isEnglish ? "Search" : "Suche"}
+          aria-label={isEnglish ? "Search (⌘K)" : "Suche (⌘K)"}
           aria-haspopup="dialog"
           aria-controls="site-command"
         >{isEnglish ? "Search ⌘K" : "Suche ⌘K"}</button>
@@ -151,6 +174,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           aria-label={isEnglish ? "Motion: off" : "Bewegung: aus"}
           data-label-off={isEnglish ? "Motion: off" : "Bewegung: aus"}
           data-label-on={isEnglish ? "Motion: on" : "Bewegung: an"}
+          data-label-compact={isEnglish ? "Motion" : "Bewegung"}
           hidden
         >{isEnglish ? "Motion: off" : "Bewegung: aus"}</button>
       </div>
@@ -162,57 +186,55 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         const headingId = `chapter-title-${number}`;
         const headingTag = scene.level === 1 ? "h1" : "h2";
         return (
-          <section class={`chapter chapter--${number}`} id={`chapter-${number}`} data-chapter={number} aria-labelledby={headingId}>
-            {planes.slice(0, 1).map((plane) => (
-              <img
-                class={`scene-plane scene-plane--${plane}`}
-                data-plane={plane}
-                src={sceneImage(sceneIndex, plane)}
-                width={sceneSize(sceneIndex).width}
-                height={sceneSize(sceneIndex).height}
-                alt=""
-                aria-hidden="true"
-                loading={sceneIndex === 0 && plane === "scene" ? "eager" : "lazy"}
-                decoding="async"
-                fetchpriority={sceneIndex === 0 && plane === "scene" ? "high" : "low"}
-              />
-            ))}
-            <header class={`chapter-heading chapter-heading--${scene.level === 1 ? "cover" : "section"}`}>
-              {scene.level === 1 ? (
-                <h1 id={headingId}>{scene.title}</h1>
-              ) : (
-                <h2 id={headingId}>{scene.title}</h2>
-              )}
-              {sceneIndex === 0 && (
-                <div class="story-cover-image-disclosure">
-                  <AiImageDisclosure locale={locale} mode={transparency.coverDisclosure} />
-                  <span class="story-illustration-disclosure">
-                    {isEnglish ? "All five scene illustrations are AI-generated." : "Alle fünf Szenenillustrationen sind KI-generiert."}
-                  </span>
-                </div>
-              )}
-            </header>
-            {planes.slice(1).map((plane) => (
-              <img
-                class={`scene-plane scene-plane--${plane}`}
-                data-plane={plane}
-                src={sceneImage(sceneIndex, plane)}
-                width={sceneSize(sceneIndex).width}
-                height={sceneSize(sceneIndex).height}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                fetchpriority="low"
-              />
-            ))}
-            <div class="chapter-copy">
-              {sceneIndex === 0 && (
-                <div class="story-required-disclosure">
-                  <EditorialPassport locale={locale} transparency={transparency} />
-                </div>
-              )}
-              <Fragment set:html={scene.html} />
+          <section class={"chapter chapter--" + number} id={"chapter-" + number} data-chapter={number} aria-labelledby={headingId}>
+            <figure class="chapter-artwork">
+              <div class="artwork-meta" aria-hidden="true">
+                <span>UTILDESK / FIELD NOTES</span>
+                <span>{String(number).padStart(2, "0")} / 05</span>
+              </div>
+              <div class="artwork-frame">
+                {planes.map((plane) => (
+                  <img
+                    class={"scene-plane scene-plane--" + plane}
+                    data-plane={plane}
+                    src={sceneImage(sceneIndex, plane)}
+                    width={sceneSize().width}
+                    height={sceneSize().height}
+                    alt=""
+                    aria-hidden="true"
+                    loading={sceneIndex === 0 && plane === "scene" ? "eager" : "lazy"}
+                    decoding={sceneIndex === 0 && plane === "scene" ? "sync" : "async"}
+                    fetchpriority={sceneIndex === 0 && plane === "scene" ? "high" : "low"}
+                  />
+                ))}
+              </div>
+              <figcaption class="artwork-caption">{artworkCaptions[sceneIndex]}</figcaption>
+            </figure>
+
+            <div class="chapter-reading">
+              <header class="chapter-heading">
+                <p class="chapter-kicker">{chapterKickers[sceneIndex]}</p>
+                {scene.level === 1 ? (
+                  <h1 id={headingId}>{scene.title}</h1>
+                ) : (
+                  <h2 id={headingId}>{scene.title}</h2>
+                )}
+                {sceneIndex === 0 && (
+                  <div class="story-cover-image-disclosure">
+                    <AiImageDisclosure locale={locale} mode={transparency.coverDisclosure} />
+                    <span class="story-illustration-disclosure">{illustrationDisclosure}</span>
+                  </div>
+                )}
+              </header>
+
+              <div class="chapter-copy">
+                {sceneIndex === 0 && (
+                  <div class="story-required-disclosure">
+                    <EditorialPassport locale={locale} transparency={transparency} />
+                  </div>
+                )}
+                <Fragment set:html={scene.html} />
+              </div>
             </div>
           </section>
         );
@@ -228,5 +250,5 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       </nav>
     </footer>
   </div>
-  <script is:inline src={storyAsset("story.v1.js?v=20261218-1")} defer></script>
+  <script is:inline src={storyAsset("story.v2.js?v=20261218-4")} defer></script>
 </BaseLayout>

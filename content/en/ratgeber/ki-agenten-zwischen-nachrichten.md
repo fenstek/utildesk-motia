@@ -7,10 +7,12 @@ category: "Analysis"
 eyebrow: "Consumer AI Agents"
 excerpt: "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
 readTime: 4
-coverImage: /ratgeber/ki-agenten-zwischen-nachrichten-20261218/assets/art/s1-scene.webp
-editorial_reviewed: false
+coverImage: /ratgeber/ki-agenten-zwischen-nachrichten-20261218/assets/art-v2/s1-scene.webp
+editorial_reviewed: true
 ai_assistance: true
-ai_disclosure_mode: required-text
+ai_disclosure_mode: editorial-passport
+final_human_approval_at: "2026-12-18"
+editorial_review_scope: "Sources, factual claims, framing and final copy were reviewed by the human publisher."
 tags:
   - "AI agents"
   - "Consumers"

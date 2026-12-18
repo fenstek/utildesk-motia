@@ -7,10 +7,12 @@ category: "Einordnung"
 eyebrow: "KI-Agenten im Alltag"
 excerpt: "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
 readTime: 4
-coverImage: /ratgeber/ki-agenten-zwischen-nachrichten-20261218/assets/art/s1-scene.webp
-editorial_reviewed: false
+coverImage: /ratgeber/ki-agenten-zwischen-nachrichten-20261218/assets/art-v2/s1-scene.webp
+editorial_reviewed: true
 ai_assistance: true
-ai_disclosure_mode: required-text
+ai_disclosure_mode: editorial-passport
+final_human_approval_at: "2026-12-18"
+editorial_review_scope: "Quellen, Tatsachenbehauptungen, Einordnung und Endfassung wurden durch den menschlichen Herausgeber gepr\u00fcft."
 tags:
   - "KI-Agenten"
   - "Verbraucher"
