@@ -19,10 +19,15 @@ official_url: 'https://github.com/tesseract-ocr/tesseract'
 source_language: de
 translation: full
 description: >-
-  Tesseract OCR is an open-source OCR engine for local text recognition and
-  remains an important building block when privacy, control, or cost argue
-  against cloud OCR. In the Utildesk.
+  Tesseract is an open-source OCR engine that runs locally as a command-line
+  tool or library. It recognizes text but does not validate invoice fields.
 created_at: '2026-05-10'
+tool_facts:
+  open_source: 'Yes'
+  self_hostable: 'Yes'
+  hosting: Local (own infrastructure)
+  dpa: Not applicable (local engine)
+  api: Command line (CLI) and library
 ---
 
 # Tesseract OCR
@@ -55,25 +60,25 @@ For a quick hands-on check without installing a pipeline, you can [try Utildesk 
 
 ## Main Features
 
-- OCR or document recognition for digital and scanned files.
-- Extraction of recurring fields such as invoice number, date, amount, supplier, or table rows.
-- Handover through API, export, webhook, or workflow step.
-- Validation, review, or downstream processing depending on the setup.
-- Integration into automation chains such as n8n, Make, Zapier, Power Automate, or custom services.
+- Local text recognition for document images and scanned pages.
+- Language selection through trained language data.
+- Text, searchable PDF, or OCR output for downstream processing.
+- Integration into scripts and batch jobs through the CLI or library.
+- Field extraction, validation, and webhooks require a surrounding workflow.
 
 ## Workflow in Practice
 
 A reliable Tesseract OCR workflow starts at file intake and ends only when checked data has been exported. The chain should include preprocessing, OCR, field extraction, plausibility checks, and exception handling. For invoices, supplier, invoice date, tax amount, total amount, currency, and payment terms should be validated before posting.
 
-For Tesseract OCR, developers should verify API stability, response schemas, error codes, rate limits, and batch processing early. Logging, repeatability, and clear error states matter so failed documents do not silently disappear.
+For Tesseract OCR, developers should verify preprocessing, language data, runtime, file formats, and batch processing early. Logging, repeatability, and clear error states matter so failed documents do not silently disappear.
 
 ## What to Check Before Choosing
 
 - Does the tool support the relevant document types and languages in your own material?
-- Is there a clear export path: JSON, CSV, webhook, API, or direct integration?
+- Is there a clear output path: plain text, searchable PDF, or data for a separate extraction step?
 - How are low confidence values, duplicates, and incomplete fields handled?
-- Which DPA, data location, retention, and deletion options are available?
-- How predictable are costs with many pages, attachments, or API calls?
+- Where will files be stored, who can access them, and when will they be deleted?
+- How predictable are runtime and infrastructure costs for large batches?
 
 ## Advantages and Limits
 
@@ -105,7 +110,7 @@ Tesseract OCR fits technical teams that own extraction, validation, and post-pro
 
 ## Pricing & Costs
 
-Pricing model: **Open Source**. For Tesseract OCR, the real comparison should include page volume, document types, API calls, user seats, review features, retention, setup effort, operations, and support.
+Pricing model: **Open Source**. For Tesseract OCR, the real comparison should include page volume, document types, preprocessing, infrastructure, review effort, setup, operations, and support.
 
 ### Comparison in the Utildesk Context
 
@@ -120,6 +125,8 @@ Depending on the problem, alternatives to Tesseract OCR may come from different 
 
 **Is Tesseract OCR only an OCR tool?**
 
+Yes. The engine recognizes text; the surrounding pipeline handles field extraction, validation, and export to business systems.
+
 **What should a Tesseract OCR pilot look like?**
 
 Start with a bounded process, a small group and a clear success criterion. Check output quality, permissions and handovers before expanding the scope.
@@ -132,8 +139,6 @@ Sensitive or confidential content should wait until contract terms, access, stor
 
 Choose an alternative when the need is occasional, a required integration is missing, or administration and cost outweigh the practical benefit.
 
-Not only. The real value usually comes from combining OCR with field extraction, validation, and export.
-
 **Can Tesseract OCR read invoices automatically?**
 Tesseract OCR is relevant for invoice workflows, but quality depends on scan quality, layout, language, required fields, and review rules. Test with real German invoices before rollout.
 
@@ -141,7 +146,7 @@ Tesseract OCR is relevant for invoice workflows, but quality depends on scan qua
 For Tesseract OCR, it depends on the target workflow: simple tests are easier, but stable production use needs ownership for integration, data quality, monitoring, and error handling.
 
 **What should teams check for privacy?**
-Before using Tesseract OCR, teams should review the DPA, data location, retention, subprocessors, deletion options, and any use of customer data for training.
+For a local installation, review storage, access, logging, deletion, and any downstream exports. A separately hosted wrapper or external service must be assessed on its own terms.
 
 ## Editorial cluster update June 2026
 

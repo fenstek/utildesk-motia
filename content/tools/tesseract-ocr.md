@@ -12,9 +12,8 @@ price_model: Open Source
 tags: null
 official_url: 'https://github.com/tesseract-ocr/tesseract'
 description: >-
-  Tesseract OCR ist eine Open-Source-OCR-Engine für lokale Texterkennung und
-  bleibt ein wichtiger Baustein, wenn Datenschutz, Kontrolle oder Kosten gegen
-  Cloud-OCR sprechen. Im.
+  Tesseract ist eine quelloffene OCR-Engine, die lokal per Kommandozeile oder
+  Bibliothek läuft. Sie erkennt Text, prüft aber keine Rechnungsfelder.
 created_at: 2026-05-10T00:00:00.000Z
 popularity: 0
 tier: A
@@ -23,10 +22,10 @@ mentionedIn:
   - pdf-daten-extrahieren-ki-tools-apis-kosten-vergleich
 tool_facts:
   open_source: Ja
-  self_hostable: Nein
-  hosting: Cloud (Anbieter)
-  dpa: Ja (Business / Enterprise)
-  api: Tarif- / Produktabhängig
+  self_hostable: Ja
+  hosting: Lokal (eigene Infrastruktur)
+  dpa: Nicht anwendbar (lokale Engine)
+  api: Kommandozeile (CLI) und Bibliothek
 ---
 
 # Tesseract OCR
@@ -124,6 +123,8 @@ Als Alternative zu Tesseract OCR kommen je nach Problemklasse andere Ansätze in
 
 **Ist Tesseract OCR ein reines OCR-Tool?**
 
+Ja. Die Engine erkennt Text. Feldextraktion, Validierung und Export in Fachsysteme übernimmt die umgebende Pipeline.
+
 **Wie sollte ein Pilot mit Tesseract OCR aussehen?**
 
 Für Tesseract OCR: Starte mit einem abgegrenzten Prozess, wenigen Beteiligten und einem klaren Erfolgskriterium. Prüfe Ergebnisqualität, Berechtigungen und Übergaben, bevor der Einsatz erweitert wird.
@@ -135,8 +136,6 @@ Tesseract OCR: Sensible oder vertrauliche Inhalte gehören erst nach Prüfung vo
 **Wann ist eine Alternative zu Tesseract OCR sinnvoll?**
 
 Bei Tesseract OCR ist eine Alternative sinnvoll, wenn der Bedarf nur gelegentlich auftritt, die nötige Integration fehlt oder Administration und Kosten den Nutzen übersteigen.
-
-Tesseract OCR entfaltet den größten Nutzen erst dann, wenn OCR mit Feldextraktion, Validierung und einem kontrollierten Export verbunden wird.
 
 **Kann Tesseract OCR Rechnungen automatisch auslesen?**
 Für Rechnungsprozesse ist Tesseract OCR relevant, aber die Qualität hängt von Scanqualität, Layout, Sprache, Pflichtfeldern und Nachprüfung ab. Vor einem Rollout sollte ein Testset mit echten deutschen Rechnungen geprüft werden.
