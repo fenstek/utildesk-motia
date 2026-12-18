@@ -335,6 +335,11 @@
         "excerpt": "Ein kurzer Office-Auftrag verbirgt vier verschiedene Rechte: lesen, entwerfen, überschreiben und senden. Erst ihre Trennung macht agentische Dokumentenarbeit kontrollierbar."
       },
       {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "Wenn die KI zwischen zwei Nachrichten weiterarbeitet",
+        "excerpt": "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
+      },
+      {
         "slug": "ki-code-ohne-kontrolle-der-neue-engpass-liegt-nicht-im-schreiben-sondern-im-verstehen",
         "title": "KI-Code ohne Kontrolle: Ein grüner Pull Request ist noch kein Beweis",
         "excerpt": "Ein Agent kann einen überzeugenden Patch in Minuten liefern. Diese Redaktionseinordnung zeigt, welche Belege ein Team braucht, bevor daraus verantwortbarer Produktionscode wird."
@@ -570,6 +575,11 @@
         "excerpt": "Ein kurzer Office-Auftrag verbirgt vier verschiedene Rechte: lesen, entwerfen, überschreiben und senden. Erst ihre Trennung macht agentische Dokumentenarbeit kontrollierbar."
       },
       {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "Wenn die KI zwischen zwei Nachrichten weiterarbeitet",
+        "excerpt": "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
+      },
+      {
         "slug": "ki-video-2026-nach-sora-gemini-omni-flow-runway-und-adobe-firefly",
         "title": "KI-Video 2026 nach Sora: Gemini Omni, Kling 4.0, Seedance und Firefly",
         "excerpt": "Sora ist abgeschaltet. Gemini Omni, Kling 4.0 und Seedance 2.5 bringen neue Möglichkeiten, doch erste Tests zeigen auch Fehler. Wir erklären, worauf es bei KI-Videos jetzt ankommt."
@@ -652,6 +662,11 @@
         "slug": "ki-agenten-in-office-dokumenten-word-excel-powerpoint",
         "title": "Der gefährlichste Office-Befehl lautet nicht „Schreiben“, sondern „Senden“",
         "excerpt": "Ein kurzer Office-Auftrag verbirgt vier verschiedene Rechte: lesen, entwerfen, überschreiben und senden. Erst ihre Trennung macht agentische Dokumentenarbeit kontrollierbar."
+      },
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "Wenn die KI zwischen zwei Nachrichten weiterarbeitet",
+        "excerpt": "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
       },
       {
         "slug": "ki-tools-ohne-anmeldung-bequem-aber-selten-wirklich-privat",
@@ -1134,6 +1149,37 @@
         "excerpt": "KI-Browser machen den Browser zur Arbeitsoberfläche für Agenten. Atlas, Comet, WebMCP und Browserbase zeigen, was Teams nutzen können und wo harte Sicherheitsgrenzen nötig sind."
       }
     ],
+    "grok": [
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "Wenn die KI zwischen zwei Nachrichten weiterarbeitet",
+        "excerpt": "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
+      }
+    ],
+    "meta-ai": [
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "Wenn die KI zwischen zwei Nachrichten weiterarbeitet",
+        "excerpt": "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
+      },
+      {
+        "slug": "meta-persoenliche-ki-agenten-wem-gehoert-dein-kontext",
+        "title": "Metas persönlicher KI-Agent kennt dein Ziel. Aber wessen Interessen verfolgt er?",
+        "excerpt": "Mark Zuckerberg will persönliche KI-Agenten für Milliarden Menschen bauen. Doch ein Helfer, der Termine, Beziehungen und Finanzen versteht, braucht genau den Kontext, mit dem Meta schon heute Empfehlungen und Werbung personalisiert."
+      }
+    ],
+    "manus": [
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "Wenn die KI zwischen zwei Nachrichten weiterarbeitet",
+        "excerpt": "Sechs KI-Agenten unterscheiden sich bei sichtbarem Fortschritt, Freigaben und Verfügbarkeit. So lässt sich eine Routineaufgabe prüfen, bevor eine folgenreiche Handlung ansteht."
+      },
+      {
+        "slug": "produktivitaets-agenten-im-alltag-wo-sie-wirklich-zeit-sparen",
+        "title": "Produktivitäts-Agenten im Alltag: Wo sie wirklich Zeit sparen",
+        "excerpt": "Produktivitäts-Agenten sparen nicht automatisch Zeit. Der Überblick zeigt, wann Lindy, Zapier Agents, n8n, Gumloop, CrewAI, LangGraph und Copilot wirklich helfen und wo Teams erst Grenzen bauen müssen."
+      }
+    ],
     "chatgpt-atlas": [
       {
         "slug": "ki-browser-2026-atlas-comet-webmcp-und-browserbase",
@@ -1275,13 +1321,6 @@
         "excerpt": "Buzz setzt Menschen und Agenten in denselben Arbeitsraum. Die entscheidende Grenze verläuft jedoch nicht beim Chat, sondern zwischen sichtbarer Aktion und tatsächlich erteilter Handlungsbefugnis."
       }
     ],
-    "meta-ai": [
-      {
-        "slug": "meta-persoenliche-ki-agenten-wem-gehoert-dein-kontext",
-        "title": "Metas persönlicher KI-Agent kennt dein Ziel. Aber wessen Interessen verfolgt er?",
-        "excerpt": "Mark Zuckerberg will persönliche KI-Agenten für Milliarden Menschen bauen. Doch ein Helfer, der Termine, Beziehungen und Finanzen versteht, braucht genau den Kontext, mit dem Meta schon heute Empfehlungen und Werbung personalisiert."
-      }
-    ],
     "openclaw": [
       {
         "slug": "open-source-ai-agents-im-vergleich-hermes-agent-openclaw-openhands-autogen-crewai-langgraph-und-cline",
@@ -1346,13 +1385,6 @@
         "slug": "persistente-ki-memory-2026-kontext-zwischen-sessions-projekten-und-modellen",
         "title": "Persistente KI-Memory 2026: Wie KI Kontext zwischen Sessions, Projekten und Modellen behält",
         "excerpt": "Persistente KI-Memory entscheidet, welche Erinnerungen ein Assistent wirklich behalten darf. Der Überblick zeigt Plattform-Memory, Projektkontext, Agenten-State und externe Memory-Layer."
-      }
-    ],
-    "manus": [
-      {
-        "slug": "produktivitaets-agenten-im-alltag-wo-sie-wirklich-zeit-sparen",
-        "title": "Produktivitäts-Agenten im Alltag: Wo sie wirklich Zeit sparen",
-        "excerpt": "Produktivitäts-Agenten sparen nicht automatisch Zeit. Der Überblick zeigt, wann Lindy, Zapier Agents, n8n, Gumloop, CrewAI, LangGraph und Copilot wirklich helfen und wo Teams erst Grenzen bauen müssen."
       }
     ],
     "airtable": [
@@ -1787,6 +1819,11 @@
         "excerpt": "A short Office request hides four different permissions: read, draft, overwrite, and send. Separating them is what makes agentic document work controllable."
       },
       {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "When an AI keeps working after you press send",
+        "excerpt": "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
+      },
+      {
         "slug": "ki-code-ohne-kontrolle-der-neue-engpass-liegt-nicht-im-schreiben-sondern-im-verstehen",
         "title": "AI code without control: a green pull request is not proof",
         "excerpt": "An agent can produce a convincing patch in minutes. This editorial guide sets out the evidence a team needs before that patch becomes code it can responsibly own."
@@ -2017,6 +2054,11 @@
         "excerpt": "A short Office request hides four different permissions: read, draft, overwrite, and send. Separating them is what makes agentic document work controllable."
       },
       {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "When an AI keeps working after you press send",
+        "excerpt": "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
+      },
+      {
         "slug": "ki-video-2026-nach-sora-gemini-omni-flow-runway-und-adobe-firefly",
         "title": "AI video in 2026 after Sora: Gemini Omni, Kling 4.0, Seedance and Firefly",
         "excerpt": "Sora has shut down. Gemini Omni, Kling 4.0 and Seedance 2.5 bring new possibilities, but early tests also show mistakes. Here is what to check before choosing an AI video tool."
@@ -2099,6 +2141,11 @@
         "slug": "ki-agenten-in-office-dokumenten-word-excel-powerpoint",
         "title": "The Most Dangerous Office Command Is Not “Write,” but “Send”",
         "excerpt": "A short Office request hides four different permissions: read, draft, overwrite, and send. Separating them is what makes agentic document work controllable."
+      },
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "When an AI keeps working after you press send",
+        "excerpt": "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
       },
       {
         "slug": "ki-tools-ohne-anmeldung-bequem-aber-selten-wirklich-privat",
@@ -2576,6 +2623,37 @@
         "excerpt": "An agent can write integration code and still confuse a plausible explanation with proof. Reliable releases need independent evidence, deterministic gates and a named approval for irreversible effects."
       }
     ],
+    "grok": [
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "When an AI keeps working after you press send",
+        "excerpt": "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
+      }
+    ],
+    "meta-ai": [
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "When an AI keeps working after you press send",
+        "excerpt": "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
+      },
+      {
+        "slug": "meta-persoenliche-ki-agenten-wem-gehoert-dein-kontext",
+        "title": "Meta's personal AI agent knows your goal. But whose interests does it serve?",
+        "excerpt": "Mark Zuckerberg wants to build personal AI agents for billions of people. Yet a helper that understands schedules, relationships and finances needs the same context Meta already uses to personalize recommendations and advertising."
+      }
+    ],
+    "manus": [
+      {
+        "slug": "ki-agenten-zwischen-nachrichten",
+        "title": "When an AI keeps working after you press send",
+        "excerpt": "Six AI agents differ in visible progress, approvals and regional access. Here is a low-risk way to try one routine task before delegating the consequential action."
+      },
+      {
+        "slug": "produktivitaets-agenten-im-alltag-wo-sie-wirklich-zeit-sparen",
+        "title": "Productivity agents in daily work: where they really save time",
+        "excerpt": "Productivity agents do not save time automatically. This guide shows when Lindy, Zapier Agents, n8n, Gumloop, CrewAI, LangGraph and Copilot actually help and where teams need boundaries first."
+      }
+    ],
     "chatgpt-atlas": [
       {
         "slug": "ki-browser-2026-atlas-comet-webmcp-und-browserbase",
@@ -2717,13 +2795,6 @@
         "excerpt": "Buzz puts humans and agents in the same workspace. The decisive boundary is not the chat interface, but the difference between a visible action and genuine authority to act."
       }
     ],
-    "meta-ai": [
-      {
-        "slug": "meta-persoenliche-ki-agenten-wem-gehoert-dein-kontext",
-        "title": "Meta's personal AI agent knows your goal. But whose interests does it serve?",
-        "excerpt": "Mark Zuckerberg wants to build personal AI agents for billions of people. Yet a helper that understands schedules, relationships and finances needs the same context Meta already uses to personalize recommendations and advertising."
-      }
-    ],
     "openclaw": [
       {
         "slug": "open-source-ai-agents-im-vergleich-hermes-agent-openclaw-openhands-autogen-crewai-langgraph-und-cline",
@@ -2788,13 +2859,6 @@
         "slug": "persistente-ki-memory-2026-kontext-zwischen-sessions-projekten-und-modellen",
         "title": "Persistent AI memory 2026: how AI keeps context across sessions, projects and models",
         "excerpt": "Persistent AI memory decides which context an assistant may keep. This guide separates platform memory, project context, agent state and external memory layers."
-      }
-    ],
-    "manus": [
-      {
-        "slug": "produktivitaets-agenten-im-alltag-wo-sie-wirklich-zeit-sparen",
-        "title": "Productivity agents in daily work: where they really save time",
-        "excerpt": "Productivity agents do not save time automatically. This guide shows when Lindy, Zapier Agents, n8n, Gumloop, CrewAI, LangGraph and Copilot actually help and where teams need boundaries first."
       }
     ],
     "airtable": [

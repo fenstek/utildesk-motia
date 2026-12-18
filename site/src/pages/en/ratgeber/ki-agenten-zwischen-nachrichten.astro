@@ -1,0 +1,9 @@
+---
+import KiAgentenZwischenNachrichtenStory from "../../../components/KiAgentenZwischenNachrichtenStory.astro";
+import { getRatgeberEntry } from "../../../lib/ratgeber";
+
+const entry = await getRatgeberEntry("ki-agenten-zwischen-nachrichten", "en");
+if (!entry) throw new Error("Missing English ki-agenten-zwischen-nachrichten Ratgeber content.");
+---
+
+<KiAgentenZwischenNachrichtenStory entry={entry} locale="en" />

@@ -24,7 +24,7 @@ import { buildArticleMotionMarkup, replaceInlineMotionImage } from "../../../lib
 
 export async function getStaticPaths() {
   const entries = await listRatgeberEntries("en");
-  return entries.filter((entry) => entry.slug !== "webdesign-herbst-2026").map((entry) => ({
+  return entries.filter((entry) => !["webdesign-herbst-2026", "ki-agenten-zwischen-nachrichten"].includes(entry.slug)).map((entry) => ({
     params: { locale: "en", slug: entry.slug },
     props: { entry, relatedGuides: getRelatedGuides(entry, entries) },
   }));

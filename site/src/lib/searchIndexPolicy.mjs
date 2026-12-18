@@ -20,6 +20,7 @@ export const RECOVERY_PROOF_TOOL_SLUGS = new Set([
   "tesseract-ocr",
 ]);
 export const RECOVERY_PROOF_RATGEBER_SLUGS = new Set([
+  "ki-agenten-zwischen-nachrichten",
   "beste-ocr-apis-rechnungen-deutschland-2026",
   "open-source-ocr-pdfs-tesseract-ocrmypdf-paddleocr",
   "pdf-daten-extrahieren-ki-tools-apis-kosten-vergleich",
@@ -27,6 +28,7 @@ export const RECOVERY_PROOF_RATGEBER_SLUGS = new Set([
   "make-vs-n8n-vs-zapier-rechnungsautomatisierung",
 ]);
 export const RECOVERY_PROOF_EN_RATGEBER_SLUGS = new Set([
+  "ki-agenten-zwischen-nachrichten",
   "beste-ocr-apis-rechnungen-deutschland-2026",
   "open-source-ocr-pdfs-tesseract-ocrmypdf-paddleocr",
   "pdf-daten-extrahieren-ki-tools-apis-kosten-vergleich",

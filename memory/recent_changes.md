@@ -1,5 +1,13 @@
 # Recent Changes — utildesk-motia
 
+## 2026-12-18 - AI agents bilingual Ratgeber article
+
+- Added the DE/EN guide `ki-agenten-zwischen-nachrichten` about consumer-facing and team-oriented AI agents, with links to six matching Utildesk cards. Its five narrative scenes use 15 WebP planes for the full article parallax, with reduced-motion and mobile fallbacks.
+- The copy keeps `editorial_reviewed: false` and `ai_disclosure_mode: required-text`; the visible notice remains because no human has reviewed the complete final DE text after its last AI-authored edit. AI-created artistic scenes are disclosed in the story.
+- Editorial, English, transparency, Astro build, route, canonical/robots, home/archive ordering, scene-layer, source-link and live-link checks passed. The global `check:tool-quality` still reports existing metadata/text issues in Claude, Cursor, Figma and Wispr Flow cards; this release does not change those unrelated cards.
+- The DE canonical is in the sitemap. The EN canonical remains outside the sitemap under the existing search-recovery policy; no recovery-policy scope was widened.
+- Cloudflare's `utildesk-motia` Pages project uses Workers Free; the change adds only static HTML and WebP files. No paid plan, billable resource or account setting was changed.
+
 ## 2026-11-06 - TextBlob DE/EN editorial refresh
 
 - Replaced unrelated Asana, Microsoft Teams and Dropbox Business alternatives with active NLP libraries spaCy, NLTK, Stanza and scikit-learn; retained spaCy as the first shared alternative.
