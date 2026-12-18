@@ -128,3 +128,9 @@
 
 /videos/tools/wordreference-motion-00d68ae471cd0d77.mp4
   Cache-Control: public, max-age=31536000, immutable
+
+/videos/tools/tesseract-ocr-archive-de-bcd1f7caaa8733c0.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/videos/tools/tesseract-ocr-archive-en-946dda90e7b63bd2.mp4
+  Cache-Control: public, max-age=31536000, immutable

@@ -33,7 +33,10 @@ tool_facts:
 Tesseract OCR ist eine Open-Source-OCR-Engine für lokale Texterkennung und bleibt ein wichtiger Baustein, wenn Datenschutz, Kontrolle oder Kosten gegen Cloud-OCR sprechen. Im Utildesk-Kontext ist diese Karte vor allem für OCR-, PDF- und Rechnungsautomatisierung relevant: Welche Rolle übernimmt das Werkzeug im Prozess, wo braucht es zusätzliche Prüfung, und wann ist ein anderes Modell sinnvoller?
 
 <figure class="tool-editorial-figure">
-  <img src="/images/tools/tesseract-ocr-editorial.webp" alt="Illustration zu Tesseract OCR: technische Prozessgrafik für Dokumenteingang, OCR, Validierung und Export" loading="lazy" decoding="async" />
+  <video autoplay muted loop playsinline controls loading="lazy" preload="none" poster="/images/tools/tesseract-ocr-archive-de.webp" width="1280" height="720" aria-label="Die verlorene Zeile: Tesseract macht einen Archivscan lokal durchsuchbar.">
+    <source src="/videos/tools/tesseract-ocr-archive-de-bcd1f7caaa8733c0.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+    <img src="/images/tools/tesseract-ocr-archive-de.webp" alt="Die verlorene Zeile: Tesseract macht einen Archivscan lokal durchsuchbar." loading="lazy" decoding="async" width="1280" height="720" />
+  </video>
 </figure>
 
 ## Für wen ist Tesseract OCR geeignet?
