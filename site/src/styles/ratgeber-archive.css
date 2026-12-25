@@ -6,7 +6,7 @@ html[data-design="decision"] .rg-archive {
   --rg-paper-strong: #fffdf7;
   --rg-rule: #c9c2b1;
   --rg-muted: #686359;
-  --rg-red: #c5251c;
+  --rg-red: var(--vermillion);
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
   padding: 0 0 72px;

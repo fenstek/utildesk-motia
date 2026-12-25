@@ -54,7 +54,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-article-meta {
   flex-wrap: wrap;
   gap: 5px 8px;
   margin: 0 0 15px;
-  color: #c5251c;
+  color: var(--vermillion);
   font: 800 10px/1.35 "JetBrains Mono", ui-monospace, monospace;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -514,7 +514,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-prose li {
 html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-prose blockquote {
   margin: 1.7em 0;
   padding: .25em 0 .25em 1.05em;
-  border-left: 3px solid #c5251c;
+  border-left: 3px solid var(--vermillion);
   color: #4c493e;
   font-style: italic;
 }
@@ -570,7 +570,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-prose img {
   height: auto;
   max-height: 560px;
   object-fit: contain;
-  background: #f6f4ee;
+  background: var(--paper);
 }
 
 html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-prose .article-inline-image img,
@@ -585,7 +585,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-inline-image img
   border-radius: 0;
   box-shadow: none;
   object-fit: contain;
-  background: #f6f4ee;
+  background: var(--paper);
 }
 
 html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-prose .article-inline-image video {
@@ -595,7 +595,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-prose .article-i
   max-height: 560px;
   margin: 0;
   object-fit: contain;
-  background: #f6f4ee;
+  background: var(--paper);
 }
 
 html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-sidebar {
@@ -617,7 +617,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-sidebar .content
 
 html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-sidebar .content-jump summary {
   padding: 13px 15px;
-  color: #c5251c;
+  color: var(--vermillion);
   font: 800 10px/1.3 "JetBrains Mono", ui-monospace, monospace;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -644,7 +644,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-sidebar-kicker {
   margin: 0 0 11px;
   padding: 0 0 9px;
   border-bottom: 1px solid #d8d2c2;
-  color: #c5251c;
+  color: var(--vermillion);
   font: 800 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -709,7 +709,7 @@ html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-related-guide:ho
 }
 
 html[data-design="decision"] .runtime-ratgeber-detail .ratgeber-related-guide > span {
-  color: #c5251c;
+  color: var(--vermillion);
   font: 800 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1066,7 +1066,7 @@ html[data-design="decision"] .sheet-editorial-note > span {
   border: 0;
   border-bottom: 1px solid #d8d2c2;
   background: transparent;
-  color: #c5251c;
+  color: var(--vermillion);
   font: 800 10px/1.2 "JetBrains Mono", ui-monospace, monospace;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -1107,7 +1107,7 @@ html[data-design="decision"] .sheet-sidecar .content-jump nav a {
 
 html[data-design="decision"] .sheet-editorial-note {
   padding: 16px 17px;
-  border-left: 4px solid #c5251c;
+  border-left: 4px solid var(--vermillion);
   background: #eee9dc;
 }
 
@@ -1211,7 +1211,7 @@ html[data-design="decision"] .sheet-prose .article-inline-figure img {
   max-height: 480px;
   margin: 0;
   object-fit: contain;
-  background: #f6f4ee;
+  background: var(--paper);
 }
 
 html[data-design="decision"] .sheet-prose .article-inline-image video,
@@ -1222,7 +1222,7 @@ html[data-design="decision"] .sheet-prose .article-inline-figure video {
   max-height: 480px;
   margin: 0;
   object-fit: contain;
-  background: #f6f4ee;
+  background: var(--paper);
 }
 
 html[data-design="decision"] .sheet-wrap .related-guides,
