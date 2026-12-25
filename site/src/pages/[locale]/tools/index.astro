@@ -405,6 +405,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   )}
 
   <script src="../../../scripts/inventoryClient.ts"></script>
+  <script src="../../../scripts/inventoryMotion.js"></script>
   <script is:inline>
     (function() {
       const routeBase = '/en/tools/';
@@ -687,7 +688,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         }
       }
 
-      function filterTools() {
+      function filterTools(reason) {
         const query = normalizeSearch(searchInput.value);
         const sortMode = sortSelect ? sortSelect.value : 'az';
         const inventoryLoading = Boolean(query) && toolsGrid.dataset.inventoryState === 'loading';
@@ -815,19 +816,21 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           link.setAttribute('aria-disabled', available ? 'false' : 'true');
           link.setAttribute('aria-pressed', Boolean(activeLetter && activeLetter === letter && available) ? 'true' : 'false');
         });
+
+        toolsGrid.dispatchEvent(new CustomEvent('utildesk:inventory-rendered', { detail: { reason: reason || 'filter' } }));
       }
 
       window.addEventListener('utildesk:inventory-ready', function() {
         cards = Array.from(toolsGrid.querySelectorAll('.tool-card'));
-        filterTools();
+        filterTools('inventory');
       });
 
-      window.addEventListener('utildesk:inventory-loading', filterTools);
-      window.addEventListener('utildesk:inventory-error', filterTools);
+      window.addEventListener('utildesk:inventory-loading', function() { filterTools('status'); });
+      window.addEventListener('utildesk:inventory-error', function() { filterTools('status'); });
 
-      function resetAndFilter() {
+      function resetAndFilter(reason) {
         pageBlocks = 1;
-        filterTools();
+        filterTools(reason);
       }
 
       searchInput.addEventListener('input', function() {
@@ -837,7 +840,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         else params.delete('q');
         const nextUrl = params.toString() ? routeBase + '?' + params.toString() : routeBase;
         history.replaceState(null, '', nextUrl);
-        resetAndFilter();
+        resetAndFilter('search');
       });
 
       filterButtons.forEach(function(button) {
@@ -852,7 +855,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           }
           syncFilterButtons();
           syncFilterUrl();
-          resetAndFilter();
+          resetAndFilter('filter');
         });
       });
 
@@ -874,7 +877,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       viewButtons.forEach(function(button) {
         button.addEventListener('click', function() {
           applyViewMode(button.getAttribute('data-view-mode'), true);
-          filterTools();
+          filterTools('view');
         });
       });
 
@@ -897,7 +900,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           }
           const nextUrl = params.toString() ? routeBase + '?' + params.toString() : routeBase;
           history.pushState(null, '', nextUrl);
-          resetAndFilter();
+          resetAndFilter('filter');
         });
       });
 
@@ -915,7 +918,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           params.set('sort', sortValue);
           const nextUrl = params.toString() ? routeBase + '?' + params.toString() : routeBase;
           history.pushState(null, '', nextUrl);
-          resetAndFilter();
+          resetAndFilter('sort');
         });
       }
 
@@ -929,14 +932,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       if (loadMoreBtn) {
         loadMoreBtn.addEventListener('click', function() {
           pageBlocks += 1;
-          filterTools();
+          filterTools('more');
         });
       }
 
-      window.addEventListener('resize', filterTools);
+      window.addEventListener('resize', function() { filterTools('resize'); });
       applyViewMode(getStoredView(), false);
       syncFilterButtons();
-      filterTools();
+      filterTools('initial');
     })();
   </script>
 </BaseLayout>

@@ -440,6 +440,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
 
   <!-- Client-side search + tag filter script (inline, no build tools) -->
   <script src="../../scripts/inventoryClient.ts"></script>
+  <script src="../../scripts/inventoryMotion.js"></script>
   <script is:inline>
     (function() {
       const sortStorageKey = 'utildesk-tools-sort';
@@ -729,7 +730,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
       }
 
       // Filter + sort + pagination
-      function filterTools() {
+      function filterTools(reason) {
         const query = normalizeSearch(searchInput.value);
         const sortMode = sortSelect ? sortSelect.value : 'az';
         const inventoryLoading = Boolean(query) && toolsGrid.dataset.inventoryState === 'loading';
@@ -860,19 +861,21 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
           link.setAttribute('aria-disabled', available ? 'false' : 'true');
           link.setAttribute('aria-pressed', Boolean(activeLetter && activeLetter === letter && available) ? 'true' : 'false');
         });
+
+        toolsGrid.dispatchEvent(new CustomEvent('utildesk:inventory-rendered', { detail: { reason: reason || 'filter' } }));
       }
 
       window.addEventListener('utildesk:inventory-ready', function() {
         cards = Array.from(toolsGrid.querySelectorAll('.tool-card'));
-        filterTools();
+        filterTools('inventory');
       });
 
-      window.addEventListener('utildesk:inventory-loading', filterTools);
-      window.addEventListener('utildesk:inventory-error', filterTools);
+      window.addEventListener('utildesk:inventory-loading', function() { filterTools('status'); });
+      window.addEventListener('utildesk:inventory-error', function() { filterTools('status'); });
 
-      function resetAndFilter() {
+      function resetAndFilter(reason) {
         pageBlocks = 1;
-        filterTools();
+        filterTools(reason);
       }
 
       // Keep command-palette searches shareable without reloading the index.
@@ -883,7 +886,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
         else params.delete('q');
         const nextUrl = params.toString() ? '/tools/?' + params.toString() : '/tools/';
         history.replaceState(null, '', nextUrl);
-        resetAndFilter();
+        resetAndFilter('search');
       });
 
       filterButtons.forEach(function(button) {
@@ -898,7 +901,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
           }
           syncFilterButtons();
           syncFilterUrl();
-          resetAndFilter();
+          resetAndFilter('filter');
         });
       });
 
@@ -920,7 +923,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
       viewButtons.forEach(function(button) {
         button.addEventListener('click', function() {
           applyViewMode(button.getAttribute('data-view-mode'), true);
-          filterTools();
+          filterTools('view');
         });
       });
 
@@ -943,7 +946,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
           }
           const nextUrl = params.toString() ? '/tools/?' + params.toString() : '/tools/';
           history.pushState(null, '', nextUrl);
-          resetAndFilter();
+          resetAndFilter('filter');
         });
       });
 
@@ -963,7 +966,7 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
           params.set('sort', sortValue);
           const nextUrl = params.toString() ? '/tools/?' + params.toString() : '/tools/';
           history.pushState(null, '', nextUrl);
-          resetAndFilter();
+          resetAndFilter('sort');
         });
       }
 
@@ -977,16 +980,16 @@ const toolsBreadcrumbSchema = buildBreadcrumbSchema([
       if (loadMoreBtn) {
         loadMoreBtn.addEventListener('click', function() {
           pageBlocks += 1;
-          filterTools();
+          filterTools('more');
         });
       }
 
-      window.addEventListener('resize', filterTools);
+      window.addEventListener('resize', function() { filterTools('resize'); });
 
       // Initial filter on page load
       applyViewMode(getStoredView(), false);
       syncFilterButtons();
-      filterTools();
+      filterTools('initial');
     })();
   </script>
 </BaseLayout>
