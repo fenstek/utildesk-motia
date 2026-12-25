@@ -2749,6 +2749,56 @@ html[data-design="decision"]:has(.ds-template) main.container {
   color: #c5251c;
 }
 
+html[data-design="classic"] .ds-nav {
+  border-bottom-color: var(--line);
+  color: var(--fg-2);
+}
+
+html[data-design="classic"] .ds-nav-left strong,
+html[data-design="classic"] .ds-nav-links {
+  color: var(--fg);
+}
+
+html[data-design="classic"] .ds-nav-left i {
+  background: var(--accent);
+}
+
+html[data-design="classic"] .ds-nav-links a:first-child {
+  border-bottom-color: var(--accent);
+}
+
+html[data-design="classic"] .ds-nav-links a:hover,
+html[data-design="classic"] .ds-nav-links a:focus-visible,
+html[data-design="classic"] .ds-nav-links a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+html[data-design="classic"] .ds-nav-right a:last-of-type,
+html[data-design="classic"] .ds-nav-right .ds-design-switch,
+html[data-design="classic"] .ds-nav-right .ds-command-button {
+  border-color: var(--line-2);
+  color: var(--fg);
+}
+
+html[data-design="classic"] .ds-nav-right .ds-command-button {
+  background: transparent;
+}
+
+html[data-design="classic"] .ds-nav-right .ds-command-button kbd {
+  color: var(--fg-2);
+}
+
+html[data-design="classic"] .ds-nav-right a:last-of-type:hover,
+html[data-design="classic"] .ds-nav-right a:last-of-type:focus-visible,
+html[data-design="classic"] .ds-nav-right .ds-design-switch:hover,
+html[data-design="classic"] .ds-nav-right .ds-design-switch:focus-visible,
+html[data-design="classic"] .ds-nav-right .ds-command-button:hover,
+html[data-design="classic"] .ds-nav-right .ds-command-button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .ds-masthead {
   display: grid;
   grid-template-columns: auto 1fr auto;

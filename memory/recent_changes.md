@@ -1,5 +1,10 @@
 # Recent Changes — utildesk-motia
 
+## 2026-12-25 - Frontend design contract and navigation refinement
+
+- Recorded the paper-based decision design and light/dark classic terminal contract, with shared tokens sourced from `global.css` and editorial rules kept in route stylesheets. Consolidated scoped decision and Ratgeber colors onto existing tokens and corrected classic navigation contrast with theme-aware ink, rule and accent colors.
+- Local Astro build passed with 1,072 pages and the runtime route guard. Independent QA rendered the actual release build in Chrome at 1440×1000 and 390×844, reviewed decision home, archive, and classic light/dark, and found no overflow or JavaScript exceptions.
+
 ## 2026-12-18 - AI agents bilingual Ratgeber article
 
 - Added the DE/EN guide `ki-agenten-zwischen-nachrichten` about consumer-facing and team-oriented AI agents, with links to six matching Utildesk cards. Its five narrative scenes use 15 WebP planes for the full article parallax, with reduced-motion and mobile fallbacks.

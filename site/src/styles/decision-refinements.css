@@ -610,7 +610,7 @@ html[data-design="decision"] .inv-register.inv-view-setzkasten .inv-row-art {
   grid-column: 1 / 3;
   grid-row: 1;
   overflow: hidden;
-  border: 1px solid #d8d4c5;
+  border: 1px solid var(--rule);
   background: #ebe7dc;
 }
 
@@ -770,7 +770,7 @@ html[data-design="decision"] .rg-card[hidden] {
 
 html[data-design="decision"] #load-more-btn {
   border-color: #171713 !important;
-  background: #c5251c !important;
+  background: var(--vermillion) !important;
   color: #fff !important;
 }
 
@@ -926,7 +926,7 @@ html[data-design="decision"] #load-more-btn {
      is light-on-dark, so reset every inherited foreground and action colour
      here instead of leaving the consequence statement almost invisible. */
   html[data-design="decision"] .sheet-foot {
-    color: #0c0c0a !important;
+    color: var(--ink) !important;
   }
 
   html[data-design="decision"] .sheet-foot-kicker {
@@ -934,19 +934,19 @@ html[data-design="decision"] #load-more-btn {
   }
 
   html[data-design="decision"] .sheet-foot-line {
-    color: #0c0c0a !important;
+    color: var(--ink) !important;
   }
 
   html[data-design="decision"] .sheet-foot-actions .akte-action-primary {
-    border-color: #0c0c0a !important;
-    background: #0c0c0a !important;
+    border-color: var(--ink) !important;
+    background: var(--ink) !important;
     color: #fffdf6 !important;
   }
 
   html[data-design="decision"] .sheet-foot-actions .akte-action-ghost {
     border-color: #b6b1a0 !important;
     background: transparent !important;
-    color: #0c0c0a !important;
+    color: var(--ink) !important;
   }
 
   .rg-loadmore {
@@ -1021,7 +1021,7 @@ html[data-design="decision"] .ds-tasks > .ds-task-finder {
   display: block !important;
   grid-template-columns: none !important;
   background: #fffdf8 !important;
-  color: #0c0c0a !important;
+  color: var(--ink) !important;
   border: 1px solid #d9d3c3 !important;
 }
 
@@ -1097,7 +1097,7 @@ html[data-design="decision"] .ds-index-top-tags {
 /* 5. Experimental motion bar moved to footer of front-page sheet */
 html[data-design="decision"] .ds-home-motion-footer {
   margin-top: 28px;
-  border-top: 2px solid #0c0c0a;
+  border-top: 2px solid var(--ink);
   border-bottom: 0;
   background: #efece3;
 }
@@ -1363,7 +1363,7 @@ html[data-design="decision"] .ds-test-row b {
   text-transform: uppercase !important;
   padding: 5px 8px !important;
   border: 1px solid #d9d3c3 !important;
-  background: #f6f4ee !important;
+  background: var(--paper) !important;
   color: #3a3a35 !important;
   white-space: nowrap !important;
 }
