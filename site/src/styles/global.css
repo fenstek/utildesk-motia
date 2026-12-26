@@ -2799,6 +2799,68 @@ html[data-design="classic"] .ds-nav-right .ds-command-button:focus-visible {
   color: var(--accent);
 }
 
+@media (max-width: 1024px) {
+  html[data-design="classic"] .ds-nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  html[data-design="classic"] .ds-nav-left,
+  html[data-design="classic"] .ds-nav-links,
+  html[data-design="classic"] .ds-nav-right {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  html[data-design="classic"] .ds-nav-links {
+    gap: 8px 16px;
+  }
+
+  html[data-design="classic"] .ds-nav-right {
+    justify-content: flex-start;
+  }
+
+  html[data-design="classic"] .footer-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  html[data-design="classic"] .footer-brand {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  html[data-design="classic"] .footer-note,
+  html[data-design="classic"] .footer-copyright {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-design="classic"] .footer-note span {
+    display: block;
+    white-space: normal;
+  }
+
+  html[data-design="classic"] .footer-links {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    gap: 12px 16px;
+  }
+
+  html[data-design="classic"] .footer-links > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
 .ds-masthead {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -5347,6 +5409,20 @@ html[data-design="decision"]:not(:has(.ds-template)) .interior-decision-nav .ds-
   }
 }
 
+@media (max-width: 360px) {
+  html[data-design="classic"] .akte-actions {
+    min-width: 0;
+  }
+
+  html[data-design="classic"] .akte-actions .akte-action {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* ---------- Akte article body — editorial typography ---------- */
 
 .akte-article {
@@ -5442,6 +5518,12 @@ html[data-design="decision"]:not(:has(.ds-template)) .interior-decision-nav .ds-
 
 .akte-article-body li {
   margin-bottom: 8px;
+}
+
+@media (max-width: 360px) {
+  html[data-design="classic"] .akte-article-body li {
+    overflow-wrap: anywhere;
+  }
 }
 
 .akte-article-body li > p {
@@ -6001,6 +6083,18 @@ html[data-design="decision"] .akte-article-body .tool-disclosure--compact a {
   }
 }
 
+@media (max-width: 360px) {
+  html[data-design="classic"] .akte-alts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-design="classic"] .akte-alts-grid .akte-alt-card {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 /* ============================================================
    INVENTAR — /tools/ — editorial register layout
    Replaces the legacy hero + grid look with a dossier inventory.
@@ -6398,6 +6492,88 @@ html[data-design="decision"] .akte-article-body .tool-disclosure--compact a {
 
   .inv-row-open {
     grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* Classic tool index: match the register's seven headings and let metadata
+   reflow inside the row instead of inheriting the older five-column card. */
+html[data-design="classic"] .inv-table-head,
+html[data-design="classic"] .inv-register.inv-view-register .inv-row {
+  grid-template-columns:
+    44px
+    minmax(0, 1.7fr)
+    minmax(88px, 0.7fr)
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr)
+    minmax(0, 0.75fr)
+    36px;
+}
+
+html[data-design="classic"] .inv-register.inv-view-register .inv-row > *,
+html[data-design="classic"] .inv-register.inv-view-register .tool-header,
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-verdict,
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-tags {
+  min-width: 0;
+}
+
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-meta {
+  display: contents;
+}
+
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 4px 6px;
+}
+
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-cat,
+html[data-design="classic"] .inv-register.inv-view-register .inv-row-price {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  html[data-design="classic"] .inv-table-head {
+    display: none;
+  }
+
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(5, auto);
+    gap: 8px 12px;
+  }
+
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row-no {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html[data-design="classic"] .inv-register.inv-view-register .tool-header,
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row-verdict,
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row-tags,
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row-meta {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row-meta {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  html[data-design="classic"] .inv-register.inv-view-register .inv-row-open {
+    grid-column: 2;
     grid-row: 1;
   }
 }
@@ -7237,6 +7413,11 @@ html[data-design="decision"]:not(:has(.ds-template)) .rg-arrow {
   }
 }
 
+@media (max-width: 360px) {
+  html[data-design="classic"] .rg-card-title {
+    overflow-wrap: anywhere;
+  }
+}
 
 /* KI-Blatt third match pass: make inventory read like the standalone register. */
 html[data-design="decision"] .inv-wrap,
